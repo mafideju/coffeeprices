@@ -1,14 +1,20 @@
-# Projeto café: roteiro de coleta e EDA (CRISP-DM, etapas 1 e 2)
+# Projeto café: previsão da variação do IPCA do café moído em 12 meses (CRISP-DM, etapas 1 a 6)
+
+O projeto prevê se a variação acumulada do IPCA do café moído nos 12 meses seguintes será de alta ou de queda (classificação), e também o valor da variação (regressão). Fase A: coleta e EDA (scripts 01 a 07). Fase B: modelagem e avaliação (scripts 08 a 11). Fase C: métricas completas, diagnóstico de overfitting, análise de erros, variante com o preço do robusta, previsão em lote, painel e testes (scripts 12 a 16, `app/`, `tests/`).
 
 Scripts simples, executados um por vez, na ordem. Cada um gera arquivos que o próximo usa.
-Os resultados reais da execução preenchem as seções 10 a 17 do relatório.
+Os resultados reais da execução preenchem as seções do relatório.
+
+**Modelo final para implantação:** Random Forest de classificação (`rf_classificacao`), escolhido pelo autor em 2026-11-28, **depois** da avaliação no teste. A validação cruzada favoreceu a regressão logística (macro-F1 agrupado 0,7778 contra 0,5982). O teste tem 33 linhas (cerca de 3 janelas independentes de 12 meses): todos os resultados são indicativos. A acurácia simples engana no teste, que tem cerca de 70% de alta: o baseline que sempre prevê alta tem acurácia 0,6970 e não acerta nenhuma queda.
 
 ## Passo 1: preparar o ambiente no PyCharm (uma vez)
 
 1. Abra a pasta `cafe-ml` no PyCharm (File > Open).
 2. Crie um ambiente virtual com Python 3.12 (Settings > Project > Python Interpreter > Add Interpreter > Virtualenv).
-3. No terminal do PyCharm: `pip install -r requirements.txt`
+3. No terminal do PyCharm: `pip install -r requirements.txt` (para rodar também os testes: `pip install -r requirements-dev.txt`). O arquivo `requirements-lock.txt` guarda as versões exatas do ambiente do autor (`pip freeze`); para reproduzir o ambiente, use `pip install -r requirements-lock.txt`.
 4. Rode os scripts sempre a partir da pasta raiz `cafe-ml`, por exemplo: `python src/01_coletar_ipca.py`
+
+`streamlit` é usado só no painel (`app/`) e `pytest` só nos testes (`requirements-dev.txt`); não há outra dependência.
 
 ## Passo 2: gerar os links do IPCA no SIDRA (manual, 1 vez)
 
@@ -40,7 +46,49 @@ Crie `dados/brutos/safra_conab.csv` com as colunas `ano,producao_milhoes_sacas,b
 | 5 | `05_ler_arabica.py` | Lê o arábica do Banco Mundial | 9, 10 |
 | 6 | `06_montar_dataset.py` | Junta tudo, cria defasagens, anomalias e o alvo | 10, 11, 17 |
 | 7 | `07_eda.py` | Estatísticas, ausentes, outliers, correlações, 8 gráficos | 12 a 16 |
+| 8 | `08_preparar_modelagem.py` | Divisão temporal: treino 72 linhas (2016-01 a 2021-12), teste 33 linhas (2023-01 a 2025-09), 2022 descartado | Fase B |
+| 9 | `09_treinar_modelos.py` | Validação cruzada temporal, escolha das configurações e treino dos modelos (o teste fica fechado) | Fase B |
+| 10 | `10_avaliar_modelos.py` | Avalia os modelos no teste (macro-F1, acurácia balanceada, RMSE) | Fase B |
+| 11 | `11_prever_ilustrativo.py` | Previsão ilustrativa de 2026-09 (demonstração da implantação) | Fase B |
+| 12 | `12_metricas_completas.py` | Acurácia, precisão, recall, F1, AUC-ROC e matriz de confusão dos 4 modelos de classificação; curvas ROC | 5.1 |
+| 13 | `13_diagnostico_overfitting.py` | Métrica no treino, na validação cruzada e no teste dos 8 modelos | 4.3 |
+| 14 | `14_analise_erros.py` | Meses em que o RF de classificação errou (VP, VN, FP, FN), por ano e por tipo | 5.3 |
+| 15 | `15_sensibilidade_robusta.py` | Correlação arábica e robusta; variante com o robusta, lado a lado com a base | 5.2 e 6.5 |
+| 16 | `16_prever_lote.py [AAAA-MM]` | Previsão do mês (padrão: o último com as 13 variáveis) e controle de drift | 6.1 e 6.4 |
 
-Saídas: `dados/brutos/` (dados coletados), `dados/processados/dataset_mensal.csv`, `relatorio/tabelas/` (CSVs para o relatório) e `relatorio/figuras/` (gráficos PNG).
+Saídas: `dados/brutos/` (dados coletados), `dados/processados/` (dataset, treino, teste e modelos salvos), `relatorio/tabelas/` (CSVs para o relatório) e `relatorio/figuras/` (gráficos PNG; as figuras 17 a 19 são capturas do painel, tiradas pelo autor).
+
+Observações:
+
+- O script 05 também grava `robusta.csv` (coluna "Coffee, Robusta" da mesma planilha local) e o 06 cria `robusta_usd_kg` e as variações `var3m`, `var6m` e `var12m`. O robusta só entra na variante de sensibilidade (script 15); o modelo principal continua com as mesmas 13 variáveis.
+- O script 15 só chama funções auxiliares do 09 e grava apenas arquivos com sufixo `_robusta`; ele confere que `validacao_cruzada.csv`, `hiperparametros_escolhidos.csv` e `modelos_treinados.joblib` não mudaram.
+- A Fase C **não recoleta dados das APIs**: usa os arquivos já presentes em `dados/brutos/` (retrato até 2026-09), para manter os números comparáveis ao relatório parcial.
+
+## Painel de implantação
+
+```
+streamlit run app/painel.py
+```
+
+Painel só de leitura (não treina nada), com quatro abas: Previsão (série do IPCA do café moído e previsão do último mês, marcada como indicativa), Métricas e variáveis (tabela completa, matriz de confusão e importância das variáveis do RF), Drift (alertas de mudança nos dados) e Limitações. Ele lê as tabelas geradas pelos scripts e o `modelos_treinados.joblib`; se faltar um arquivo, mostra qual script rodar.
+
+## Testes
+
+```
+python -m pytest
+```
+
+Os testes (`tests/`) só leem os dados e conferem: a divisão temporal (72 e 33 linhas, intervalo de 12 meses, sem sobreposição de datas), a ausência de vazamento (ONI com defasagem mínima de 2 meses; nenhuma variável do modelo com dado posterior ao mês), a reprodução das métricas da Fase B com tolerância de 1e-4 e as mensagens de arquivo ausente. Quando falta um arquivo de `dados/`, o teste falha dizendo qual script rodar. Nenhum teste move, renomeia ou apaga arquivos de `dados/`.
+
+## Reprodução
+
+**Snapshot de dados:** cópia da pasta `dados/brutos/` de 2026-11-28, guardada pelo autor fora do repositório. A pasta `dados/` não está no Git.
+
+Há duas situações:
+
+1. **A partir do snapshot preservado** de `dados/brutos/`, executar os scripts 05 em diante (`python src/05_ler_arabica.py`, e assim até o 16) reproduz as tabelas de `relatorio/tabelas/` byte a byte. A prova é `git status --short relatorio` vazio depois da execução.
+2. **Seguindo o README do zero**, com recoleta pelos scripts 01 a 04, o método é reproduzido, mas os números podem diferir, porque as fontes trazem meses novos e podem revisar valores.
+
+Se faltar um arquivo coletado pelos scripts 01 a 04, restaure o snapshot em vez de recoletar: recoletar traria meses novos e mudaria os números do relatório.
 
 Author: db.mars@proton.me
