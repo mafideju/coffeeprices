@@ -25,7 +25,7 @@ def ler_csv(nome):
 def main():
     # 1) Junção das fontes (o IPCA é a tabela principal)
     df = ler_csv("ipca_cafe_moido.csv")
-    for nome in ["cambio.csv", "clima_regioes.csv", "oni.csv", "arabica.csv"]:
+    for nome in ["cambio.csv", "clima_regioes.csv", "oni.csv", "arabica.csv", "robusta.csv"]:
         df = df.merge(ler_csv(nome), on="mes", how="left")
     df = df.sort_values("mes").set_index("mes").asfreq("MS")   # garante 1 linha por mês
 
@@ -54,8 +54,8 @@ def main():
         for lag in lags:
             df[f"{coluna}_l{lag}"] = df[coluna].shift(lag)
 
-    # 5b) Variações percentuais (em %) de câmbio e arábica: usam só o passado
-    for coluna in ["cambio_medio", "arabica_usd_kg"]:
+    # 5b) Variações percentuais (em %) de câmbio, arábica e robusta: usam só o passado
+    for coluna in ["cambio_medio", "arabica_usd_kg", "robusta_usd_kg"]:
         for meses in [3, 6, 12]:
             df[f"{coluna}_var{meses}m"] = df[coluna].pct_change(meses) * 100
 

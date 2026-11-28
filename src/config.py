@@ -46,6 +46,8 @@ FEATURES_MODELO = [
     "oni_l6", "oni_l12",
     "mes_sen", "mes_cos", "acum12_passado",
 ]
+# Variante da análise de sensibilidade (Fase C): as 13 variáveis mais as variações do robusta.
+FEATURES_MODELO_ROBUSTA = FEATURES_MODELO + ["robusta_usd_kg_var6m", "robusta_usd_kg_var12m"]
 SEMENTE = 42
 TAMANHOS_ESPERADOS = (72, 33)     # (treino, teste), linhas com alvo
 N_SPLITS_CV = 3

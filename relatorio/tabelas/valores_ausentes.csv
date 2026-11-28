@@ -6,6 +6,7 @@ chuva_mm_dia,1,0.8
 temp_min_c,1,0.8
 oni,1,0.8
 arabica_usd_kg,0,0.0
+robusta_usd_kg,0,0.0
 mes_do_ano,0,0.0
 mes_sen,0,0.0
 mes_cos,0,0.0
@@ -47,4 +48,7 @@ cambio_medio_var12m,0,0.0
 arabica_usd_kg_var3m,0,0.0
 arabica_usd_kg_var6m,0,0.0
 arabica_usd_kg_var12m,0,0.0
+robusta_usd_kg_var3m,0,0.0
+robusta_usd_kg_var6m,0,0.0
+robusta_usd_kg_var12m,0,0.0
 periodo,0,0.0

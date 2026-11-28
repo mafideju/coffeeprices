@@ -51,7 +51,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 **Objetivo**: provar que rodar 06, 08, 09 e 10 com os dados existentes reproduz a Fase B. É a MVP: sem ela nada continua.
 
-- [ ] T002 [US1] Rodar 06, 08, 09 e 10 sem alterá-los e comparar com a Fase B
+- [X] T002 [US1] Rodar 06, 08, 09 e 10 sem alterá-los e comparar com a Fase B
   - **Antes**: salvar o SHA-256 (`Get-FileHash`) de `dados\processados\*.csv`, de `relatorio\tabelas\*.csv` e de `dados\brutos\arabica.csv` em arquivo fora do repositório (por exemplo `$env:TEMP\hashes_faseB_antes.csv`). Os `.joblib` não entram no hash.
   - **Comando** (nesta ordem): `$env:PYTHONIOENCODING='utf-8'; foreach ($s in '06_montar_dataset','08_preparar_modelagem','09_treinar_modelos','10_avaliar_modelos') { .\.venv\Scripts\python.exe "src\$s.py"; if ($LASTEXITCODE -ne 0) { break } }`
   - **Depois**: salvar os hashes de novo e comparar. Em seguida, `git --no-pager status --short relatorio`.
@@ -70,7 +70,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 **Objetivo**: ler "Coffee, Robusta" da planilha já baixada e acrescentar `robusta_usd_kg` e as variações ao dataset, sem alterar nada do que existia.
 
-- [ ] T003 [US5] Alterar `src/05_ler_arabica.py`, `src/06_montar_dataset.py` e `src/config.py` (mudanças mínimas)
+- [X] T003 [US5] Alterar `src/05_ler_arabica.py`, `src/06_montar_dataset.py` e `src/config.py` (mudanças mínimas)
   - **Cópia de segurança antes de mexer**: `Copy-Item dados\processados\dataset_mensal.csv dados\processados\dataset_mensal_faseB_backup.csv` (copiar, nunca mover); guardar o hash de `dados\brutos\arabica.csv`. A cópia fica ao lado do original; nenhum arquivo é apagado.
   - **`config.py`**: acrescentar `FEATURES_MODELO_ROBUSTA = FEATURES_MODELO + ["robusta_usd_kg_var6m", "robusta_usd_kg_var12m"]`.
   - **`05_ler_arabica.py`**: função de leitura por coluna da aba "Monthly Prices"; continua gravando `arabica.csv` e passa a gravar também `dados\brutos\robusta.csv` (colunas `mes`, `robusta_usd_kg`; sem novo download).
