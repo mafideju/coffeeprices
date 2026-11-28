@@ -90,7 +90,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 **Objetivo**: a tabela de métricas do modelo oficial (seção 5.1) para os 4 modelos de classificação.
 
-- [ ] T004 [US2] Criar `src/12_metricas_completas.py` e as constantes de `src/config.py`
+- [X] T004 [US2] Criar `src/12_metricas_completas.py` e as constantes de `src/config.py`
   - **`config.py`**: `MODELO_FINAL = "rf_classificacao"`, `MODELO_COMPARACAO = "logistica"`, `AVISO_TESTE`, `ACURACIA_E_F1_ESPERADOS` e `TOLERANCIA_REPRODUCAO = 1e-4`.
   - **Script 12**: lê `modelos_treinados.joblib` e `modelagem_teste.csv`; confere `classes_ == [0, 1]`; usa `predict_proba` (coluna da classe 1) na logística e no RF. Não treina nada.
   - **Saídas**: `relatorio\tabelas\metricas_classificacao_completas.csv` (4 modelos: acurácia, precisão, recall e F1 por classe — alta e queda —, macro-F1, acurácia balanceada, VN, FP, FN, VP e AUC-ROC; baselines com "n/d"; `zero_division=0`), `relatorio\tabelas\previsoes_teste_proba.csv` e `relatorio\figuras\13_curvas_roc.png` (logística e RF).

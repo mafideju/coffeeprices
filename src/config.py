@@ -61,6 +61,19 @@ GRADE_RF_MIN_SAMPLES_LEAF = [10, 5]
 TOLERANCIA_MACRO_F1 = 0.03        # absoluta
 TOLERANCIA_RMSE = 0.03            # relativa (3%)
 
+# --- Fase C: m?tricas complementares e modelo final ---
+MODELO_FINAL = "rf_classificacao"  # escolhido pelo autor em 2026-11-28, depois da avalia??o no teste
+MODELO_COMPARACAO = "logistica"    # a valida??o cruzada favoreceu a log?stica (0,7778 contra 0,5982)
+AVISO_TESTE = "resultados indicativos: teste com 33 linhas (cerca de 3 janelas independentes)"
+# (acur?cia, F1 da classe alta) no teste, calculados das matrizes de confus?o da Fase B
+ACURACIA_E_F1_ESPERADOS = {
+    "baseline_maioria": (0.6970, 0.8214),
+    "baseline_persistencia_sinal": (0.3636, 0.5116),
+    "logistica": (0.5455, 0.6512),
+    "rf_classificacao": (0.5758, 0.6818),
+}
+TOLERANCIA_REPRODUCAO = 1e-4
+
 # --- IPCA café moído (SIDRA) ---
 # Cole aqui os links de API gerados no SIDRA (veja o README, passo 2).
 # Use 2 links: um para o período antigo e outro para a tabela 7060 (2020 em diante).
