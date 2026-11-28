@@ -25,13 +25,13 @@ description: "Tarefas da Fase C do cafe-ml: reprodução da Fase B, métricas co
 
 ## Pré-condição (antes do T001)
 
-Os três commits de documentação autorizados pelo autor, nesta ordem, com a árvore limpa no fim:
+Os três commits de documentação autorizados pelo autor, nesta ordem (já feitos: `2b9fc06`, `ae0bb4c` e `7cb16dd`), e um quarto commit com os ajustes da análise (`docs: align phase C spec, plan and tasks with analysis`), com a árvore limpa no fim:
 
 1. `docs: amend constitution to v1.2.0 for phase C` (`.specify/memory/constitution.md` + a linha da emenda em `docs/registro-de-correcoes.md`)
 2. `docs: fix approval date of illustrative forecast in phase B report` (`docs/pacote-de-retorno-faseb.md` + a linha correspondente do registro)
-3. `docs: add phase C spec, plan and tasks` (`specs/002-fase-c-implantacao-robusta/` + `.specify/feature.json`, se alterado)
+3. `docs: add phase C spec, plan and tasks` (`specs/002-fase-c-implantacao-robusta/`; o `.specify/feature.json` está no `.gitignore` de `.specify` e fica de fora)
 
-O registro tem as duas linhas no mesmo arquivo: separar com `git add -p` ou com um patch aplicado em `git apply --cached`. A árvore limpa é necessária para a prova pelo Git do T002.
+O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas com `git update-index` e conferidas com `git show`. A árvore limpa é necessária para a prova pelo Git do T002.
 
 ---
 
@@ -42,7 +42,7 @@ O registro tem as duas linhas no mesmo arquivo: separar com `git add -p` ou com 
   - **Conferir o ponto de partida**: `git --no-pager status --short` vazio; `git --no-pager log --oneline -4` mostra os três commits de documentação; `Test-Path ..\backup_dados_2026-11-28.zip` é `True`; `dados\` tem os 11 arquivos de sempre.
   - **Instalar**: guardar `pip list` (numpy, pandas, scikit-learn, matplotlib, openpyxl, requests, joblib); `.\.venv\Scripts\python.exe -m pip install streamlit pytest`; comparar de novo as versões e rodar `pip check`.
   - **Arquivos**: `requirements.txt` (acrescentar `streamlit`); `requirements-dev.txt` novo com `-r requirements.txt` e `pytest`. O `requirements-lock.txt` fica para o T011.
-  - **Esperado**: versão 1.2.0; nenhuma versão das bibliotecas da Fase B muda; `pip check` sem conflito (se houver conflito: parar e mostrar). Nenhum arquivo de `relatorio/` muda.
+  - **Esperado**: versão 1.2.0; nenhuma versão das bibliotecas da Fase B muda; as dependências indiretas novas do `streamlit` são só as previstas em `research.md` (a aprovação do autor cobre essas indiretas, registrada em `docs/registro-de-correcoes.md`; a lista completa aparece no `requirements-lock.txt`, no T011); `pip check` sem conflito (se houver conflito: parar e mostrar). Nenhum arquivo de `relatorio/` muda.
   - **Commit**: `chore: add streamlit and pytest dependencies` (`requirements.txt`, `requirements-dev.txt`)
 
 ---
@@ -99,6 +99,7 @@ O registro tem as duas linhas no mesmo arquivo: separar com `git add -p` ou com 
     - F1 da classe alta 0,8214, 0,5116, 0,6512, 0,6818;
     - macro-F1 e acurácia balanceada iguais ao T002; matriz do RF: VN 4, FP 6, FN 8, VP 15; AUC-ROC só para logística e RF.
   - **Conferência**: o script confere as matrizes de confusão com `metricas_classificacao.csv` da Fase B e para com erro se divergirem.
+  - **Ressalva impressa (constituição, Princípio III)**: o script imprime, junto da tabela: "A acurácia simples engana neste teste, que tem cerca de 70% de alta: o baseline que sempre prevê alta tem acurácia 0,6970 e não acerta nenhuma queda." e a nota de que as métricas complementares não mudam nenhuma decisão de modelagem. A mesma frase entra no painel (aba Métricas e variáveis) e no pacote do T011.
   - **Commit**: `feat: add complete classification metrics and ROC curves` (`src/config.py`, `src/12_metricas_completas.py`, as duas tabelas e a figura 13)
   - 🛑 **PARADA**: mostrar a tabela completa e a figura 13.
 
@@ -160,7 +161,7 @@ O registro tem as duas linhas no mesmo arquivo: separar com `git add -p` ou com 
 
 - [ ] T009 [US7] Criar `app/painel.py` (só leitura; não treina nada)
   - **Fontes**: os CSVs de `dados\processados` e `relatorio\tabelas` e `modelos_treinados.joblib` (só para mostrar os hiperparâmetros do RF); `src` entra no `sys.path`; constantes vêm do `config.py`.
-  - **Abas**: (a) série do IPCA do café moído e variação em 12 meses; (b) previsão do último mês (classe, probabilidade, aviso de resultado indicativo); (c) tabela de métricas completas e matriz de confusão do RF; (d) importância das variáveis; (e) alertas de drift; (f) limitações em texto curto. Mensagem clara se faltar tabela ("rode o script NN").
+  - **Abas**: (a) série do IPCA do café moído e variação em 12 meses; (b) previsão do último mês (classe, probabilidade, aviso de resultado indicativo); (c) tabela de métricas completas e matriz de confusão do RF; (d) importância das variáveis; (e) alertas de drift; (f) limitações em texto curto, com no mínimo estes 5 itens: amostra de teste pequena (33 linhas, cerca de 3 janelas independentes; FR-015); RF escolhido depois do teste, com a validação cruzada favorecendo a logística (0,7778 contra 0,5982; FR-014); só arábica no modelo principal, café moído é blend; previsões indicativas; dados até 2026-09. A aba Métricas e variáveis traz a ressalva da acurácia simples do T004. Mensagem clara se faltar tabela ("rode o script NN").
   - **Verificação**: `streamlit.testing.v1.AppTest` sem exceção; `streamlit run app\painel.py --server.headless true` como processo assíncrono, `curl http://localhost:8501/_stcore/health` devolve `ok`; depois encerrar com `Stop-Process -Id <PID>` do processo iniciado.
   - **Esperado**: o painel abre sem erro e nenhum arquivo de dados é alterado (comparar hashes antes e depois).
   - **Commit**: `feat: add read-only Streamlit dashboard` (`app/painel.py`)
@@ -173,11 +174,14 @@ O registro tem as duas linhas no mesmo arquivo: separar com `git add -p` ou com 
 - [ ] T010 [US8] Criar `pytest.ini`, `tests/conftest.py` e os 4 arquivos de teste; acrescentar `METRICAS_ESPERADAS_FASE_B` em `src/config.py`
   - **`config.py`**: `METRICAS_ESPERADAS_FASE_B` com os valores do T002 (macro-F1, acurácia balanceada e RMSE dos 8 modelos).
   - **`pytest.ini`**: `pythonpath = src`, `testpaths = tests`.
-  - **`tests/conftest.py`**: fixtures de leitura; mapeamento arquivo → script. Quando falta arquivo de `dados/`, o teste FALHA (não pula), dizendo o script exato, por exemplo: `dados/brutos/arabica.csv não encontrado: rode o script 05 (README)`.
+  - **`tests/conftest.py`**: fixtures de leitura; mapeamento arquivo → script. Quando falta arquivo de `dados/`, o teste FALHA (não pula), com um dos três formatos da mensagem de `test_arquivos_ausentes.py` (script exato a rodar; para os arquivos dos scripts 01 a 04, restaurar o snapshot em vez de recoletar).
   - **`tests/test_divisao_temporal.py`**: 72 e 33 linhas, intervalo de 12 meses entre treino e teste, sem sobreposição de datas.
   - **`tests/test_sem_vazamento.py`**: ONI com defasagem mínima de 2 meses; nenhuma variável do modelo com dado posterior ao mês.
   - **`tests/test_reproducao_metricas.py`**: métricas do RF-01 (macro-F1, acurácia balanceada e RMSE) e do RF-02 (acurácia e F1 da classe alta), tolerância 1e-4.
-  - **`tests/test_arquivos_ausentes.py`**: aponta as pastas do `config` para um diretório temporário (`tmp_path` com `monkeypatch`) e confere a mensagem. Nunca mexe em arquivo real de `dados/`.
+  - **`tests/test_arquivos_ausentes.py`**: aponta as pastas do `config` para um diretório temporário (`tmp_path` com `monkeypatch`) e confere os três formatos de mensagem (sem caminho absoluto da máquina). Nunca mexe em arquivo real de `dados/`:
+    - arquivos dos scripts 01 a 04 (`ipca_cafe_moido.csv`, `cambio.csv`, `clima_regioes.csv`, `oni.csv`): "`<arquivo>` não encontrado: restaure o snapshot de `dados/brutos/` (README, seção Reprodução). Recoletar com o script 0N traz meses novos e pode mudar os números do relatório.";
+    - `arabica.csv` e `robusta.csv`: "`<arquivo>` não encontrado: rode o script 05 (lê a planilha local do Banco Mundial).";
+    - arquivos de `dados/processados/` (e tabelas de `relatorio/tabelas/`): "`<arquivo>` não encontrado: rode o script NN."
   - **Comando**: `.\.venv\Scripts\python.exe -m pytest -q`.
   - **Esperado**: todos os testes passam; hashes de `dados\` iguais antes e depois do pytest.
   - **Commit**: `test: add pytest suite for split, leakage and metric reproduction` (`pytest.ini`, `tests/`, `src/config.py`)
@@ -187,12 +191,12 @@ O registro tem as duas linhas no mesmo arquivo: separar com `git add -p` ou com 
 ## T011 — Documentação e fechamento (RF-10) [US8]
 
 - [ ] T011 [US8] README, LICENSE, requirements-lock e pacote de retorno
-  - **`README.md`**: passo a passo de 01 a 16, painel (`streamlit run app\painel.py`), testes (`pytest`), dependências (`requirements.txt`, `requirements-dev.txt`, `requirements-lock.txt`) e a regra de não recoletar dados. Comandos conferidos um a um.
+  - **`README.md`**: passo a passo de 01 a 16, painel (`streamlit run app\painel.py`), testes (`pytest`), dependências (`requirements.txt`, `requirements-dev.txt`, `requirements-lock.txt`) e a regra de não recoletar dados. Seção "Reprodução" com as duas situações: (1) a partir do snapshot preservado de `dados/brutos/`, executar os scripts 05 em diante reproduz as tabelas de `relatorio/tabelas/` byte a byte (prova: `git status --short relatorio` vazio); (2) seguir o README do zero, com recoleta pelos scripts 01 a 04, reproduz o método, mas os números podem diferir, porque as fontes trazem meses novos e podem revisar valores. A descrição do modelo final no README segue o FR-014 (escolha posterior ao teste; validação cruzada favoreceu a logística, 0,7778 contra 0,5982). Comandos conferidos um a um.
   - **`LICENSE`**: MIT, autor Marcio Rodrigues, 2026.
-  - **`requirements-lock.txt`**: `pip freeze` do `.venv`, gravado em UTF-8 sem BOM.
-  - **`docs\pacote-de-retorno-faseC.md`**: no formato do `pacote-de-retorno-faseb.md`, com as saídas reais de cada script (12 a 16, painel, testes), as tabelas e figuras 13 a 19, as respostas para as seções 4.3, 5.1, 5.2, 5.3, 6.1, 6.4 e 6.5, a ressalva de que a escolha do RF foi posterior ao teste (a CV favoreceu a logística, 0,7778 contra 0,5982), e as decisões, desvios e limitações.
+  - **`requirements-lock.txt`**: `pip freeze` do `.venv`, gravado em UTF-8 sem BOM; lista também as dependências indiretas do `streamlit`, cobertas pela aprovação registrada em `docs/registro-de-correcoes.md`.
+  - **`docs\pacote-de-retorno-faseC.md`**: no formato do `pacote-de-retorno-faseb.md`, com as saídas reais de cada script (12 a 16, painel, testes), as tabelas e figuras 13 a 19, as respostas para as seções 4.3, 5.1, 5.2, 5.3, 6.1, 6.4 e 6.5, a ressalva da acurácia simples ("A acurácia simples engana neste teste, que tem cerca de 70% de alta: o baseline que sempre prevê alta tem acurácia 0,6970 e não acerta nenhuma queda."), a ressalva de que a escolha do RF foi posterior ao teste (a CV favoreceu a logística, 0,7778 contra 0,5982; FR-014), a ressalva de amostra pequena do teste (33 linhas, cerca de 3 janelas independentes; FR-015) e as decisões, desvios e limitações.
   - **Registro**: linha em `docs\registro-de-correcoes.md` para o fechamento da Fase C.
-  - **Verificação final**: `pytest -q` passa; rodar de novo 12 a 16 e conferir que as tabelas não mudam (`git status`); `git --no-pager status --short` só com o que a tarefa criou; nenhum arquivo de `dados/` movido ou apagado; `Get-Content docs\registro-de-correcoes.md -Tail 1` com `rf_classificacao` inteiro.
+  - **Verificação final**: `pytest -q` passa; rodar de novo 12 a 16 e conferir que as tabelas não mudam (SC-010); com as tabelas já commitadas, rodar os scripts 05 a 16 a partir do snapshot preservado de `dados/brutos/` e conferir `git status --short relatorio` vazio (SC-011; figuras `.png` com a regra de comparação visual do T002); `git --no-pager status --short` só com o que a tarefa criou; nenhum arquivo de `dados/` movido ou apagado; `Get-Content docs\registro-de-correcoes.md -Tail 1` com `rf_classificacao` inteiro.
   - **Commits** (separados): `docs: update README and add MIT license` (`README.md`, `LICENSE`); `chore: add pinned requirements lock` (`requirements-lock.txt`); `docs: add phase C return package` (`docs/pacote-de-retorno-faseC.md`, `docs/registro-de-correcoes.md`)
 
 ---
@@ -209,7 +213,7 @@ O registro tem as duas linhas no mesmo arquivo: separar com `git add -p` ou com 
 | T006 | T004 | independente do T005 (podem trocar de ordem) |
 | T007 | T003, T004 | reaproveita as funções do `09`; nunca chama o `main()` |
 | T008 | T002 | usa `modelos_treinados.joblib` |
-| T009 | T004, T005, T006, T008 | lê as tabelas dos scripts 10, 12, 14 e 16 |
+| T009 | T004, T008 (e a Fase B, T002) | lê o dataset e as tabelas dos scripts 10, 12 e 16 |
 | T010 | T002, T004 | usa as constantes e os valores esperados |
 | T011 | T001 a T010 | fechamento |
 
@@ -227,6 +231,11 @@ O registro tem as duas linhas no mesmo arquivo: separar com `git add -p` ou com 
 | RF-08 painel | T009 |
 | RF-09 testes | T010 |
 | RF-10 documentação | T001 (dependências) e T011 |
+| FR-011 (saídas em `relatorio/`) | todas as tarefas de scripts (T004 a T008) |
+| FR-012, FR-013 (sem retreino com mudança, sem recoleta) | regras gerais 3 e 4; T002, T003 e T007 |
+| FR-014, FR-015 (ressalvas do modelo final e do teste) | T009 (aba Limitações), T011 (README e pacote) |
+| FR-016 (registro e commits) | regras gerais 9 e 10; todas as tarefas |
+| SC-010 (tabelas idênticas em 2 execuções) e SC-011 (reprodução a partir do snapshot) | T011 (verificação final) |
 
 ## Critérios de aceitação (conferir no T011)
 
@@ -236,3 +245,4 @@ O registro tem as duas linhas no mesmo arquivo: separar com `git add -p` ou com 
 4. Resultados relatados como estão, inclusive a variante com robusta.
 5. `pytest` passa.
 6. O painel abre sem erro.
+7. A partir do snapshot preservado de `dados/brutos/`, os scripts 05 em diante reproduzem as tabelas byte a byte (`git status --short relatorio` vazio); a recoleta pelos scripts 01 a 04 reproduz o método, mas os números podem diferir (README, seção Reprodução).

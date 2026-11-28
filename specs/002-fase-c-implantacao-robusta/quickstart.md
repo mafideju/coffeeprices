@@ -63,7 +63,7 @@ python src/16_prever_lote.py
 
 | Script | Verificações esperadas |
 |---|---|
-| 12 | acurácia 0,6970 / 0,3636 / 0,5455 / 0,5758; F1 da alta 0,8214 / 0,5116 / 0,6512 / 0,6818; AUC-ROC só para logística e RF (`n/d` nos baselines); `13_curvas_roc.png` |
+| 12 | acurácia 0,6970 / 0,3636 / 0,5455 / 0,5758; F1 da alta 0,8214 / 0,5116 / 0,6512 / 0,6818; AUC-ROC só para logística e RF (`n/d` nos baselines); `13_curvas_roc.png`; impressão da ressalva "A acurácia simples engana neste teste, que tem cerca de 70% de alta: o baseline que sempre prevê alta tem acurácia 0,6970 e não acerta nenhuma queda." |
 | 13 | 20 linhas (8 modelos); `diferenca_treino_menos_teste` preenchida; macro-F1 e RMSE da validação cruzada refeitos iguais a `validacao_cruzada.csv` (logística 0,7778, RF 0,5982; o script para se algum divergir); `14_treino_cv_teste.png` |
 | 14 | 33 meses; VP + VN + FP + FN = 33 para RF e logística; contagens do RF iguais à matriz da Fase B (VN 4, FP 6, FN 8, VP 15); resumo por 2023, 2024 e 2025; `15_erros_rf_no_tempo.png` |
 | 15 | notas da validação cruzada com as 13 variáveis iguais a `validacao_cruzada.csv`; 72 e 33 linhas sem NaN; correlações no treino e em todo o período; tabela base contra com robusta; `modelos_treinados_robusta.joblib`; `16_arabica_vs_robusta.png`; resultado relatado como está; impressão do SHA-256 de `validacao_cruzada.csv`, `hiperparametros_escolhidos.csv` e `modelos_treinados.joblib` antes e depois, idênticos; só arquivos com sufixo `_robusta` gravados |
@@ -89,12 +89,12 @@ Esperado: `excecoes: 0`. Depois, o autor tira as capturas `17_painel_previsao.pn
 python -m pytest
 ```
 
-Esperado: todos passam (divisão temporal, ausência de vazamento, reprodução das métricas com tolerância 1e-4, mensagem de arquivo ausente). Se faltar algum arquivo de `dados/` ou `relatorio/`, o teste falha dizendo o que fazer (por exemplo: "`dados/brutos/arabica.csv` não encontrado: rode o script 05 (README)"). A mensagem é conferida por `tests/test_arquivos_ausentes.py`, que aponta `config.DADOS_BRUTOS` e `config.DADOS_PROCESSADOS` para uma pasta temporária vazia (`tmp_path` com `monkeypatch`) e checa o texto; não há passo manual que mova arquivos reais.
+Esperado: todos passam (divisão temporal, ausência de vazamento, reprodução das métricas com tolerância 1e-4, mensagens de arquivo ausente). Se faltar algum arquivo de `dados/` ou `relatorio/`, o teste falha dizendo o que fazer, em três formatos: para os arquivos dos scripts 01 a 04, "`<arquivo>` não encontrado: restaure o snapshot de `dados/brutos/` (README, seção Reprodução). Recoletar com o script 0N traz meses novos e pode mudar os números do relatório."; para `arabica.csv` e `robusta.csv`, "`<arquivo>` não encontrado: rode o script 05 (lê a planilha local do Banco Mundial)."; para `dados/processados/`, "`<arquivo>` não encontrado: rode o script NN." Os três formatos são conferidos por `tests/test_arquivos_ausentes.py`, que aponta `config.DADOS_BRUTOS` e `config.DADOS_PROCESSADOS` para uma pasta temporária vazia (`tmp_path` com `monkeypatch`) e checa o texto; não há passo manual que mova arquivos reais.
 
 ## Passo 5: reprodutibilidade das saídas novas
 
-Rodar os scripts `12` a `16` uma segunda vez e comparar o SHA-256 das tabelas novas (devem ser idênticos). Os PNG e o `.joblib` não entram na comparação.
+Rodar os scripts `12` a `16` uma segunda vez e comparar o SHA-256 das tabelas novas (devem ser idênticos). Os PNG e o `.joblib` não entram na comparação. Para o SC-011, com as tabelas da Fase C já commitadas e a árvore limpa, rodar os scripts 05 a 16 a partir do snapshot preservado de `dados/brutos/` e conferir `git status --short relatorio` vazio (figuras `.png` seguem a regra de comparação visual do Passo 0).
 
 ## Passo 6: documentação
 
-`README.md` com os passos 1 a 16, o painel e os testes; `LICENSE` (MIT, Marcio Rodrigues, 2026); `requirements-dev.txt`; `requirements-lock.txt` (`pip freeze`); `docs/pacote-de-retorno-faseC.md`; novas linhas em `docs/registro-de-correcoes.md`.
+`README.md` com os passos 1 a 16, a seção "Reprodução" (snapshot preservado de `dados/brutos/`, scripts 05 em diante: números idênticos, prova com `git status --short relatorio` vazio; recoleta pelos scripts 01 a 04: mesmo método, números que podem diferir), o painel e os testes; `LICENSE` (MIT, Marcio Rodrigues, 2026); `requirements-dev.txt`; `requirements-lock.txt` (`pip freeze`, com as dependências indiretas do streamlit); `docs/pacote-de-retorno-faseC.md`; novas linhas em `docs/registro-de-correcoes.md`.

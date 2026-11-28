@@ -44,7 +44,7 @@ O autor quer a tabela de métricas do modelo oficial (acurácia, precisão, reca
 1. **Given** os modelos congelados da Fase B, **When** o teste é lido para as métricas complementares, **Then** a tabela traz, para cada um dos 4 modelos de classificação, acurácia, precisão, recall e F1 por classe (alta e queda), macro-F1, acurácia balanceada e a matriz de confusão (VN, FP, FN, VP).
 2. **Given** a tabela, **When** a acurácia é conferida, **Then** ela vale 0,6970 (maioria), 0,3636 (persistência), 0,5455 (logística) e 0,5758 (RF), e o F1 da classe alta vale 0,8214, 0,5116, 0,6512 e 0,6818, na mesma ordem.
 3. **Given** a tabela, **When** o AUC-ROC é lido, **Then** existe valor para a logística e para o RF (que produzem probabilidade) e consta "n/d" para os dois baselines.
-4. **Given** a tabela, **When** ela é apresentada, **Then** vem acompanhada da ressalva de que a acurácia simples engana no teste desbalanceado (70% de alta) e de que as métricas complementares não mudam nenhuma decisão de modelagem.
+4. **Given** a tabela, **When** ela é apresentada (impressa pelo script e repetida no painel e no pacote de retorno), **Then** vem acompanhada da ressalva "A acurácia simples engana neste teste, que tem cerca de 70% de alta: o baseline que sempre prevê alta tem acurácia 0,6970 e não acerta nenhuma queda." e de que as métricas complementares não mudam nenhuma decisão de modelagem.
 5. **Given** os resultados, **When** as figuras são geradas, **Then** existe uma curva ROC da logística e do RF.
 
 ---
@@ -55,7 +55,7 @@ O autor quer comparar o desempenho no treino, na validação cruzada e no teste 
 
 **Why this priority**: é uma seção obrigatória do modelo oficial, mas depende só de modelos e notas já existentes.
 
-**Independent Test**: gerar a tabela de diagnóstico e verificar que há 8 linhas, com as três medidas e a diferença treino menos teste.
+**Independent Test**: gerar a tabela de diagnóstico e verificar que ela cobre os 8 modelos (20 linhas na tabela longa: 4 de classificação × 3 métricas e 4 de regressão × 2 métricas), com as três medidas e a diferença treino menos teste.
 
 **Acceptance Scenarios**:
 
@@ -139,15 +139,18 @@ O autor quer testes automáticos simples e a documentação de reprodução atua
 
 **Why this priority**: fecha a fase e sustenta a afirmação do relatório, mas só faz sentido depois do restante.
 
-**Independent Test**: executar os testes e seguir o passo a passo do README em uma cópia limpa do projeto.
+**Independent Test**: a partir do snapshot preservado de `dados/brutos/`, executar os scripts 05 em diante reproduz as tabelas de `relatorio/tabelas/` byte a byte (prova: `git status --short relatorio` vazio); executar os testes. Seguir o README do zero, com recoleta pelos scripts 01 a 04, reproduz o método, mas os números podem diferir, porque as fontes trazem meses novos e podem revisar valores.
 
 **Acceptance Scenarios**:
 
 1. **Given** os dados preparados, **When** os testes são executados, **Then** verificam a divisão temporal (72 e 33 linhas, intervalo de 12 meses e nenhuma data em comum entre treino e teste) e passam.
 2. **Given** as 13 variáveis do modelo, **When** os testes são executados, **Then** verificam a ausência de vazamento (ONI com defasagem mínima de 2 meses e nenhuma variável com dado posterior ao mês) e passam.
 3. **Given** as saídas da Fase B e da Fase C, **When** os testes são executados, **Then** reproduzem as métricas da User Story 1 e as da User Story 2 com tolerância de 1e-4.
-4. **Given** um arquivo de dados ou de tabela ausente, **When** os testes dependem dele, **Then** falham com mensagem que diz o script exato a rodar (por exemplo, "`dados/brutos/arabica.csv` não encontrado: rode o script 05 (README)"), e um teste confere esse texto usando uma pasta temporária, sem mover, renomear ou apagar arquivos reais de `dados/`.
-5. **Given** a documentação, **When** o README é lido, **Then** traz o passo a passo das etapas 01 a 16, o uso do painel e a execução dos testes, e o repositório tem licença MIT (autor Marcio Rodrigues, 2026), arquivo de versões fixas gerado do ambiente, arquivo de dependências de desenvolvimento e o pacote de retorno em `docs/pacote-de-retorno-faseC.md`.
+4. **Given** um arquivo de dados ou de tabela ausente, **When** os testes dependem dele, **Then** falham com uma destas mensagens (sem caminho absoluto da máquina), e um teste confere os três formatos usando uma pasta temporária, sem mover, renomear ou apagar arquivos reais de `dados/`:
+   - arquivo gerado pelos scripts 01 a 04 (`ipca_cafe_moido.csv`, `cambio.csv`, `clima_regioes.csv`, `oni.csv`): "`<arquivo>` não encontrado: restaure o snapshot de `dados/brutos/` (README, seção Reprodução). Recoletar com o script 0N traz meses novos e pode mudar os números do relatório.";
+   - `arabica.csv` e `robusta.csv`: "`<arquivo>` não encontrado: rode o script 05 (lê a planilha local do Banco Mundial).";
+   - arquivo de `dados/processados/` (e tabela de `relatorio/tabelas/`): "`<arquivo>` não encontrado: rode o script NN."
+5. **Given** a documentação, **When** o README é lido, **Then** traz o passo a passo das etapas 01 a 16, uma seção "Reprodução" que explica as duas situações (snapshot preservado de `dados/brutos/`: números idênticos; recoleta pelos scripts 01 a 04: mesmo método, números que podem diferir), o uso do painel e a execução dos testes, e o repositório tem licença MIT (autor Marcio Rodrigues, 2026), arquivo de versões fixas gerado do ambiente, arquivo de dependências de desenvolvimento e o pacote de retorno em `docs/pacote-de-retorno-faseC.md`.
 
 ---
 
@@ -166,7 +169,7 @@ O autor quer testes automáticos simples e a documentação de reprodução atua
 ### Functional Requirements
 
 - **FR-001** (RF-01): Antes de qualquer script novo, rodar de novo as etapas 06, 08, 09 e 10 com os dados já existentes MUST reproduzir exatamente as métricas da Fase B (valores da User Story 1). Qualquer diferença MUST parar o trabalho e ser mostrada ao autor.
-- **FR-002** (RF-02): O sistema MUST gerar, para os 4 modelos de classificação no teste, acurácia, precisão, recall e F1 por classe, macro-F1, acurácia balanceada, VN, FP, FN, VP e AUC-ROC (logística e RF; baselines "n/d"), com as conferências de acurácia e F1 da classe alta da User Story 2, calculadas das matrizes de confusão da Fase B, e uma curva ROC da logística e do RF.
+- **FR-002** (RF-02): O sistema MUST gerar, para os 4 modelos de classificação no teste, acurácia, precisão, recall e F1 por classe, macro-F1, acurácia balanceada, VN, FP, FN, VP e AUC-ROC (logística e RF; baselines "n/d"), com as conferências de acurácia e F1 da classe alta da User Story 2, calculadas das matrizes de confusão da Fase B, e uma curva ROC da logística e do RF. O script MUST imprimir a ressalva sobre a acurácia simples (User Story 2, cenário 4).
 - **FR-003** (RF-03): O sistema MUST gerar o diagnóstico de overfitting para os 8 modelos (treino, validação cruzada e teste, com a diferença treino menos teste), com macro-F1, acurácia balanceada e acurácia na classificação e RMSE e MAE na regressão.
 - **FR-004** (RF-04): O sistema MUST gerar a análise de erros do RF de classificação (uma linha por mês do teste, resumo por ano e por tipo de erro, com média e máximo da variação real nos meses errados) e a mesma contagem para a logística.
 - **FR-005** (RF-05): O sistema MUST ler a coluna "Coffee, Robusta" da mesma planilha de preços internacionais já usada para o arábica, sem novo download, gravar a série do robusta sem alterar a do arábica, criar o nível do robusta e suas variações de 3, 6 e 12 meses no dataset, manter idênticas todas as colunas que já existiam (comparação com cópia de segurança) e calcular a correlação entre arábica e robusta (níveis, variação de 6 meses e de 12 meses) no treino e em todo o período.
@@ -174,12 +177,12 @@ O autor quer testes automáticos simples e a documentação de reprodução atua
 - **FR-007** (RF-07): O sistema MUST fornecer a previsão em lote do mês pedido (padrão: último mês com as 13 variáveis), com a classe e a probabilidade de alta do RF final e a previsão da logística, marcadas como indicativas, e o controle de drift por z-score em relação ao treino, com alerta quando o módulo for maior que 3.
 - **FR-008** (RF-08): O sistema MUST oferecer um painel de leitura (`app/painel.py`, executado com `streamlit run app/painel.py`) com as seis áreas da User Story 7, sem treinar nada.
 - **FR-009** (RF-09): O projeto MUST ter testes automáticos em `tests/`, em quatro arquivos mais um `conftest.py` de apoio: `test_divisao_temporal.py` (divisão temporal), `test_sem_vazamento.py` (ausência de vazamento), `test_reproducao_metricas.py` (reprodução das métricas das User Stories 1 e 2, com tolerância de 1e-4) e `test_arquivos_ausentes.py` (mensagem de arquivo ausente, com pasta temporária). O `conftest.py` concentra o aviso de arquivo ausente. Nenhum teste move, renomeia ou apaga arquivos reais de `dados/`.
-- **FR-010** (RF-10): O projeto MUST ter README atualizado (etapas 01 a 16, painel e testes), `LICENSE` (MIT, Marcio Rodrigues, 2026), `requirements-lock.txt` gerado do ambiente com `pip freeze`, `requirements-dev.txt` com pytest e `docs/pacote-de-retorno-faseC.md`.
+- **FR-010** (RF-10): O projeto MUST ter README atualizado (etapas 01 a 16, seção "Reprodução" com as duas situações da User Story 8, painel e testes), `LICENSE` (MIT, Marcio Rodrigues, 2026), `requirements-lock.txt` gerado do ambiente com `pip freeze`, `requirements-dev.txt` com pytest e `docs/pacote-de-retorno-faseC.md`.
 - **FR-011**: Todas as tabelas MUST ser gravadas em `relatorio/tabelas/` e as figuras numeradas a partir de `13_` em `relatorio/figuras/`.
 - **FR-012**: Nenhum modelo da Fase B MUST ser retreinado com mudança de configuração, e nenhuma leitura adicional do teste pode alterar variáveis, grades, pesos ou hiperparâmetros (constituição v1.2.0, Princípio III).
 - **FR-013**: O sistema MUST NOT recoletar dados das APIs nem inventar valores; a única leitura nova é a coluna do robusta (constituição v1.2.0, Additional Constraints).
-- **FR-014**: Toda descrição do modelo final MUST informar que a escolha do RF foi posterior à avaliação no teste e que a validação cruzada favoreceu a regressão logística (macro-F1 agrupado 0,7778 contra 0,5982).
-- **FR-015**: As previsões MUST ser identificadas como indicativas e os resultados do teste (33 linhas, cerca de 3 janelas independentes) MUST ser relatados com a ressalva de amostra pequena.
+- **FR-014**: Toda descrição do modelo final (painel, README e pacote de retorno) MUST informar que a escolha do RF foi posterior à avaliação no teste e que a validação cruzada favoreceu a regressão logística (macro-F1 agrupado 0,7778 contra 0,5982).
+- **FR-015**: As previsões MUST ser identificadas como indicativas e os resultados do teste (33 linhas, cerca de 3 janelas independentes) MUST ser relatados com a ressalva de amostra pequena (no painel, na aba Limitações, e no pacote de retorno).
 - **FR-016**: Cada correção ou decisão relevante MUST ser registrada em `docs/registro-de-correcoes.md`, com commit próprio no padrão Conventional Commits (descrição em inglês).
 
 ### Key Entities
@@ -207,7 +210,7 @@ O autor quer testes automáticos simples e a documentação de reprodução atua
 - **SC-008**: O painel abre sem erro e mostra as seis áreas pedidas.
 - **SC-009**: Todos os testes automáticos passam.
 - **SC-010**: Duas execuções seguidas das etapas da Fase C produzem tabelas idênticas.
-- **SC-011**: Uma pessoa que siga o README do zero chega, sem ajuda, às mesmas tabelas e figuras.
+- **SC-011**: A partir do snapshot preservado de `dados/brutos/`, executar os scripts 05 em diante reproduz as tabelas de `relatorio/tabelas/` byte a byte (prova: `git status --short relatorio` vazio). Seguir o README do zero, com recoleta pelos scripts 01 a 04, reproduz o método, mas os números podem diferir, porque as fontes trazem meses novos e podem revisar valores.
 
 ## Assumptions
 
@@ -219,4 +222,4 @@ O autor quer testes automáticos simples e a documentação de reprodução atua
 - A numeração dos novos scripts continua a partir do 12, até o 16, conforme o passo a passo de 01 a 16 do README.
 - O último mês com as 13 variáveis completas é 2026-09, e não há alvo para os 12 últimos meses do dataset, então a previsão é indicativa e não pode ser comparada com o real.
 - O painel roda só no computador do autor; hospedagem na internet, API web, redes neurais, recoleta de dados, mudança das 13 variáveis e mudança de grades ou hiperparâmetros estão fora de escopo.
-- `streamlit` e `pytest` são as únicas dependências novas permitidas, com `pytest` em `requirements-dev.txt`.
+- `streamlit` e `pytest` são as únicas dependências novas permitidas, com `pytest` em `requirements-dev.txt`. A aprovação do `streamlit` cobre as dependências indiretas dele (altair, pyarrow, pydeck, protobuf e outras), que aparecem só no `requirements-lock.txt` e estão registradas em `docs/registro-de-correcoes.md`.
