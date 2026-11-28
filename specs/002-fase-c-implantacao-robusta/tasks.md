@@ -190,7 +190,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 ## T011 — Documentação e fechamento (RF-10) [US8]
 
-- [ ] T011 [US8] README, LICENSE, requirements-lock e pacote de retorno
+- [X] T011 [US8] README, LICENSE, requirements-lock e pacote de retorno
   - **`README.md`**: passo a passo de 01 a 16, painel (`streamlit run app\painel.py`), testes (`pytest`), dependências (`requirements.txt`, `requirements-dev.txt`, `requirements-lock.txt`) e a regra de não recoletar dados. Seção "Reprodução", que define o termo: "snapshot de dados: cópia da pasta `dados/brutos/` de 2026-11-28, guardada pelo autor fora do repositório". Ela explica as duas situações: (1) a partir do snapshot preservado de `dados/brutos/`, executar os scripts 05 em diante reproduz as tabelas de `relatorio/tabelas/` byte a byte (prova: `git status --short relatorio` vazio); (2) seguir o README do zero, com recoleta pelos scripts 01 a 04, reproduz o método, mas os números podem diferir, porque as fontes trazem meses novos e podem revisar valores. A descrição do modelo final no README segue o FR-014 (escolha posterior ao teste; validação cruzada favoreceu a logística, 0,7778 contra 0,5982). Comandos conferidos um a um.
   - **`LICENSE`**: MIT, autor Marcio Rodrigues, 2026.
   - **`requirements-lock.txt`**: `pip freeze` do `.venv`, gravado em UTF-8 sem BOM; lista também as dependências indiretas do `streamlit`, cobertas pela aprovação registrada em `docs/registro-de-correcoes.md`.
