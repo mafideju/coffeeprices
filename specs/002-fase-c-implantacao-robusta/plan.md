@@ -49,7 +49,7 @@ Sem violações; Complexity Tracking não se aplica. Reavaliação depois do des
 2. `05` passa a gravar também `robusta.csv`; `06` junta `robusta.csv` e cria `robusta_usd_kg_var3m/6m/12m`, sem mudar nada do que existia. O `dataset_mensal.csv` tem cópia de segurança antes, e as colunas antigas são comparadas depois.
 3. Scripts novos e saídas, como no BLOCO 2: `12` (métricas completas, curvas ROC), `13` (diagnóstico), `14` (análise de erros), `15` (robusta: correlação e variante), `16` (previsão em lote e drift).
 4. O script `11` (previsão ilustrativa de 2026-09) fica como está, e o autor aprova seu uso como demonstração da implantação. A frase sobre a aprovação em `docs/pacote-de-retorno-faseb.md` é corrigida com a data real (2026-11-28).
-5. Capturas do painel (`17_painel_previsao.png`, `18_painel_metricas.png`, `19_painel_drift.png`) são tiradas pelo autor, depois de abrir o painel.
+5. Capturas do painel (`17_painel_previsao.png`, `18_painel_metricas.png`, `19_painel_drift.png`, `19_painel_drift_close.png`) são tiradas pelo autor, depois de abrir o painel.
 
 ## Decisões técnicas deste plano (detalhes em `research.md`)
 

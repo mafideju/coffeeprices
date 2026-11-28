@@ -82,7 +82,7 @@ Abre sem erro, mostra as quatro abas. Verificação automatizada (sem navegador)
 python -c "from streamlit.testing.v1 import AppTest; at = AppTest.from_file('app/painel.py', default_timeout=60).run(); print('excecoes:', len(at.exception))"
 ```
 
-Esperado: `excecoes: 0`. Depois, o autor tira as capturas `17_painel_previsao.png`, `18_painel_metricas.png` e `19_painel_drift.png` em `relatorio/figuras/`.
+Esperado: `excecoes: 0`. Depois, o autor tira as capturas `17_painel_previsao.png`, `18_painel_metricas.png`, `19_painel_drift.png` e `19_painel_drift_close.png` (detalhe das 13 linhas da tabela de drift) em `relatorio/figuras/`.
 
 ## Passo 4: testes
 

@@ -70,7 +70,7 @@ Classificação: `macro_f1` (cv e teste), `acuracia_balanceada`, `acuracia`, `au
 | `14_treino_cv_teste.png` | 13 | macro-F1 e RMSE no treino, na validação cruzada e no teste |
 | `15_erros_rf_no_tempo.png` | 14 | série real de `alvo_acum_12m` e meses de acerto, FP e FN do RF |
 | `16_arabica_vs_robusta.png` | 15 | arábica e robusta em base 100 (2016-01) |
-| `17_painel_previsao.png`, `18_painel_metricas.png`, `19_painel_drift.png` | autor | capturas do painel |
+| `17_painel_previsao.png`, `18_painel_metricas.png`, `19_painel_drift.png`, `19_painel_drift_close.png` | autor | capturas do painel (a `_close` é o detalhe das 13 linhas da tabela de drift) |
 
 ## Entidades e relações
 

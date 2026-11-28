@@ -26,4 +26,4 @@ Só leitura: não treina nem grava. Se um arquivo necessário não existir, most
 | Drift | (e) z-score das 13 variáveis do mês previsto, com os alertas (`abs(z) > 3`) destacados | `monitoramento_drift_*.csv` (mesmo mês da previsão) |
 | Limitações | (f) texto curto: amostra de teste pequena (33 linhas, cerca de 3 janelas independentes); RF escolhido depois do teste, com a validação cruzada favorecendo a logística (0,7778 contra 0,5982); só arábica no modelo principal, café moído é blend; previsões indicativas; dados até 2026-09 | texto fixo |
 
-Capturas pelo autor depois de abrir o painel: `17_painel_previsao.png` (aba Previsão), `18_painel_metricas.png` (aba Métricas e variáveis), `19_painel_drift.png` (aba Drift).
+Capturas pelo autor depois de abrir o painel: `17_painel_previsao.png` (aba Previsão), `18_painel_metricas.png` (aba Métricas e variáveis), `19_painel_drift.png` (aba Drift) e `19_painel_drift_close.png` (detalhe com as 13 linhas da tabela de drift, que exige rolagem).
