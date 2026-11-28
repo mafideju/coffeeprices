@@ -1,11 +1,21 @@
 <!--
 Sync Impact Report
+Version change: 1.1.0 -> 1.2.0 (MINOR; emenda aprovada pelo autor em 2026-11-28)
+Modified principles: III (acrescentados: métricas complementares, uso do teste, modelo
+final e análise de sensibilidade; nada removido)
+Added sections: nenhuma (acrescentados itens em Additional Constraints: dados e
+dependências)
+Removed sections: nenhum
+Templates requiring updates: nenhum alterado; plan/spec/tasks da Fase C devem seguir
+as novas regras.
+Follow-up TODOs: nenhum.
+
+Histórico anterior
 Version change: 1.0.0 -> 1.1.0
 Modified principles: II (esclarecimento da climatologia); III (divisão com intervalo
 de segurança, métricas de decisão e critério de aceitação)
 Added sections: nenhuma
 Removed sections: nenhum
-Follow-up TODOs: nenhum.
 -->
 
 # Constituição do Projeto Café
@@ -32,7 +42,7 @@ alvo das últimas linhas de treino cairia dentro do teste. Na modelagem, o taman
 intervalo vem de `GAP_MESES` em `src/config.py`. `ANO_FIM_TREINO` (2022) continua sendo
 usado apenas na coluna `periodo` e na climatologia das anomalias (Princípio II), e MUST NOT
 definir o treino da modelagem. Ajustes de hiperparâmetros MUST usar validação temporal com
-o mesmo intervalo, apenas sobre o treino. O teste MUST ser usado uma única vez, ao final.
+o mesmo intervalo, apenas sobre o treino. O teste MUST ser usado uma única vez, ao final, para decisões de modelagem; leituras adicionais seguem o parágrafo "Uso do teste" (v1.2.0).
 
 Todo modelo MUST ser comparado com baselines. As métricas de decisão são: macro-F1 e
 acurácia balanceada na classificação; RMSE e MAE na regressão. MAPE e acurácia simples
@@ -40,6 +50,29 @@ MUST NOT ser métricas de decisão, porque o alvo cruza zero e as classes são d
 no teste. Se um modelo não superar os baselines, o resultado MUST ser relatado como está,
 sem alterar a metodologia para melhorá-lo. Um resultado modesto, porém bem analisado, é
 aceitável.
+
+Métricas complementares: o modelo oficial do relatório final da disciplina exige acurácia,
+precisão, recall, F1 e AUC-ROC. Essas métricas MUST ser reportadas como complementares,
+junto com as métricas de decisão (macro-F1 e acurácia balanceada), sempre com a ressalva
+de que a acurácia simples engana no teste desbalanceado (70% de alta). Precisão, recall e
+F1 MUST ser informados por classe (alta e queda). AUC-ROC só para modelos que produzem
+probabilidade. As métricas complementares MUST NOT mudar nenhuma decisão de modelagem.
+
+Uso do teste: leituras adicionais do teste são permitidas apenas para calcular métricas
+complementares, diagnóstico de overfitting e análise de erros dos mesmos modelos
+congelados da Fase B. Retreinar, mudar variáveis, grades, pesos ou hiperparâmetros olhando
+o teste continua proibido.
+
+Modelo final: o modelo final para implantação é o Random Forest de classificação
+(`rf_classificacao`), escolhido pelo autor em 2026-11-28, depois da avaliação no teste. A
+escolha MUST ser descrita como posterior ao teste, com a informação de que a validação
+cruzada favoreceu a regressão logística (macro-F1 agrupado 0,7778 contra 0,5982).
+
+Análise de sensibilidade: variante pré-registrada com o preço internacional do robusta
+(proxy do conilon): mesmas 13 variáveis mais `robusta_usd_kg_var6m` e
+`robusta_usd_kg_var12m`, mesmo protocolo (mesma validação cruzada, grades, pesos, semente
+e tolerâncias). O resultado MUST ser relatado como está e MUST NOT substituir o modelo
+final nem as 13 variáveis do modelo principal.
 
 ### IV. Simplicidade e Configuração Central
 O código MUST preferir soluções curtas, legíveis e adequadas a quem está começando em
@@ -65,6 +98,14 @@ dependência exige justificativa. Resultados, limitações, ausências e problem
 das fontes MUST ser descritos com transparência. Correlações com alvos de janelas futuras
 sobrepostas não podem ser apresentadas como evidência causal.
 
+Dados: a Fase C MUST NOT recoletar dados das APIs: usa os arquivos já presentes em
+`dados/brutos/` (retrato até 2026-09), para manter os números comparáveis ao relatório
+parcial. A única leitura nova é a coluna 'Coffee, Robusta' da mesma planilha Pink Sheet já
+baixada.
+
+Dependências: `streamlit` é permitido apenas para o painel de implantação (pasta `app/`) e
+`pytest` apenas para testes (`requirements-dev.txt`). Nenhuma outra dependência nova.
+
 ## Development Workflow
 
 Os scripts de coleta e análise MUST ser executados individualmente e na ordem documentada
@@ -85,4 +126,4 @@ A conformidade deve ser revisada em cada mudança relevante e antes de seu commi
 conflito entre uma alteração proposta e as regras metodológicas deve ser levado ao autor
 antes da implementação.
 
-**Version**: 1.1.0 | **Ratified**: 2026-10-09 | **Last Amended**: 2026-10-09
+**Version**: 1.2.0 | **Ratified**: 2026-10-09 | **Last Amended**: 2026-11-28
