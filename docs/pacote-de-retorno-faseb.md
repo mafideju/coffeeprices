@@ -283,7 +283,7 @@ Figuras gravadas em C:\Projetos\Python\TCC\cafe-ml\cafe-ml\relatorio\figuras: 09
 
 Aviso do script: o treino da divisão 1 tem só 24 linhas (resultado instável). A nota agrupada se apoia em 6 meses de queda.
 
-### 5.7 Previsão ilustrativa para 2026-09 (T014, aprovada pelo autor)
+### 5.7 Previsão ilustrativa para 2026-09 (T014; uso como demonstração da implantação aprovado pelo autor em 2026-11-28)
 
 ```text
 PREVISÃO ILUSTRATIVA para 2026-09 (janela 2026-10 a 2027-09; não há valor real para comparar).
