@@ -61,11 +61,11 @@ GRADE_RF_MIN_SAMPLES_LEAF = [10, 5]
 TOLERANCIA_MACRO_F1 = 0.03        # absoluta
 TOLERANCIA_RMSE = 0.03            # relativa (3%)
 
-# --- Fase C: m?tricas complementares e modelo final ---
-MODELO_FINAL = "rf_classificacao"  # escolhido pelo autor em 2026-11-28, depois da avalia??o no teste
-MODELO_COMPARACAO = "logistica"    # a valida??o cruzada favoreceu a log?stica (0,7778 contra 0,5982)
+# --- Fase C: métricas complementares e modelo final ---
+MODELO_FINAL = "rf_classificacao"  # escolhido pelo autor em 2026-11-28, depois da avaliação no teste
+MODELO_COMPARACAO = "logistica"    # a validação cruzada favoreceu a logística (0,7778 contra 0,5982)
 AVISO_TESTE = "resultados indicativos: teste com 33 linhas (cerca de 3 janelas independentes)"
-# (acur?cia, F1 da classe alta) no teste, calculados das matrizes de confus?o da Fase B
+# (acurácia, F1 da classe alta) no teste, calculados das matrizes de confusão da Fase B
 ACURACIA_E_F1_ESPERADOS = {
     "baseline_maioria": (0.6970, 0.8214),
     "baseline_persistencia_sinal": (0.3636, 0.5116),

@@ -38,7 +38,8 @@ def montar_registro(prev, modelo):
 
 
 def resumir(reg, modelo):
-    """Contagem por ano e tipo; nos erros (FP, FN e ERRO = FP + FN) acrescenta média e máximo de alvo_acum_12m."""
+    """Contagem por ano e tipo (ERRO = FP + FN). Em FP e FN: média e máximo de alvo_acum_12m; em ERRO só o máximo
+    em valor absoluto, porque FP (queda real) e FN (alta real) têm sinais opostos e a média misturada engana."""
     linhas = []
     for ano in [2023, 2024, 2025, "todos"]:
         parte = reg if ano == "todos" else reg[reg["ano"] == ano]
