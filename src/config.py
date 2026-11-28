@@ -65,6 +65,8 @@ TOLERANCIA_RMSE = 0.03            # relativa (3%)
 MODELO_FINAL = "rf_classificacao"  # escolhido pelo autor em 2026-11-28, depois da avaliação no teste
 MODELO_COMPARACAO = "logistica"    # a validação cruzada favoreceu a logística (0,7778 contra 0,5982)
 AVISO_TESTE = "resultados indicativos: teste com 33 linhas (cerca de 3 janelas independentes)"
+RESSALVA_ACURACIA = ("A acurácia simples engana neste teste, que tem cerca de 70% de alta: o baseline que sempre "
+                     "prevê alta tem acurácia 0,6970 e não acerta nenhuma queda.")
 # (acurácia, F1 da classe alta) no teste, calculados das matrizes de confusão da Fase B
 ACURACIA_E_F1_ESPERADOS = {
     "baseline_maioria": (0.6970, 0.8214),

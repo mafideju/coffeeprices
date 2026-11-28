@@ -15,8 +15,7 @@ from sklearn.metrics import (accuracy_score, balanced_accuracy_score, confusion_
 
 import config
 
-RESSALVA = ("A acurácia simples engana neste teste, que tem cerca de 70% de alta: o baseline que sempre "
-            "prevê alta tem acurácia 0,6970 e não acerta nenhuma queda.")
+RESSALVA = config.RESSALVA_ACURACIA
 NOTA = "As métricas complementares não mudam nenhuma decisão de modelagem."
 MODELOS_COM_PROBA = ["logistica", "rf_classificacao"]
 
