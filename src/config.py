@@ -75,6 +75,7 @@ ACURACIA_E_F1_ESPERADOS = {
     "rf_classificacao": (0.5758, 0.6818),
 }
 TOLERANCIA_REPRODUCAO = 1e-4
+LIMITE_DRIFT_Z = 3                # alerta de drift quando |z| do mês passa de 3 desvios do treino
 
 # --- IPCA café moído (SIDRA) ---
 # Cole aqui os links de API gerados no SIDRA (veja o README, passo 2).

@@ -146,7 +146,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 ## T008 — Previsão em lote e drift (RF-07) [US6]
 
-- [ ] T008 [US6] Criar `src/16_prever_lote.py` e acrescentar `LIMITE_DRIFT_Z = 3` em `src/config.py`
+- [X] T008 [US6] Criar `src/16_prever_lote.py` e acrescentar `LIMITE_DRIFT_Z = 3` em `src/config.py`
   - **Uso**: `python src\16_prever_lote.py [AAAA-MM]`; sem argumento, usa o último mês com as 13 variáveis completas (2026-09).
   - **Previsão**: `rf_classificacao` (final) mais a logística para comparação, com classe prevista e probabilidade de alta, marcadas como indicativas (sem resultado real).
   - **Drift**: z-score de cada uma das 13 variáveis em relação à média e ao desvio do treino (do `StandardScaler` do pipeline, `ddof=0`); alerta se `|z| > LIMITE_DRIFT_Z`.
