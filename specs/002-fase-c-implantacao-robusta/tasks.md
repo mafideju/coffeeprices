@@ -37,7 +37,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 ## T001 — Constituição v1.2.0 conferida e dependências instaladas
 
-- [ ] T001 Conferir a emenda da constituição, o ponto de partida e instalar `streamlit` e `pytest`
+- [X] T001 Conferir a emenda da constituição, o ponto de partida e instalar `streamlit` e `pytest`
   - **Conferir**: `Select-String -Path .specify\memory\constitution.md -Pattern 'Version\*\*: 1.2.0','Last Amended\*\*: 2026-11-28'`; o Sync Impact Report lista 1.0.0 → 1.1.0 → 1.2.0; `rf_classificacao` aparece inteiro e numa linha só (`Get-Content docs\registro-de-correcoes.md -Tail 3`).
   - **Conferir o ponto de partida**: `git --no-pager status --short` vazio; `git --no-pager log --oneline -6` mostra os cinco commits de documentação (`2b9fc06`, `ae0bb4c`, `7cb16dd`, `7b35bf8` e o da definição do snapshot); `Test-Path ..\backup_dados_2026-11-28.zip` é `True`; `dados\` tem os 11 arquivos de sempre.
   - **Instalar**: guardar `pip list` (numpy, pandas, scikit-learn, matplotlib, openpyxl, requests, joblib); `.\.venv\Scripts\python.exe -m pip install streamlit pytest`; comparar de novo as versões e rodar `pip check`.
