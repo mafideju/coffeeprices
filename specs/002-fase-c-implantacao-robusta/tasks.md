@@ -107,7 +107,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 ## T005 — Diagnóstico de overfitting (RF-03) [US3]
 
-- [ ] T005 [US3] Criar `src/13_diagnostico_overfitting.py`
+- [X] T005 [US3] Criar `src/13_diagnostico_overfitting.py`
   - **Script 13**: para os 8 modelos, métrica no treino (modelo ajustado nas 72 linhas, previsão nas mesmas 72), na validação cruzada e no teste. Classificação: macro-F1, acurácia balanceada e acurácia. Regressão: RMSE e MAE. Coluna `diferenca_treino_menos_teste` e coluna `melhor`.
   - **Validação cruzada**: refazer as previsões agrupadas das 3 dobras, com a configuração escolhida de `hiperparametros_escolhidos.csv`, usando as funções do `09` (nunca o `main()`).
   - **Conferência (condição C2)**: macro-F1 e RMSE recalculados MUST bater com `validacao_cruzada.csv` (por exemplo 0,7778 na logística e 0,5982 no RF). Se não baterem, o script para sem gravar nada, e a tarefa é interrompida para o autor.
@@ -119,7 +119,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 ## T006 — Análise de erros (RF-04) [US4]
 
-- [ ] T006 [US4] Criar `src/14_analise_erros.py`
+- [X] T006 [US4] Criar `src/14_analise_erros.py`
   - **Entrada**: `relatorio\tabelas\previsoes_teste_proba.csv` (gerado no T004). Não carrega modelo nem treina.
   - **Saídas**: `relatorio\tabelas\erros_rf_classificacao.csv` (uma linha por mês do teste: real, previsto, probabilidade de alta, `alvo_acum_12m` e tipo VP/VN/FP/FN, 33 linhas); `relatorio\tabelas\erros_resumo.csv` (por ano 2023, 2024 e 2025 e por tipo de erro, média e máximo de `alvo_acum_12m` nos meses errados; mesma contagem para a logística); `relatorio\figuras\15_erros_rf_no_tempo.png` (série real, com os meses marcados como acerto, FP e FN).
   - **Esperado**: contagem VP 15, VN 4, FP 6, FN 8 (RF); soma dos erros por ano = 14; os tipos batem com a matriz do T004.
