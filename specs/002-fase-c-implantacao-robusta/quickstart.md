@@ -5,6 +5,7 @@
 - Fases A e B concluídas: `dados/processados/dataset_mensal.csv` (129 linhas, 49 colunas antes da Fase C), `modelagem_treino.csv`, `modelagem_teste.csv`, `modelos_treinados.joblib` e as tabelas da Fase B.
 - `.venv` ativo, execução sempre a partir da raiz do projeto.
 - Cópia de segurança da pasta `dados/` feita em 2026-11-28, fora do projeto: `..\backup_dados_2026-11-28.zip` (11 arquivos), com `Compress-Archive -Path dados -DestinationPath ..\backup_dados_2026-11-28.zip`. `dados/` não está no Git: se um arquivo for perdido, a única recuperação seria recoletar, o que traria meses novos e mudaria todos os números do relatório.
+- Definição: **snapshot de dados: cópia da pasta `dados/brutos/` de 2026-11-28, guardada pelo autor fora do repositório**. Os passos que falam em "snapshot" (mensagens de arquivo ausente, Passo 5 e README) se referem a essa cópia.
 - Regra: nenhum passo deste roteiro, nenhum teste e nenhum script move, renomeia ou apaga arquivos reais de `dados/`. Os scripts só regravam as próprias saídas (por exemplo, o `06` regrava `dataset_mensal.csv`), e o teste da mensagem de arquivo ausente usa uma pasta temporária.
 - Antes de instalar, a compatibilidade já foi verificada (`pip install --dry-run streamlit pytest` e `pip check`: sem conflito). Instalação: `pip install streamlit pytest` e depois `pip install -r requirements-dev.txt`; `pip check` deve continuar limpo.
 

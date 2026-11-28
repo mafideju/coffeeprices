@@ -25,7 +25,7 @@ description: "Tarefas da Fase C do cafe-ml: reprodução da Fase B, métricas co
 
 ## Pré-condição (antes do T001)
 
-Os três commits de documentação autorizados pelo autor, nesta ordem (já feitos: `2b9fc06`, `ae0bb4c` e `7cb16dd`), e um quarto commit com os ajustes da análise (`docs: align phase C spec, plan and tasks with analysis`), com a árvore limpa no fim:
+Cinco commits de documentação, com a árvore limpa no fim. Os três primeiros foram autorizados pelo autor, nesta ordem (já feitos: `2b9fc06`, `ae0bb4c` e `7cb16dd`); o quarto, `docs: align phase C spec, plan and tasks with analysis` (`7b35bf8`), traz os ajustes da análise; o quinto, `docs: define data snapshot and fix commit count in phase C tasks`, fecha os achados L1 e L2. Os três autorizados:
 
 1. `docs: amend constitution to v1.2.0 for phase C` (`.specify/memory/constitution.md` + a linha da emenda em `docs/registro-de-correcoes.md`)
 2. `docs: fix approval date of illustrative forecast in phase B report` (`docs/pacote-de-retorno-faseb.md` + a linha correspondente do registro)
@@ -39,7 +39,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 - [ ] T001 Conferir a emenda da constituição, o ponto de partida e instalar `streamlit` e `pytest`
   - **Conferir**: `Select-String -Path .specify\memory\constitution.md -Pattern 'Version\*\*: 1.2.0','Last Amended\*\*: 2026-11-28'`; o Sync Impact Report lista 1.0.0 → 1.1.0 → 1.2.0; `rf_classificacao` aparece inteiro e numa linha só (`Get-Content docs\registro-de-correcoes.md -Tail 3`).
-  - **Conferir o ponto de partida**: `git --no-pager status --short` vazio; `git --no-pager log --oneline -4` mostra os três commits de documentação; `Test-Path ..\backup_dados_2026-11-28.zip` é `True`; `dados\` tem os 11 arquivos de sempre.
+  - **Conferir o ponto de partida**: `git --no-pager status --short` vazio; `git --no-pager log --oneline -6` mostra os cinco commits de documentação (`2b9fc06`, `ae0bb4c`, `7cb16dd`, `7b35bf8` e o da definição do snapshot); `Test-Path ..\backup_dados_2026-11-28.zip` é `True`; `dados\` tem os 11 arquivos de sempre.
   - **Instalar**: guardar `pip list` (numpy, pandas, scikit-learn, matplotlib, openpyxl, requests, joblib); `.\.venv\Scripts\python.exe -m pip install streamlit pytest`; comparar de novo as versões e rodar `pip check`.
   - **Arquivos**: `requirements.txt` (acrescentar `streamlit`); `requirements-dev.txt` novo com `-r requirements.txt` e `pytest`. O `requirements-lock.txt` fica para o T011.
   - **Esperado**: versão 1.2.0; nenhuma versão das bibliotecas da Fase B muda; as dependências indiretas novas do `streamlit` são só as previstas em `research.md` (a aprovação do autor cobre essas indiretas, registrada em `docs/registro-de-correcoes.md`; a lista completa aparece no `requirements-lock.txt`, no T011); `pip check` sem conflito (se houver conflito: parar e mostrar). Nenhum arquivo de `relatorio/` muda.
@@ -191,7 +191,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 ## T011 — Documentação e fechamento (RF-10) [US8]
 
 - [ ] T011 [US8] README, LICENSE, requirements-lock e pacote de retorno
-  - **`README.md`**: passo a passo de 01 a 16, painel (`streamlit run app\painel.py`), testes (`pytest`), dependências (`requirements.txt`, `requirements-dev.txt`, `requirements-lock.txt`) e a regra de não recoletar dados. Seção "Reprodução" com as duas situações: (1) a partir do snapshot preservado de `dados/brutos/`, executar os scripts 05 em diante reproduz as tabelas de `relatorio/tabelas/` byte a byte (prova: `git status --short relatorio` vazio); (2) seguir o README do zero, com recoleta pelos scripts 01 a 04, reproduz o método, mas os números podem diferir, porque as fontes trazem meses novos e podem revisar valores. A descrição do modelo final no README segue o FR-014 (escolha posterior ao teste; validação cruzada favoreceu a logística, 0,7778 contra 0,5982). Comandos conferidos um a um.
+  - **`README.md`**: passo a passo de 01 a 16, painel (`streamlit run app\painel.py`), testes (`pytest`), dependências (`requirements.txt`, `requirements-dev.txt`, `requirements-lock.txt`) e a regra de não recoletar dados. Seção "Reprodução", que define o termo: "snapshot de dados: cópia da pasta `dados/brutos/` de 2026-11-28, guardada pelo autor fora do repositório". Ela explica as duas situações: (1) a partir do snapshot preservado de `dados/brutos/`, executar os scripts 05 em diante reproduz as tabelas de `relatorio/tabelas/` byte a byte (prova: `git status --short relatorio` vazio); (2) seguir o README do zero, com recoleta pelos scripts 01 a 04, reproduz o método, mas os números podem diferir, porque as fontes trazem meses novos e podem revisar valores. A descrição do modelo final no README segue o FR-014 (escolha posterior ao teste; validação cruzada favoreceu a logística, 0,7778 contra 0,5982). Comandos conferidos um a um.
   - **`LICENSE`**: MIT, autor Marcio Rodrigues, 2026.
   - **`requirements-lock.txt`**: `pip freeze` do `.venv`, gravado em UTF-8 sem BOM; lista também as dependências indiretas do `streamlit`, cobertas pela aprovação registrada em `docs/registro-de-correcoes.md`.
   - **`docs\pacote-de-retorno-faseC.md`**: no formato do `pacote-de-retorno-faseb.md`, com as saídas reais de cada script (12 a 16, painel, testes), as tabelas e figuras 13 a 19, as respostas para as seções 4.3, 5.1, 5.2, 5.3, 6.1, 6.4 e 6.5, a ressalva da acurácia simples ("A acurácia simples engana neste teste, que tem cerca de 70% de alta: o baseline que sempre prevê alta tem acurácia 0,6970 e não acerta nenhuma queda."), a ressalva de que a escolha do RF foi posterior ao teste (a CV favoreceu a logística, 0,7778 contra 0,5982; FR-014), a ressalva de amostra pequena do teste (33 linhas, cerca de 3 janelas independentes; FR-015) e as decisões, desvios e limitações.
@@ -205,7 +205,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 | Tarefa | Depende de | Observação |
 |--------|------------|------------|
-| T001 | pré-condição (3 commits) | instala as dependências |
+| T001 | pré-condição (5 commits de documentação) | instala as dependências |
 | T002 | T001 | MVP: bloqueia todas as outras |
 | T003 | T002 | gera as colunas do robusta, necessárias no T007 |
 | T004 | T002 | gera `previsoes_teste_proba.csv`, necessário no T006 |

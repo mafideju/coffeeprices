@@ -214,6 +214,7 @@ O autor quer testes automáticos simples e a documentação de reprodução atua
 
 ## Assumptions
 
+- Definição: **snapshot de dados: cópia da pasta `dados/brutos/` de 2026-11-28, guardada pelo autor fora do repositório**. É o ponto de partida da reprodução (SC-011); o autor também guarda, fora do repositório, a cópia de toda a pasta `dados/` (`..\backup_dados_2026-11-28.zip`).
 - Os dados em `dados/brutos/` (retrato até 2026-09) são usados como estão; nada é recoletado, para manter os números comparáveis ao relatório parcial.
 - As leituras adicionais do teste desta fase (reexecução da etapa 10, métricas complementares, diagnóstico e análise de erros) são permitidas pela constituição v1.2.0 porque tratam dos mesmos modelos congelados da Fase B.
 - A mudança da etapa 06 para incluir o robusta só é feita depois da confirmação da User Story 1, e só acrescenta colunas; as 13 variáveis do modelo principal não mudam.
