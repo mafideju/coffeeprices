@@ -1,0 +1,19 @@
+tarefa,modelo,metrica,melhor,base,robusta,diferenca_robusta_menos_base,hiperparametros_base,hiperparametros_robusta
+classificacao,logistica,nota_cv_macro_f1,maior,0.7777777777777777,0.7497517378351539,-0.02802603994262376,{'C': 1},{'C': 0.1}
+classificacao,logistica,macro_f1,maior,0.4994944388270981,0.5662285136501517,0.0667340748230536,{'C': 1},{'C': 0.1}
+classificacao,logistica,acuracia_balanceada,maior,0.5043478260869565,0.5760869565217391,0.07173913043478264,{'C': 1},{'C': 0.1}
+classificacao,logistica,acuracia,maior,0.5454545454545454,0.6060606060606061,0.06060606060606066,{'C': 1},{'C': 0.1}
+classificacao,logistica,f1_alta,maior,0.6511627906976745,0.6976744186046512,0.046511627906976716,{'C': 1},{'C': 0.1}
+classificacao,logistica,auc_roc,maior,0.6260869565217392,0.6956521739130435,0.06956521739130428,{'C': 1},{'C': 0.1}
+classificacao,rf_classificacao,nota_cv_macro_f1,maior,0.5982142857142857,0.645320197044335,0.047105911330049266,"{'max_depth': 2, 'min_samples_leaf': 5}","{'max_depth': 2, 'min_samples_leaf': 5}"
+classificacao,rf_classificacao,macro_f1,maior,0.5227272727272727,0.6329625884732053,0.1102353157459326,"{'max_depth': 2, 'min_samples_leaf': 5}","{'max_depth': 2, 'min_samples_leaf': 5}"
+classificacao,rf_classificacao,acuracia_balanceada,maior,0.5260869565217392,0.6478260869565218,0.12173913043478257,"{'max_depth': 2, 'min_samples_leaf': 5}","{'max_depth': 2, 'min_samples_leaf': 5}"
+classificacao,rf_classificacao,acuracia,maior,0.5757575757575758,0.6666666666666666,0.09090909090909083,"{'max_depth': 2, 'min_samples_leaf': 5}","{'max_depth': 2, 'min_samples_leaf': 5}"
+classificacao,rf_classificacao,f1_alta,maior,0.6818181818181818,0.7441860465116279,0.06236786469344613,"{'max_depth': 2, 'min_samples_leaf': 5}","{'max_depth': 2, 'min_samples_leaf': 5}"
+classificacao,rf_classificacao,auc_roc,maior,0.6695652173913043,0.7391304347826086,0.06956521739130439,"{'max_depth': 2, 'min_samples_leaf': 5}","{'max_depth': 2, 'min_samples_leaf': 5}"
+regressao,ridge,nota_cv_rmse,menor,31.500786050039906,31.278436246685995,-0.22234980335391086,{'alpha': 100},{'alpha': 100}
+regressao,ridge,rmse,menor,37.93009489160884,32.274003485541954,-5.656091406066885,{'alpha': 100},{'alpha': 100}
+regressao,ridge,mae,menor,32.31034857529037,27.69298999352776,-4.617358581762609,{'alpha': 100},{'alpha': 100}
+regressao,rf_regressao,nota_cv_rmse,menor,34.633523347223175,34.637873986678,0.0043506394548273875,"{'max_depth': 2, 'min_samples_leaf': 10}","{'max_depth': 2, 'min_samples_leaf': 10}"
+regressao,rf_regressao,rmse,menor,38.45112252969505,27.301396583644497,-11.149725946050552,"{'max_depth': 2, 'min_samples_leaf': 10}","{'max_depth': 2, 'min_samples_leaf': 10}"
+regressao,rf_regressao,mae,menor,32.47233757676058,23.00055450260582,-9.47178307415476,"{'max_depth': 2, 'min_samples_leaf': 10}","{'max_depth': 2, 'min_samples_leaf': 10}"

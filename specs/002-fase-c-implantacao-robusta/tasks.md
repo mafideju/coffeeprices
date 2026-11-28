@@ -130,7 +130,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 ## T007 — Variante com robusta (RF-06) [US5]
 
-- [ ] T007 [US5] Criar `src/15_sensibilidade_robusta.py` (condição C1)
+- [X] T007 [US5] Criar `src/15_sensibilidade_robusta.py` (condição C1)
   - **Reaproveitamento**: `importlib.import_module("09_treinar_modelos")` e chamar apenas as funções auxiliares (`nota_configuracao`, `ajustar_modelo` etc.), NUNCA o `main()` (é ele que grava `validacao_cruzada.csv`, `hiperparametros_escolhidos.csv` e `modelos_treinados.joblib`).
   - **Troca das variáveis**: `config.FEATURES_MODELO` é trocado por `FEATURES_MODELO_ROBUSTA` dentro de `try/finally`, que restaura a lista original mesmo com erro.
   - **Hash**: imprimir o SHA-256 de `validacao_cruzada.csv`, `hiperparametros_escolhidos.csv` e `modelos_treinados.joblib` antes e depois; o script confirma que são idênticos e dá erro se não forem.
