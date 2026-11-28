@@ -159,13 +159,13 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 ## T009 — Painel Streamlit (RF-08) [US7]
 
-- [ ] T009 [US7] Criar `app/painel.py` (só leitura; não treina nada)
+- [X] T009 [US7] Criar `app/painel.py` (só leitura; não treina nada)
   - **Fontes**: os CSVs de `dados\processados` e `relatorio\tabelas` e `modelos_treinados.joblib` (só para mostrar os hiperparâmetros do RF); `src` entra no `sys.path`; constantes vêm do `config.py`.
   - **Abas**: (a) série do IPCA do café moído e variação em 12 meses; (b) previsão do último mês (classe, probabilidade, aviso de resultado indicativo); (c) tabela de métricas completas e matriz de confusão do RF; (d) importância das variáveis; (e) alertas de drift; (f) limitações em texto curto, com no mínimo estes 5 itens: amostra de teste pequena (33 linhas, cerca de 3 janelas independentes; FR-015); RF escolhido depois do teste, com a validação cruzada favorecendo a logística (0,7778 contra 0,5982; FR-014); só arábica no modelo principal, café moído é blend; previsões indicativas; dados até 2026-09. A aba Métricas e variáveis traz a ressalva da acurácia simples do T004. Mensagem clara se faltar tabela ("rode o script NN").
   - **Verificação**: `streamlit.testing.v1.AppTest` sem exceção; `streamlit run app\painel.py --server.headless true` como processo assíncrono, `curl http://localhost:8501/_stcore/health` devolve `ok`; depois encerrar com `Stop-Process -Id <PID>` do processo iniciado.
   - **Esperado**: o painel abre sem erro e nenhum arquivo de dados é alterado (comparar hashes antes e depois).
   - **Commit**: `feat: add read-only Streamlit dashboard` (`app/painel.py`)
-  - 🛑 **PARADA**: o autor abre o painel (`streamlit run app\painel.py`) e salva as 3 capturas em `relatorio\figuras\17_painel_previsao.png`, `18_painel_metricas.png` e `19_painel_drift.png`. Depois, confirmar a existência dos 3 arquivos e commitar: `docs: add dashboard screenshots` (as três figuras).
+  - 🛑 **PARADA**: o autor abre o painel (`streamlit run app\painel.py`) e salva as capturas em `relatorio\figuras\17_painel_previsao.png`, `18_painel_metricas.png`, `19_painel_drift.png` e `19_painel_drift_close.png` (detalhe com as 13 linhas da tabela de drift, que no painel exige rolagem). Depois, confirmar a existência dos 4 arquivos e commitar: `docs: add dashboard screenshots` (as quatro figuras).
 
 ---
 
