@@ -171,7 +171,7 @@ O registro tinha as duas primeiras linhas no mesmo arquivo; elas foram separadas
 
 ## T010 — Testes automáticos (RF-09) [US8]
 
-- [ ] T010 [US8] Criar `pytest.ini`, `tests/conftest.py` e os 4 arquivos de teste; acrescentar `METRICAS_ESPERADAS_FASE_B` em `src/config.py`
+- [X] T010 [US8] Criar `pytest.ini`, `tests/conftest.py` e os 4 arquivos de teste; acrescentar `METRICAS_ESPERADAS_FASE_B` em `src/config.py`
   - **`config.py`**: `METRICAS_ESPERADAS_FASE_B` com os valores do T002 (macro-F1, acurácia balanceada e RMSE dos 8 modelos).
   - **`pytest.ini`**: `pythonpath = src`, `testpaths = tests`.
   - **`tests/conftest.py`**: fixtures de leitura; mapeamento arquivo → script. Quando falta arquivo de `dados/`, o teste FALHA (não pula), com um dos três formatos da mensagem de `test_arquivos_ausentes.py` (script exato a rodar; para os arquivos dos scripts 01 a 04, restaurar o snapshot em vez de recoletar).

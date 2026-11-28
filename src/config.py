@@ -75,6 +75,17 @@ ACURACIA_E_F1_ESPERADOS = {
     "rf_classificacao": (0.5758, 0.6818),
 }
 TOLERANCIA_REPRODUCAO = 1e-4
+# macro-F1 e acurácia balanceada (classificação) e RMSE (regressão) no teste, da Fase B (4 casas)
+METRICAS_ESPERADAS_FASE_B = {
+    "baseline_maioria": {"macro_f1": 0.4107, "acuracia_balanceada": 0.5000},
+    "baseline_persistencia_sinal": {"macro_f1": 0.2993, "acuracia_balanceada": 0.2891},
+    "logistica": {"macro_f1": 0.4995, "acuracia_balanceada": 0.5043},
+    "rf_classificacao": {"macro_f1": 0.5227, "acuracia_balanceada": 0.5261},
+    "baseline_media": {"rmse": 35.0413},
+    "baseline_persistencia": {"rmse": 55.8725},
+    "ridge": {"rmse": 37.9301},
+    "rf_regressao": {"rmse": 38.4511},
+}
 LIMITE_DRIFT_Z = 3                # alerta de drift quando |z| do mês passa de 3 desvios do treino
 
 # --- IPCA café moído (SIDRA) ---
