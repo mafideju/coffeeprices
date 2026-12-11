@@ -59,3 +59,13 @@ Textos fixos, sempre visíveis:
 ### 3.5 Todo resultado é relatado
 
 Inclusive "nenhum bloco entrou", sinais contrários ao esperado e lacunas das fontes.
+
+### 3.6 Adendo de 2026-12-11 (antes de qualquer cálculo com o alvo)
+
+Definições operacionais que o texto das seções 3.1 a 3.5 não fixava. Nada do texto anterior foi alterado.
+
+- **a. Idade do levantamento da Conab (A4).** `conab_meses_desde_divulgacao` conta meses de calendário entre o mês da `data_divulgacao` do levantamento usado e o mês da previsão. O A4 da Conab dispara com mais de 6.
+- **b. Atraso do clima da Bahia (A4).** Meses de calendário entre o último mês com dado da Bahia e o mês da previsão. O A4 do clima dispara com mais de 2.
+- **c. Desvio padrão.** O z do A5 e o z do drift (A1) usam desvio padrão populacional (`ddof = 0`), como no script 16.
+- **d. Janela do A5.** Os 3 últimos meses com dado da Bahia até o mês da previsão; o painel mostra quais meses são. A climatologia é a mesma janela de 3 meses de calendário em cada ano, só com janelas inteiras dentro de 2015-01 a 2022-12 (quando a janela cruza a virada do ano, são 7 janelas). O z e a regra da estação seca (média climatológica menor que 0,5 mm/dia) são calculados por ponto, DOM_BASILIO e PIATA.
+- **e. Divergência (A3).** A classe de cada modelo é a do `predict()`, com limiar 0,5; os limiares 0,40 e 0,65 valem só para o estado.
