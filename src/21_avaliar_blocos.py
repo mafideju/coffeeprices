@@ -20,6 +20,7 @@ import pandas as pd
 from sklearn.model_selection import TimeSeriesSplit
 
 import config
+import alertas
 
 sensibilidade = importlib.import_module("15_sensibilidade_robusta")
 treinar = importlib.import_module("09_treinar_modelos")
@@ -134,6 +135,67 @@ def gravar_modelo_producao(pipes_r, esc_r, treino_r, nota_cv_rf, nota_cv_log):
     return descricao
 
 
+def politica_nos_meses_do_teste(producao, teste_r):
+    """Política de alertas aplicada ao modelo de produção gravado, mês a mês, nos 33 meses do teste.
+
+    Só estado e A1 a A3 entram: A4 e A5 são informativos e não mudam o estado. Limiares não ajustados.
+    """
+    variaveis = producao["variaveis"]
+    rf, logistica = producao["pipelines"]["rf_classificacao"], producao["pipelines"]["logistica"]
+    linhas = []
+    for i in range(len(teste_r)):
+        X = teste_r.iloc[[i]][variaveis]
+        p_rf, classe_rf, classe_logistica = alertas.classes_dos_modelos(rf, logistica, X)
+        z = alertas.z_producao(rf, X)
+        resultado = alertas.avaliar_alertas(p_rf, classe_rf, classe_logistica, z, None, None, None, None)
+        estado, alvo = resultado["estado"], int(teste_r.iloc[i]["alvo_alta"])
+        if estado == config.ESTADO_SEM_INDICACAO:
+            desfecho = "sem indicação"
+        else:
+            desfecho = "acerto" if (estado == config.ESTADO_ALTA) == (alvo == 1) else "erro"
+        linha = {"mes": f"{teste_r.iloc[i]['mes']:%Y-%m}", "proba_alta_rf": p_rf, "classe_rf": classe_rf,
+                 "classe_logistica": classe_logistica, "estado": estado,
+                 "alertas": ";".join(a["codigo"] for a in resultado["alertas"] if a["muda_estado"]),
+                 "alvo_alta": alvo, "resultado": desfecho, "rotulo": "leitura não independente"}
+        linha.update({f"z_{v}": z[v] for v in variaveis})
+        linhas.append(linha)
+    return pd.DataFrame(linhas)
+
+
+def gravar_politica_teste(tabela):
+    """Grava politica_alertas_teste.csv, que registra o que o autor viu antes da decisão dos blocos.
+
+    Nunca sobrescreve: se o arquivo já existe e o conteúdo é igual, só confere; se difere, para e pergunta.
+    """
+    caminho = verificar_gravacao(config.TABELAS / "politica_alertas_teste.csv")
+    conteudo = tabela.to_csv(index=False, lineterminator="\n").encode("utf-8")
+    if caminho.exists():
+        if caminho.read_bytes().replace(b"\r\n", b"\n") != conteudo:
+            parar(f"{caminho.name} já existe com conteúdo diferente do resultado atual e não foi regravado. "
+                  f"Terminando com erro (código 1), sem pedir resposta no terminal: o autor decide antes de qualquer troca.")
+        print(f"{caminho.name} já existe e é idêntico ao resultado atual; não foi regravado.")
+        return
+    caminho.write_bytes(conteudo)
+    print(f"Gravado: {caminho.name}")
+
+
+def imprimir_politica(tabela):
+    print(f"\nPOLÍTICA DE ALERTAS nos {len(tabela)} meses do teste, com o modelo de produção gravado "
+          f"(limiares {config.LIMIAR_QUEDA:.2f} e {config.LIMIAR_ALTA:.2f} fixados antes, não ajustados; "
+          f"A4 e A5 são informativos e ficam fora; {LEITURA_NAO_INDEPENDENTE}).")
+    for estado in (config.ESTADO_QUEDA, config.ESTADO_ALTA, config.ESTADO_SEM_INDICACAO):
+        parte = tabela[tabela["estado"] == estado]
+        meses = ", ".join(parte["mes"]) if len(parte) else "nenhum"
+        print(f"  {estado}: {len(parte)} meses ({meses})")
+    indicados = tabela[tabela["estado"] != config.ESTADO_SEM_INDICACAO]
+    acertos = int((indicados["resultado"] == "acerto").sum())
+    print(f"  Meses com indicação: {len(indicados)}; acertos {acertos} e erros {len(indicados) - acertos}.")
+    for codigo in ("A1", "A2", "A3"):
+        marcados = tabela[tabela["alertas"].str.contains(codigo, na=False)]
+        print(f"  {codigo} em {len(marcados)} meses" + (f" ({', '.join(marcados['mes'])})" if len(marcados) else ""))
+    print(f"  Alta no alvo em {int(tabela['alvo_alta'].sum())} dos {len(tabela)} meses.")
+
+
 def somente_r():
     antes = sensibilidade.hashes()
     print("SHA-256 dos arquivos da Fase B ANTES:")
@@ -164,6 +226,11 @@ def somente_r():
     print(f"AVISO: {config.AVISO_TESTE}")
     rf = met_r["rf_classificacao"]
     print(f"RF no teste (macro-F1 {rf['macro_f1']:.4f}, AUC-ROC {rf['auc_roc']:.4f}): {LEITURA_NAO_INDEPENDENTE}.")
+
+    producao = joblib.load(config.MODELO_PRODUCAO_JOBLIB)
+    tabela = politica_nos_meses_do_teste(producao, teste_r)
+    imprimir_politica(tabela)
+    gravar_politica_teste(tabela)
 
     depois = sensibilidade.hashes()
     print("\nSHA-256 dos arquivos da Fase B DEPOIS:")

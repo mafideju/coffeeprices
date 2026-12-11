@@ -127,6 +127,42 @@ METRICAS_ESPERADAS_ROBUSTA = {
     "tolerancia": 1e-4,
 }
 
+# --- Fase D: política de alertas (pré-registro 3.4 e adendos 3.6 e 3.7; limiares fixados por raciocínio, nunca ajustados no teste) ---
+LIMIAR_QUEDA = 0.40               # P <= 0,40: "tendência de queda"
+LIMIAR_ALTA = 0.65                # P >= 0,65: "tendência de alta"; entre os dois, "sem indicação" (A2)
+# A1 usa LIMITE_DRIFT_Z (|z| > 3, definido acima, o mesmo do script 16)
+LIMITE_MESES_CONAB = 6            # A4: levantamento da Conab com mais de 6 meses de calendário
+LIMITE_MESES_CLIMA_BAHIA = 2      # A4: último mês de clima da Bahia a mais de 2 meses do mês da previsão
+LIMITE_Z_CHUVA = -1               # A5: z da chuva de 3 meses <= -1
+LIMITE_CHUVA_SECA_MM_DIA = 0.5    # A5 não se aplica se a média climatológica da janela for menor que isto
+JANELA_CHUVA_MESES = 3
+PONTOS_ALERTA_CHUVA = ("DOM_BASILIO", "PIATA")
+ESTADO_QUEDA = "tendência de queda"
+ESTADO_ALTA = "tendência de alta"
+ESTADO_SEM_INDICACAO = "sem indicação"
+# {valor}, {limite}, {ponto} e {variaveis} são preenchidos por alertas.avaliar_alertas
+TEXTOS_ALERTAS = {
+    "A1": "Drift: {variaveis} a mais de {limite} desvios da média do treino (maior |z| = {valor}); estado: sem indicação.",
+    "A1_nc": "Drift: z não calculável para {variaveis}.",
+    "A2": "Sinal fraco: probabilidade de alta de {valor}, entre {limite}; estado: sem indicação.",
+    "A3": "Divergência: o RF e a logística de produção preveem classes diferentes ({valor}); estado: sem indicação.",
+    "A3_nc": "Divergência: classe de um dos modelos não informada; não calculável.",
+    "A4_conab": "Dados defasados: o levantamento da Conab usado tem {valor} meses (limite: mais de {limite}).",
+    "A4_conab_nc": "Dados defasados: idade do levantamento da Conab não calculável.",
+    "A4_clima": "Dados defasados: o último mês de clima da Bahia está {valor} meses antes do mês da previsão (limite: mais de {limite}).",
+    "A4_clima_nc": "Dados defasados: atraso do clima da Bahia não calculável.",
+    "A5": "Chuva baixa em {ponto}: z da chuva média dos últimos 3 meses = {valor}, no limite de {limite} ou abaixo.",
+    "A5_seca": "Chuva baixa em {ponto}: não se aplica, estação seca (média climatológica da janela menor que {limite} mm/dia).",
+    "A5_incompleta": "Chuva baixa em {ponto}: não calculável, janela incompleta (falta algum dos 3 meses); nada foi preenchido.",
+}
+# Copiados literalmente da seção 3.4 de docs/preregistro-faseD.md
+TEXTOS_FIXOS_PAINEL = [
+    "Previsão indicativa; não é recomendação de compra, venda ou estocagem.",
+    "Alta é confirmação, não ordem de segurar a safra.",
+    "O modelo errou justamente nas viradas (2023 e 2025).",
+    "Antes de decidir, converse com a cooperativa e com a assistência técnica.",
+]
+
 # --- Clima: pontos de referência em regiões cafeeiras (latitude, longitude) ---
 # Coordenadas aproximadas dos municípios; documente e justifique no relatório.
 PONTOS_CLIMA = {
