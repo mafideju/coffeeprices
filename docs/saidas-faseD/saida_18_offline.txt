@@ -1,0 +1,30 @@
+NASA POWER (--offline): lido clima_pontos_bahia.csv, nada foi baixado.
+
+NASA POWER por ponto (chuva_mm_dia):
+  DOM_BASILIO  142 meses, de 2015-01 a 2026-10; último mês com chuva 2026-10; ausentes: chuva 0, temp_min 0, temp_max 0
+  PIATA        142 meses, de 2015-01 a 2026-10; último mês com chuva 2026-10; ausentes: chuva 0, temp_min 0, temp_max 0
+  BRUMADO      142 meses, de 2015-01 a 2026-10; último mês com chuva 2026-10; ausentes: chuva 0, temp_min 0, temp_max 0
+
+Pares de pontos na mesma célula da grade (séries idênticas)?
+  DOM_BASILIO e PIATA: diferentes (diferença máxima da chuva 4.750 mm/dia)
+  DOM_BASILIO e BRUMADO: IDÊNTICAS (mesma célula)
+  PIATA e BRUMADO: diferentes (diferença máxima da chuva 4.750 mm/dia)
+
+INMET: (--offline: sem rede)
+
+Gravados: inmet_mensal.csv (414 linhas) e inmet_completude.csv (39 linhas)
+
+COMPLETUDE do INMET (meses válidos: pelo menos 80% das horas com registro de chuva):
+  A425 2015-2022: 84 de 96 meses válidos (87.5%)
+  A430 2015-2022: 89 de 96 meses válidos (92.7%)
+  A433 2015-2022: 90 de 96 meses válidos (93.8%)
+  Por ano (meses válidos/totais):
+   A425: 2015 12/12, 2016 11/12, 2017 10/12, 2018 12/12, 2019 12/12, 2020 12/12, 2021 3/12, 2022 12/12, 2023 6/12, 2024 11/12, 2025 0/12, 2026 0/6
+   A430: 2015 12/12, 2016 10/12, 2017 9/12, 2018 12/12, 2019 12/12, 2020 12/12, 2021 10/12, 2022 12/12, 2023 12/12, 2024 10/12, 2025 0/12, 2026 0/6
+   A433: 2015 12/12, 2016 8/12, 2017 12/12, 2018 12/12, 2019 12/12, 2020 12/12, 2021 10/12, 2022 12/12, 2023 12/12, 2024 12/12, 2025 10/12, 2026 0/6
+
+VALIDAÇÃO do NASA POWER contra o INMET (só meses válidos nas duas fontes; viés = POWER − INMET):
+  A433 x BRUMADO: 124 meses em comum; correlação da chuva 0.877; correlação das anomalias 0.841; viés +0.256 mm/dia
+  A430 x PIATA: 111 meses em comum; correlação da chuva 0.720; correlação das anomalias 0.657; viés +0.201 mm/dia
+
+Meses depois de 2026-06 nunca alimentam o modelo. O INMET serve só para validação e contexto; o A4 e o A5 usam o NASA POWER.

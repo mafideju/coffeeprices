@@ -163,6 +163,28 @@ TEXTOS_FIXOS_PAINEL = [
     "Antes de decidir, converse com a cooperativa e com a assistência técnica.",
 ]
 
+# --- Fase D: clima da Bahia (NASA POWER e INMET; só acréscimos) ---
+PONTOS_BAHIA = {
+    "DOM_BASILIO": (-13.7565, -41.7677),
+    "PIATA": (-13.155556, -41.774167),      # coordenadas da estação INMET A430
+    "BRUMADO": (-14.181944, -41.672222),    # coordenadas da estação INMET A433; só validação
+}
+ESTACOES_INMET = {"A433": "BRUMADO", "A430": "PIATA", "A425": None}   # estação -> ponto do NASA POWER (A425 não tem ponto)
+ESTACOES_INMET_OPCIONAIS = ("A425",)
+ANO_BAHIA_INICIO = 2015
+ANO_CLIMATOLOGIA_INICIO = 2015
+ANO_CLIMATOLOGIA_FIM = ANO_FIM_TREINO
+INMET_ANO_INICIO = 2015
+INMET_ANO_FIM = 2026
+INMET_MES_FIM = 6                    # o ZIP de 2026 vai até 30/06; meses depois disso nunca alimentam o modelo
+MIN_HORAS_CHUVA = 0.80               # mês válido: pelo menos 80% das horas com registro de chuva
+MIN_MESES_VALIDOS_INMET = 0.50       # abaixo disso (2015 a 2022) o 18 para e pergunta ao autor
+FUSO_INMET_HORAS = -3                # UTC-3: dia local antes de agrupar
+URL_INMET_HISTORICO = "https://portal.inmet.gov.br/dadoshistoricos"
+URL_INMET_ZIP = "https://portal.inmet.gov.br/uploads/dadoshistoricos/{ano}.zip"
+PASTA_CACHE_INMET = RAIZ.parent / "cache_inmet"      # fora do repositório, ao lado da raiz
+PASTA_INMET = DADOS_BRUTOS / "inmet"                  # só os CSV das estações; entra no snapshot
+
 # --- Clima: pontos de referência em regiões cafeeiras (latitude, longitude) ---
 # Coordenadas aproximadas dos municípios; documente e justifique no relatório.
 PONTOS_CLIMA = {

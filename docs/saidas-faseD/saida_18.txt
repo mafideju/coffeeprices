@@ -1,0 +1,58 @@
+Baixando DOM_BASILIO (NASA POWER)...
+Baixando PIATA (NASA POWER)...
+Baixando BRUMADO (NASA POWER)...
+Gravado: clima_pontos_bahia.csv (426 linhas)
+
+NASA POWER por ponto (chuva_mm_dia):
+  DOM_BASILIO  142 meses, de 2015-01 a 2026-10; último mês com chuva 2026-10; ausentes: chuva 0, temp_min 0, temp_max 0
+  PIATA        142 meses, de 2015-01 a 2026-10; último mês com chuva 2026-10; ausentes: chuva 0, temp_min 0, temp_max 0
+  BRUMADO      142 meses, de 2015-01 a 2026-10; último mês com chuva 2026-10; ausentes: chuva 0, temp_min 0, temp_max 0
+
+Pares de pontos na mesma célula da grade (séries idênticas)?
+  DOM_BASILIO e PIATA: diferentes (diferença máxima da chuva 4.750 mm/dia)
+  DOM_BASILIO e BRUMADO: IDÊNTICAS (mesma célula)
+  PIATA e BRUMADO: diferentes (diferença máxima da chuva 4.750 mm/dia)
+
+INMET:
+INMET 2015: obtendo o ZIP...
+  2015: tentativa 1 de 6 interrompida (ChunkedEncodingError)
+  2015: SHA-256 do ZIP 93ea17021cf7dc17fea5faccad30f1da1f97805acf502415e7246737cb325e91 (97967689 bytes); estações no ZIP: A425, A430, A433
+INMET 2016: obtendo o ZIP...
+  2016: SHA-256 do ZIP 62a88787f1d976d7898dba2acbf5874f79cd486816e6d9531c53966557eb20a6 (102439056 bytes); estações no ZIP: A425, A430, A433
+INMET 2017: obtendo o ZIP...
+  2017: SHA-256 do ZIP 0f620edffe32a9df55e2c0619f5f9d2fe9965ffe2fa03bfa48abac4a4a34c061 (109677898 bytes); estações no ZIP: A425, A430, A433
+INMET 2018: obtendo o ZIP...
+  2018: SHA-256 do ZIP ca44308b336e72d830ab1daedef45a59debc2f52bfda1a8be02c1e3d948861bb (117898042 bytes); estações no ZIP: A425, A430, A433
+INMET 2019: obtendo o ZIP...
+  2019: SHA-256 do ZIP f09fa1f4314330be69093f574e7b273954881a5dcb24fc3eca9782545136af49 (117560201 bytes); estações no ZIP: A425, A430, A433
+INMET 2020: obtendo o ZIP...
+  2020: SHA-256 do ZIP e6cf2016dd3b78d7180dac8cbd482e5f549b227dc87a9dff642ecb7bb9e5ba0b (103653055 bytes); estações no ZIP: A425, A430, A433
+INMET 2021: obtendo o ZIP...
+  2021: SHA-256 do ZIP 360e53e612cf30473371d76b520585f8cd34e61d0d2185e3afe1206ce949433b (80571564 bytes); estações no ZIP: A425, A430, A433
+INMET 2022: obtendo o ZIP...
+  2022: SHA-256 do ZIP 292d997e0589486404827055f887327732f11d0bed9b5507952e6cad9bea286b (90362801 bytes); estações no ZIP: A425, A430, A433
+INMET 2023: obtendo o ZIP...
+  2023: SHA-256 do ZIP b17391392cc1219151977cc2c46a7ab24368d821fd780311da9fff62a627bfd8 (107069252 bytes); estações no ZIP: A425, A430, A433
+INMET 2024: obtendo o ZIP...
+  2024: SHA-256 do ZIP 0a7f89de57427f79b6f82943b2f7f2e932202d9253e34bf25629ed088d108ae7 (102772199 bytes); estações no ZIP: A425, A430, A433
+INMET 2025: obtendo o ZIP...
+  2025: SHA-256 do ZIP 14988d0b736ba969b48881589f602f3a6d7e97b95bd1de934456851fdac2cb89 (90898634 bytes); estações no ZIP: A425, A430, A433
+INMET 2026: obtendo o ZIP...
+  2026: SHA-256 do ZIP 8fd87317d9367402472c2326fba452e00ece8910fb449f162706b3f7561723e0 (90261887 bytes); estações no ZIP: A425, A430, A433
+
+Gravados: inmet_mensal.csv (414 linhas) e inmet_completude.csv (39 linhas)
+
+COMPLETUDE do INMET (meses válidos: pelo menos 80% das horas com registro de chuva):
+  A425 2015-2022: 84 de 96 meses válidos (87.5%)
+  A430 2015-2022: 89 de 96 meses válidos (92.7%)
+  A433 2015-2022: 90 de 96 meses válidos (93.8%)
+  Por ano (meses válidos/totais):
+   A425: 2015 12/12, 2016 11/12, 2017 10/12, 2018 12/12, 2019 12/12, 2020 12/12, 2021 3/12, 2022 12/12, 2023 6/12, 2024 11/12, 2025 0/12, 2026 0/6
+   A430: 2015 12/12, 2016 10/12, 2017 9/12, 2018 12/12, 2019 12/12, 2020 12/12, 2021 10/12, 2022 12/12, 2023 12/12, 2024 10/12, 2025 0/12, 2026 0/6
+   A433: 2015 12/12, 2016 8/12, 2017 12/12, 2018 12/12, 2019 12/12, 2020 12/12, 2021 10/12, 2022 12/12, 2023 12/12, 2024 12/12, 2025 10/12, 2026 0/6
+
+VALIDAÇÃO do NASA POWER contra o INMET (só meses válidos nas duas fontes; viés = POWER − INMET):
+  A433 x BRUMADO: 124 meses em comum; correlação da chuva 0.877; correlação das anomalias 0.841; viés +0.256 mm/dia
+  A430 x PIATA: 111 meses em comum; correlação da chuva 0.720; correlação das anomalias 0.657; viés +0.201 mm/dia
+
+Meses depois de 2026-06 nunca alimentam o modelo. O INMET serve só para validação e contexto; o A4 e o A5 usam o NASA POWER.
