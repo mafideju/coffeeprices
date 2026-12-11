@@ -111,6 +111,22 @@ URLS_IPCA_CAFE = [
 # a página de metadados do BCB não pôde ser consultada.
 SGS_CAMBIO = 3698
 
+# --- Fase D: modelo de produção (só acréscimos; as listas da Fase B e C não mudam) ---
+FEATURES_PRODUCAO_BASE = list(FEATURES_MODELO_ROBUSTA)   # 15 variáveis: 13 da Fase B mais as 2 do robusta
+MODELO_PRODUCAO_JOBLIB = DADOS_PROCESSADOS / "modelo_producao.joblib"
+MODELO_PRODUCAO_JSON = DADOS_PROCESSADOS / "modelo_producao.json"
+# Números de partida da variante com robusta (Fase C), reproduzidos pelo script 21 e pelo teste de produção
+METRICAS_ESPERADAS_ROBUSTA = {
+    "cv": {"rf_classificacao": 0.6453, "logistica": 0.7498, "ridge": 31.2784, "rf_regressao": 34.6379},
+    "teste": {
+        "rf_classificacao": {"macro_f1": 0.6330, "acuracia_balanceada": 0.6478, "acuracia": 0.6667,
+                             "f1_alta": 0.7442, "auc_roc": 0.7391},
+        "ridge": {"rmse": 32.2740},
+        "rf_regressao": {"rmse": 27.3014},
+    },
+    "tolerancia": 1e-4,
+}
+
 # --- Clima: pontos de referência em regiões cafeeiras (latitude, longitude) ---
 # Coordenadas aproximadas dos municípios; documente e justifique no relatório.
 PONTOS_CLIMA = {

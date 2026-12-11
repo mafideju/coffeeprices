@@ -15,7 +15,36 @@ python -m pytest -q
 # 53 passam (mais os novos, quando existirem)
 ```
 
-Comparar o SHA-256 dos 56 arquivos de `dados/` e `relatorio/` com `docs/hashes-faseC.txt` (mesma regra de listagem da verificação de partida). Esperado: 56 idênticos (SC-D01). Conferir também os 3 hashes da Fase B (SC-D02). O comando exato da VC é fixado na T004.
+Comparar o SHA-256 dos 56 arquivos de `dados/` e `relatorio/` com `docs/hashes-faseC.txt` (mesma regra de listagem da verificação de partida: os caminhos são os do próprio arquivo). Esperado: 56 idênticos (SC-D01). Conferir também os 3 hashes da Fase B (SC-D02) e que os scripts `01` a `16` e o `src/config.py` não tiveram linha removida desde o ponto de partida. Este é o comando da VC (T004); sai com código 1 se algo falhar:
+
+```python
+import hashlib, pathlib, subprocess, sys
+
+def sha(caminho):
+    return hashlib.sha256(pathlib.Path(caminho).read_bytes()).hexdigest()
+
+falhas = []
+fase_c = [l.split("  ", 1) for l in pathlib.Path("docs/hashes-faseC.txt").read_text(encoding="utf-8").splitlines()]
+falhas += [c for h, c in fase_c if sha(c) != h]
+print(f"Fase C: {len(fase_c) - len(falhas)} de {len(fase_c)} idênticos")
+
+fase_b = {
+    "relatorio/tabelas/validacao_cruzada.csv": "eb77e6b6e01dcbc1433f09dca07742a67f3cc061799d5e930d44f5074d356582",
+    "relatorio/tabelas/hiperparametros_escolhidos.csv": "4aae78b04a06b8842f38d330f71e32d5400d9474ff80098beab5d6de2ae4cf88",
+    "dados/processados/modelos_treinados.joblib": "36cb1183033ac7228a5052fe30ac22441b816ee9ceda32ecca861af01f319c44",
+}
+divergentes = [c for c, h in fase_b.items() if sha(c) != h]
+falhas += divergentes
+print(f"Fase B: {len(fase_b) - len(divergentes)} de {len(fase_b)} idênticos")
+
+base = subprocess.run(["git", "merge-base", "HEAD", "master"], capture_output=True, text=True, check=True).stdout.strip()
+scripts = sorted(str(p) for p in pathlib.Path("src").glob("[01][0-9]_*.py") if int(p.name[:2]) <= 16) + ["src/config.py"]
+numstat = subprocess.run(["git", "diff", "--numstat", base, "--", *scripts], capture_output=True, text=True, check=True).stdout
+removidas = [l for l in numstat.splitlines() if l.split("\t")[1] != "0"]
+falhas += removidas
+print(f"Scripts 01 a 16 e config.py: {len(removidas)} com linha removida desde {base[:7]}")
+sys.exit(1 if falhas else 0)
+```
 
 ## 2. Coleta (com rede) e depois processamento (sem rede)
 
