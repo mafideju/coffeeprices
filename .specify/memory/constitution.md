@@ -1,5 +1,16 @@
 <!--
 Sync Impact Report
+Version change: 1.2.0 -> 1.3.0 (MINOR; emenda aprovada pelo autor em 2026-12-11)
+Modified principles: II (acrescentada a regra "as-of"); III (acrescentados: modelo de
+produção, uso do teste na Fase D e pré-registro obrigatório; nada removido)
+Added sections: nenhuma (acrescentados itens em Additional Constraints: dados,
+dependências, implantação e atualização de dados)
+Removed sections: nenhum
+Templates requiring updates: nenhum alterado; spec/plan/tasks da Fase D devem seguir
+as novas regras.
+Follow-up TODOs: nenhum.
+
+Histórico anterior
 Version change: 1.1.0 -> 1.2.0 (MINOR; emenda aprovada pelo autor em 2026-11-28)
 Modified principles: III (acrescentados: métricas complementares, uso do teste, modelo
 final e análise de sensibilidade; nada removido)
@@ -33,6 +44,10 @@ O alvo MUST representar a variação acumulada do IPCA do café moído entre t+1
 O ONI MUST usar defasagem mínima de dois meses. Anomalias climáticas MUST usar médias
 calculadas somente até `ANO_FIM_TREINO`, nunca com dados do teste. Nenhuma etapa pode usar informação futura como
 entrada do modelo.
+
+Regra "as-of": para fontes com data de divulgação (Conab), no mês _t_ MUST entrar somente
+o que foi divulgado até o último dia de _t_. Vale a data de divulgação pública, não a data
+impressa no documento.
 
 ### III. Validação Temporal e Baseline Obrigatório
 A divisão entre treino e teste MUST respeitar o tempo e nunca embaralhar as observações:
@@ -74,6 +89,21 @@ Análise de sensibilidade: variante pré-registrada com o preço internacional d
 e tolerâncias). O resultado MUST ser relatado como está e MUST NOT substituir o modelo
 final nem as 13 variáveis do modelo principal.
 
+Modelo de produção (v1.3.0): a partir da Fase D, o modelo de produção é a variante com
+robusta (`rf_classificacao` com as 15 variáveis de `FEATURES_MODELO_ROBUSTA`, mais os
+blocos aprovados pela regra pré-registrada), adotada na revisão que atendeu à avaliação do
+relatório final. A escolha é posterior ao teste e a validação cruzada quase não confirmou o
+ganho (RF 0,5982 para 0,6453; logística 0,7778 para 0,7498). O modelo de 13 variáveis da
+Fase B fica como referência histórica. A avaliação independente vem do monitoramento
+prospectivo, com meses que nenhum modelo viu. Esta adoção é a exceção, aprovada pelo autor,
+à proibição de substituição do parágrafo "Análise de sensibilidade" (v1.2.0), que continua
+valendo para a Fase C.
+
+Uso do teste na Fase D: toda leitura do teste é não independente e não decide nada.
+
+Pré-registro obrigatório: hipóteses, variáveis, regra de decisão e limiares de alerta MUST
+ser registrados em documento commitado antes de qualquer resultado que envolva o alvo.
+
 ### IV. Simplicidade e Configuração Central
 O código MUST preferir soluções curtas, legíveis e adequadas a quem está começando em
 Python e Machine Learning, sem abstrações ou dependências desnecessárias. As configurações
@@ -106,6 +136,21 @@ baixada.
 Dependências: `streamlit` é permitido apenas para o painel de implantação (pasta `app/`) e
 `pytest` apenas para testes (`requirements-dev.txt`). Nenhuma outra dependência nova.
 
+Dados (Fase D): fontes novas (boletins da Conab, dados históricos das estações automáticas
+do INMET, 3 pontos novos do NASA POWER) entram só por acréscimo. O snapshot de 2026-11-28
+continua sendo a referência das Fases B e C; ao fim da Fase D, MUST ser guardado um
+snapshot novo de `dados/brutos/`.
+
+Dependências (Fase D): `pdfplumber` somente se aprovado pelo autor, e MUST ser registrado
+no `requirements-lock.txt`. Isso é exceção à frase "Nenhuma outra dependência nova".
+
+Implantação: a política de alertas pré-registrada (estados "tendência de queda",
+"tendência de alta" e "sem indicação", alertas A1 a A5 e textos fixos) é regra do painel e
+da previsão de produção.
+
+Atualização de dados (opcional): só por acréscimo; meses já usados MUST NOT mudar;
+revisões das fontes MUST ir para uma tabela de revisões.
+
 ## Development Workflow
 
 Os scripts de coleta e análise MUST ser executados individualmente e na ordem documentada
@@ -126,4 +171,4 @@ A conformidade deve ser revisada em cada mudança relevante e antes de seu commi
 conflito entre uma alteração proposta e as regras metodológicas deve ser levado ao autor
 antes da implementação.
 
-**Version**: 1.2.0 | **Ratified**: 2026-10-09 | **Last Amended**: 2026-11-28
+**Version**: 1.3.0 | **Ratified**: 2026-10-09 | **Last Amended**: 2026-12-11
