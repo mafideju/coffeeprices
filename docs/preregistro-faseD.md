@@ -69,3 +69,13 @@ Definições operacionais que o texto das seções 3.1 a 3.5 não fixava. Nada d
 - **c. Desvio padrão.** O z do A5 e o z do drift (A1) usam desvio padrão populacional (`ddof = 0`), como no script 16.
 - **d. Janela do A5.** Os 3 últimos meses com dado da Bahia até o mês da previsão; o painel mostra quais meses são. A climatologia é a mesma janela de 3 meses de calendário em cada ano, só com janelas inteiras dentro de 2015-01 a 2022-12 (quando a janela cruza a virada do ano, são 7 janelas). O z e a regra da estação seca (média climatológica menor que 0,5 mm/dia) são calculados por ponto, DOM_BASILIO e PIATA.
 - **e. Divergência (A3).** A classe de cada modelo é a do `predict()`, com limiar 0,5; os limiares 0,40 e 0,65 valem só para o estado.
+
+### 3.7 Adendo 2 de 2026-12-11 (antes de qualquer cálculo com o alvo na Fase D)
+
+Confirmações do autor sobre pontos que o texto das seções 3.1 a 3.6 deixava em aberto. Nada do texto anterior foi alterado.
+
+- **a. Janela do A5.** São 3 meses de calendário consecutivos que terminam no último mês com dado do ponto (DOM_BASILIO ou PIATA), até o mês da previsão. Se faltar algum dos 3 meses, o A5 daquele ponto não é calculado e o painel avisa, sem preencher.
+- **b. Atraso do clima (A4).** Vale o mês mais antigo entre o último mês com dado de DOM_BASILIO e o de PIATA, ou seja, o ponto mais atrasado.
+- **c. Fonte do clima da Bahia.** O clima da Bahia do A4 e do A5 vem do NASA POWER. O INMET serve só para a validação e para a aba de contexto do painel.
+- **d. Média de DOM_BASILIO e PIATA.** A média exige os dois pontos no mês (`skipna=False`). Se um faltar, a média do mês fica ausente.
+- **e. Modo `--offline`.** Nunca usa a rede. Lê primeiro `dados/brutos/inmet/` (que está no snapshot) e, só se faltar, extrai dos ZIPs do cache. A reprodução (SC-D09) tem de passar só com o snapshot, sem o cache.
