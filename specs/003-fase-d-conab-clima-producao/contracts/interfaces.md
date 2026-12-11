@@ -38,7 +38,7 @@ avaliar_alertas(p_rf, classe_rf, classe_logistica, z_producao, meses_desde_conab
 ```text
 z_producao(pipeline, X) -> {variável: z}      # ddof = 0 (pré-registro 3.6c)
 classes_dos_modelos(pipeline_rf, pipeline_logistica, X) -> (p_rf, classe_rf, classe_logistica)
-e_janela_seca(media_climatologica) -> bool      # True se < 0,5 mm/dia; exatamente 0,5 n?o ? seca (3.6d)
+e_janela_seca(media_climatologica) -> bool      # True se < 0,5 mm/dia; exatamente 0,5 não é seca (3.6d)
 ```
 
 `classes_dos_modelos` devolve P pelo `predict_proba` do RF e as classes pelo `predict()` de cada pipeline (limiar 0,5 do modelo, 3.6e); nunca recalcula a classe pelos limiares 0,40 e 0,65, que valem só para o estado.
