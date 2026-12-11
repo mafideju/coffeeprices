@@ -10,7 +10,7 @@
 
 ## Contexto
 
-O projeto prevê a variação acumulada do IPCA do café moído nos 12 meses seguintes, em nível nacional, e serve de apoio informativo à família produtora (Café do Autista, Bahia). As Fases A a C estão concluídas (fim da Fase C em 2026-11-28): 53 testes passando, reprodução dos scripts 05 a 16 com 56 arquivos de `dados/` e `relatorio/` de hash idêntico (registrados em `docs/hashes-faseC.txt`) e painel só leitura. A Fase D está sob a constituição v1.3.0 e o pré-registro `docs/preregistro-faseD.md` (commit `2fcd6741`), feito antes de qualquer cálculo com o alvo.
+O projeto prevê a variação acumulada do IPCA do café moído nos 12 meses seguintes, em nível nacional, e serve de apoio informativo à família produtora (Café do Autista, Bahia). As Fases A a C estão concluídas (fim da Fase C em 2026-11-28): 53 testes passando, reprodução dos scripts 05 a 16 com 56 arquivos de `dados/` e `relatorio/` de hash idêntico (registrados em `docs/hashes-faseC.txt`) e painel só leitura. A Fase D está sob a constituição v1.3.0 e o pré-registro `docs/preregistro-faseD.md` (commits `2fcd674`, `f32e310` e `884d5e1`), feito antes de qualquer cálculo com o alvo.
 
 A avaliação do relatório final apontou quatro pontos de melhoria:
 
@@ -244,7 +244,7 @@ O autor quer que a Fase D seja verificável: testes novos que cobrem as regras c
 - **SC-D06**: A completude por estação do INMET e por ano e a validação do NASA POWER contra o INMET estão relatadas.
 - **SC-D07**: A decisão dos blocos sai da regra pré-registrada, sem uso do teste.
 - **SC-D08**: Todos os testes, antigos e novos, passam; o total é informado.
-- **SC-D09**: A partir do novo snapshot de `dados/brutos/`, sem baixar nada, duas rodadas das etapas novas deixam as tabelas e figuras novas byte a byte iguais.
+- **SC-D09**: A partir do novo snapshot de `dados/brutos/` (sem o cache dos ZIPs do INMET), sem baixar nada e sem usar a rede, duas rodadas das etapas novas deixam as tabelas, as figuras e o `modelo_producao.joblib` byte a byte iguais; no `modelo_producao.json`, só `data_geracao` pode diferir. Se o `joblib` não for estável, o motivo é explicado.
 - **SC-D10**: O pacote de retorno está completo (21 itens da seção 9 do prompt, com as 3 ressalvas no topo).
 - **SC-D11**: O painel abre sem exceção em verificação automática, responde ao teste de saúde do servidor e nenhuma tela contém recomendação de compra, venda ou estocagem nem dado da propriedade da família.
 - **SC-D12**: Todo resultado é relatado, inclusive "nenhum bloco entrou", sinais contrários ao esperado e lacunas das fontes.
@@ -252,7 +252,7 @@ O autor quer que a Fase D seja verificável: testes novos que cobrem as regras c
 ## Assumptions
 
 - A coleta da Conab depende do autor: ele monta a lista de boletins e datas de divulgação e confere a tabela contra os PDFs. Se faltar um dado, o trabalho para e pergunta, sem preencher valor.
-- A aprovação de `pdfplumber` e do plano B da Conab é decisão do autor; por padrão, nenhuma dependência nova entra e a tabela é transcrita à mão.
+- A aprovação do `pdfplumber` foi dada pelo autor em 2026-12-11; a extração só produz rascunho e a conferência contra o PDF continua obrigatória (`conferido = sim`). O plano B da Conab (série histórica) segue dependendo de aprovação explícita.
 - A Fase D acontece sob a constituição v1.3.0, que torna a variante com robusta o modelo de produção e o teste não decisório; o snapshot de `dados/brutos/` de 2026-11-28 continua a referência das Fases B e C e um snapshot novo é guardado pelo autor, fora do repositório, ao fim da fase.
 - As coordenadas, o período de cobertura e as estações do INMET seguem a seção 6.2 do prompt; a estação de Piatã aparece em pane no catálogo do INMET, então lacunas são esperadas e serão relatadas.
 - O INMET anual de 2026 cobre até 2026-06; meses posteriores nunca alimentam o modelo.

@@ -15,7 +15,11 @@ Arquivos novos e colunas. Nada do que existe muda: `dataset_mensal.csv`, as tabe
 | `data_aproximada` | sim ou não |
 | `fonte_da_data` | Página da Conab ou notícia oficial usada para a data |
 
-### `dados/brutos/conab/conab_levantamentos.csv` (produção em mil sacas beneficiadas)
+### `dados/brutos/conab/conab_extraido.csv` (rascunho do `pdfplumber`, fora do Git)
+
+Mesmas colunas de `conab_levantamentos.csv`, sempre com `conferido = não`. O autor confere cada linha contra o PDF e a leva para `conab_levantamentos.csv` com `conferido = sim`; só essa tabela vale.
+
+### `dados/brutos/conab/conab_levantamentos.csv` (produção em mil sacas beneficiadas; versionada com `git add -f`, assim como `boletins.csv`)
 
 | Coluna | Descrição |
 |---|---|
@@ -57,14 +61,14 @@ Todas as colunas e linhas de `dataset_mensal.csv` (129 linhas, 2016-01 a 2026-09
 |---|---|---|
 | `conab_var_prod_total` | modelo (bloco C) | 100 × (`prod_total` / `prod_total_anterior` − 1) do levantamento mais recente com `data_divulgacao` ≤ último dia do mês |
 | `conab_bienal_arabica` | modelo (bloco C) | +1 se `prod_arabica` > `prod_arabica_anterior`, −1 se menor, 0 se igual (mesmo levantamento) |
-| `chuva_anom_ba_l3` | modelo (bloco B) | Média simples da chuva de DOM_BASILIO e PIATA, anomalia (média do mesmo mês em 2015 a 2022), defasagem de 3 meses |
+| `chuva_anom_ba_l3` | modelo (bloco B) | Média simples da chuva de DOM_BASILIO e PIATA (exige os dois pontos no mês, `skipna=False`; se um faltar, a média do mês fica ausente, adendo 3.7d), anomalia (média do mesmo mês em 2015 a 2022), defasagem de 3 meses |
 | `chuva_anom_ba_l6` | modelo (bloco B) | Igual, defasagem de 6 meses |
 | `conab_safra_ref` | auxiliar | Safra do levantamento usado |
 | `conab_lev_ref` | auxiliar | Número do levantamento usado |
 | `conab_data_divulgacao_ref` | auxiliar | Data de divulgação do levantamento usado |
-| `conab_meses_desde_divulgacao` | auxiliar | Meses de calendário entre o mês e o mês da divulgação (decisão D6.1) |
+| `conab_meses_desde_divulgacao` | auxiliar | Meses de calendário entre o mês da `data_divulgacao` e o mês da linha (pré-registro 3.6, item a) |
 
-Colunas auxiliares nunca entram em modelo. O `19` imprime quantos ausentes cada coluna nova tem e em quais linhas.
+Colunas auxiliares nunca entram em modelo (teste em `test_blocos.py` e na T061). O `19` imprime quantos ausentes cada coluna nova tem e em quais linhas.
 
 ## 4. Modelo de produção
 
@@ -83,7 +87,7 @@ Colunas auxiliares nunca entram em modelo. O `19` imprime quantos ausentes cada 
 | `modelo_final`, `modelo_comparacao` | `rf_classificacao`, `logistica` |
 | `treino_sha256` | SHA-256 dos dados de treino (colunas usadas, serialização fixa) |
 | `treino_linhas` | 72 |
-| `data_geracao` | Único campo que pode diferir entre rodadas |
+| `data_geracao` | Único campo do JSON que pode diferir entre rodadas |
 
 ## 5. Tabelas novas (`relatorio/tabelas/`)
 
@@ -104,7 +108,8 @@ Colunas auxiliares nunca entram em modelo. O `19` imprime quantos ausentes cada 
 | `monitoramento_drift_producao_AAAA-MM.csv` | 22 | z das variáveis de produção contra média e desvio do treino |
 | `contexto_conab_AAAA-MM.csv` | 22 | Último levantamento (Brasil, arábica, conilon, Bahia, Bahia arábica; data; bienalidade) |
 | `contexto_chuva_bahia_AAAA-MM.csv` | 22 | Chuva dos últimos 12 meses em DOM_BASILIO e PIATA contra o normal 2015 a 2022; z de 3 meses |
-| `politica_alertas_teste.csv` | 21 | Estado de cada um dos 33 meses do teste com o modelo de produção, acertos, erros e "sem indicação" (leitura não independente; limiares não ajustados) |
+| `politica_alertas_teste.csv` | 21 | Estado de cada um dos 33 meses do teste com o modelo de produção da US2 (variante R), acertos, erros e "sem indicação" (leitura não independente; limiares não ajustados). Registra o que o autor viu antes da decisão dos blocos e não é regravado |
+| `politica_alertas_teste_final.csv` | 21 | Só se o modelo final não for R: o mesmo com o modelo final. Se for R, o `21` só confere que é idêntico ao anterior (e não grava) |
 
 ## 6. Figuras novas (`relatorio/figuras/`)
 

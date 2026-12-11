@@ -5,9 +5,8 @@ Roteiro para provar, depois da implementação, que a Fase D funciona de ponta a
 ## Pré-requisitos
 
 - Fase C como está: 53 testes passando e `docs/hashes-faseC.txt` gravado (verificação de partida feita em 2026-12-11).
-- Constituição v1.3.0 e `docs/preregistro-faseD.md` commitados antes de qualquer resultado com o alvo.
-- `dados/brutos/conab/boletins.csv` e `conab_levantamentos.csv` montados e conferidos pelo autor (SC-D05); se o `pdfplumber` for aprovado, só depois de registrar no `requirements-lock.txt`.
-- Nenhuma dependência nova instalada sem aprovação do autor.
+- Constituição v1.3.0 e `docs/preregistro-faseD.md` (seções 3.1 a 3.7; commits `2fcd674`, `f32e310` e `884d5e1`) commitados antes de qualquer resultado com o alvo.
+- `dados/brutos/conab/boletins.csv` montado pelo autor e `conab_levantamentos.csv` conferido (SC-D05): só vale linha com `conferido = sim`; o `pdfplumber` (aprovado, commit `3c761de`) só gera o rascunho `conab_extraido.csv`.
 
 ## 1. Partida: nada da Fase C mudou
 
@@ -16,16 +15,19 @@ python -m pytest -q
 # 53 passam (mais os novos, quando existirem)
 ```
 
-Comparar o SHA-256 dos 56 arquivos de `dados/` e `relatorio/` com `docs/hashes-faseC.txt` (mesma regra de listagem da verificação de partida). Esperado: 56 idênticos (SC-D01). Conferir também os 3 hashes da Fase B (SC-D02).
+Comparar o SHA-256 dos 56 arquivos de `dados/` e `relatorio/` com `docs/hashes-faseC.txt` (mesma regra de listagem da verificação de partida). Esperado: 56 idênticos (SC-D01). Conferir também os 3 hashes da Fase B (SC-D02). O comando exato da VC é fixado na T004.
 
 ## 2. Coleta (com rede) e depois processamento (sem rede)
 
 ```powershell
 python src/17_conab_levantamentos.py
+python src/17_conab_levantamentos.py --extrair
 python src/18_clima_bahia.py
 python src/17_conab_levantamentos.py --offline
 python src/18_clima_bahia.py --offline
 ```
+
+`--extrair` gera só o rascunho `conab_extraido.csv` (sempre `conferido = não`): o autor confere cada linha contra o PDF e grava `conab_levantamentos.csv` com `conferido = sim` antes do `--offline`. O `--offline` nunca usa a rede e lê `dados/brutos/inmet/` antes dos ZIPs do cache.
 
 Esperado: `conab_validacao.csv` sem falha (soma ≤ 1,0 mil sacas, datas em ordem, 100% conferido); `inmet_completude.csv` por estação e ano; nenhuma estação abaixo de 50% de meses válidos em 2015 a 2022 (se houver, parar e perguntar); registro de qual par de pontos do NASA POWER caiu na mesma célula.
 
@@ -34,7 +36,8 @@ Esperado: `conab_validacao.csv` sem falha (soma ≤ 1,0 mil sacas, datas em orde
 ```powershell
 python src/19_dataset_faseD.py
 python src/20_eda_faseD.py
-python src/21_avaliar_blocos.py
+python src/21_avaliar_blocos.py --somente-r   # US1 e US2: só R, modelo de produção e política de alertas
+python src/21_avaliar_blocos.py               # US5: as 4 variantes e a decisão pela regra 3.3
 ```
 
 Esperado:
@@ -68,11 +71,11 @@ Esperado: nenhuma exceção; `ok` no teste de saúde; as 5 abas; os 4 textos fix
 python -m pytest -v
 ```
 
-Esperado: todos passam (os 53 da Fase C sem mudança mais os novos); total informado (SC-D08). Os novos não gravam nada em `dados/`.
+Esperado: todos passam (os 53 da Fase C sem mudança mais os novos); total informado (SC-D08). Os novos não gravam nada em `dados/`: o procedimento é calcular o SHA-256 de todos os arquivos de `dados/` e `relatorio/tabelas/` **antes**, rodar `pytest -v` e calcular **depois**; as duas listas têm de ser iguais (T107; é um procedimento, não um teste da suíte).
 
 ## 7. Reprodução das saídas novas (SC-D09)
 
-A partir do novo snapshot de `dados/brutos/`, sem baixar nada:
+A partir do novo snapshot de `dados/brutos/` (restaurado num checkout limpo, **sem a pasta de cache dos ZIPs do INMET**), sem baixar nada e sem rede:
 
 ```powershell
 python src/17_conab_levantamentos.py --offline
@@ -83,7 +86,7 @@ python src/21_avaliar_blocos.py
 python src/22_prever_producao.py
 ```
 
-Guardar o SHA-256 das tabelas e figuras novas, rodar tudo de novo e comparar. Esperado: byte a byte iguais (o campo `data_geracao` do `modelo_producao.json` é o único que pode diferir e fica fora da comparação).
+Guardar o SHA-256 das tabelas e figuras novas, de `dataset_mensal_faseD.csv`, de `politica_alertas_teste.csv` (e `politica_alertas_teste_final.csv`, se existir) e de `modelo_producao.joblib`; rodar tudo de novo e comparar. Esperado: byte a byte iguais (no `modelo_producao.json`, só `data_geracao` pode diferir e fica fora da comparação; se o `joblib` não for estável, explicar o motivo).
 
 ## 8. Fechamento
 

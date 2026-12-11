@@ -6,12 +6,12 @@ O projeto não tem API. As interfaces são a linha de comando dos scripts novos,
 
 | Comando | Argumentos | Entradas | Saídas | Saída 1 (erro) |
 |---|---|---|---|---|
-| `python src/17_conab_levantamentos.py [--offline]` | `--offline`: não baixa nada | `dados/brutos/conab/boletins.csv`, `conab_levantamentos.csv`, `pdf/` | PDFs e SHA-256, `conab_validacao.csv` | tabela ausente, linha sem `conferido = sim`, soma ou ordem de datas inválidas, PDF listado e ausente em `--offline` |
-| `python src/18_clima_bahia.py [--offline]` | `--offline`: lê só `dados/brutos/inmet/` e `clima_pontos_bahia.csv` | NASA POWER e ZIPs do INMET (ou arquivos locais) | `clima_pontos_bahia.csv`, `inmet_mensal.csv`, `inmet_completude.csv` | estação com menos de 50% de meses válidos em 2015 a 2022 (pergunta ao autor), formato do INMET não reconhecido |
+| `python src/17_conab_levantamentos.py [--extrair] [--offline]` | `--extrair`: lê os PDFs com `pdfplumber` e grava o rascunho `conab_extraido.csv` (sempre `conferido = não`); `--offline`: não baixa nada | `dados/brutos/conab/boletins.csv`, `conab_levantamentos.csv`, `pdf/` | PDFs e SHA-256, rascunho, `conab_validacao.csv` | tabela ausente, linha sem `conferido = sim`, soma ou ordem de datas inválidas, PDF listado e ausente em `--offline` |
+| `python src/18_clima_bahia.py [--offline]` | `--offline`: nunca usa a rede; lê primeiro `dados/brutos/inmet/` e `clima_pontos_bahia.csv` e, só se faltar CSV de estação, extrai do ZIP do cache (adendo 3.7e) | NASA POWER e ZIPs do INMET (ou arquivos locais) | `clima_pontos_bahia.csv`, `inmet_mensal.csv`, `inmet_completude.csv` | estação com menos de 50% de meses válidos em 2015 a 2022 (pergunta ao autor), formato do INMET não reconhecido |
 | `python src/19_dataset_faseD.py` | — | `dataset_mensal.csv`, `conab_levantamentos.csv`, `clima_pontos_bahia.csv` | `dataset_mensal_faseD.csv` | colunas antigas diferentes do dataset original, levantamento não conferido |
 | `python src/20_eda_faseD.py` | — | `dataset_mensal_faseD.csv`, tabelas de 17 e 18 | 4 tabelas e figuras 20 a 23 | arquivo de entrada ausente (diz o script a rodar) |
-| `python src/21_avaliar_blocos.py` | — | `dataset_mensal_faseD.csv`, `modelagem_treino.csv`, `modelagem_teste.csv`, arquivos da Fase B | tabelas do 21, `modelo_producao.joblib` e `.json`, figura 24 | hash da Fase B diferente, R fora de 1e-4, valor ausente nas variáveis de uma variante |
-| `python src/22_prever_producao.py [AAAA-MM]` | mês opcional; padrão: último com todas as variáveis de produção | `modelo_producao.*`, `dataset_mensal_faseD.csv`, `clima_pontos_bahia.csv`, `conab_levantamentos.csv` | `previsao_producao_`, `alertas_`, `monitoramento_drift_producao_`, `contexto_conab_`, `contexto_chuva_bahia_` | formato do mês inválido, mês ausente, variável ausente no mês |
+| `python src/21_avaliar_blocos.py [--somente-r]` | `--somente-r`: US1 e US2, só a variante R (reprodução, modelo de produção e política de alertas dos 33 meses), sem dado novo | `dataset_mensal_faseD.csv` (sem `--somente-r`), `modelagem_treino.csv`, `modelagem_teste.csv`, arquivos da Fase B | tabelas do 21, `modelo_producao.joblib` e `.json`, `politica_alertas_teste.csv` (e `politica_alertas_teste_final.csv` se o modelo final não for R), figura 24 | hash da Fase B diferente, R fora de 1e-4, valor ausente nas variáveis de uma variante |
+| `python src/22_prever_producao.py [AAAA-MM]` | mês opcional; padrão: último com todas as variáveis de produção | `modelo_producao.*`, `dataset_mensal_faseD.csv`, `clima_pontos_bahia.csv` (NASA POWER, nunca `inmet_mensal.csv` para alertas), `conab_levantamentos.csv` | `previsao_producao_`, `alertas_`, `monitoramento_drift_producao_`, `contexto_conab_`, `contexto_chuva_bahia_` | formato do mês inválido, mês ausente, variável ausente no mês |
 | `python src/23_atualizar_dados.py` (opcional) | — | fontes recoletadas | `dados/brutos/atualizacao_AAAA-MM-DD/`, `revisoes_fontes.csv`, `dataset_mensal_faseD_atualizado.csv` | recoleta falhou; nunca altera o snapshot |
 
 Saída 0: concluído. Todos os scripts imprimem o que gravaram; os que usam o teste imprimem "leitura não independente".
@@ -35,6 +35,13 @@ avaliar_alertas(p_rf, classe_rf, classe_logistica, z_producao, meses_desde_conab
 - Devolve `{"estado": str, "alertas": [{"codigo", "texto", "valor", "muda_estado"}]}`.
 - Limiares e textos vêm de `config.py` (nada fixo na função).
 
+```text
+z_producao(pipeline, X) -> {variável: z}      # ddof = 0 (pré-registro 3.6c)
+classes_dos_modelos(pipeline_rf, pipeline_logistica, X) -> (p_rf, classe_rf, classe_logistica)
+```
+
+`classes_dos_modelos` devolve P pelo `predict_proba` do RF e as classes pelo `predict()` de cada pipeline (limiar 0,5 do modelo, 3.6e); nunca recalcula a classe pelos limiares 0,40 e 0,65, que valem só para o estado.
+
 ### `src/conab_asof.py`
 
 ```text
@@ -44,6 +51,10 @@ variaveis_conab(meses, levantamentos) -> DataFrame (mes + variáveis e colunas a
 
 `variaveis_conab` aplica a regra "as-of": para cada mês, o levantamento de maior (`data_divulgacao`, `safra`, `levantamento`) com `data_divulgacao` ≤ último dia do mês; mês sem levantamento fica ausente.
 
+```text
+trocas_de_sinal(serie) -> int     # H5: contagem de trocas de sinal da variação anual do arábica
+```
+
 ### `src/clima_bahia.py`
 
 ```text
@@ -52,8 +63,12 @@ ler_inmet_csv(origem) -> DataFrame horário padronizado
 agregar_inmet(horario, minimo_horas=0.80) -> DataFrame mensal
 anomalia_mensal(serie, ano_fim_climatologia) -> Series
 defasar(serie, meses) -> Series
-z_chuva_3m(serie_mensal, mes_final) -> (z, media_climatologica, janela_seca)
+media_pontos(tabela_pontos, pontos) -> Series  # média simples; exige todos os pontos no mês (skipna=False, 3.7d)
+z_chuva_3m(serie_mensal, mes_previsao) -> (z, media_climatologica, janela_seca, meses_da_janela)
+atraso_clima_bahia(tabela_pontos, mes_previsao, pontos) -> int | None  # meses desde o mais antigo dos últimos meses com dado (3.7b)
 ```
+
+`z_chuva_3m`: a janela são 3 meses de calendário consecutivos que terminam no último mês com dado do ponto até `mes_previsao`; se faltar algum, devolve `None` (3.7a). `atraso_clima_bahia` e `z_chuva_3m` só leem o NASA POWER (3.7c).
 
 ### `src/blocos.py`
 

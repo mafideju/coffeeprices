@@ -2,7 +2,7 @@
 
 **Branch**: `003-fase-d-conab-clima-producao` | **Date**: 2026-12-11 | **Spec**: [spec.md](spec.md)
 
-**Input**: Feature specification from `/specs/003-fase-d-conab-clima-producao/spec.md`; plano técnico da seção 6 de `docs/prompt_copilot_faseD.md`; pré-registro em `docs/preregistro-faseD.md` (commit `2fcd6741`).
+**Input**: Feature specification from `/specs/003-fase-d-conab-clima-producao/spec.md`; plano técnico da seção 6 de `docs/prompt_copilot_faseD.md`; pré-registro em `docs/preregistro-faseD.md` (commits `2fcd674`, `f32e310` e `884d5e1`).
 
 ## Summary
 
@@ -10,7 +10,7 @@ Sete scripts novos (`17` a `22`, mais o `23` opcional), quatro módulos auxiliar
 
 Fluxo de dados:
 
-1. `17` valida e processa a tabela de levantamentos da Conab (baixa os PDFs e registra o SHA-256; a extração é manual, a menos que o autor aprove o `pdfplumber`).
+1. `17` valida e processa a tabela de levantamentos da Conab (baixa os PDFs e registra o SHA-256; `--extrair` usa o `pdfplumber`, aprovado, só para gerar um rascunho que o autor confere: linha só vale com `conferido = sim`).
 2. `18` coleta o NASA POWER de DOM_BASILIO, PIATA e BRUMADO e processa o INMET (A433, A430, opcional A425).
 3. `19` junta tudo em `dataset_mensal_faseD.csv`, cópia integral do dataset atual mais as colunas novas (regra "as-of" para a Conab).
 4. `20` gera a análise exploratória (figuras 20 a 23 e as 4 tabelas).
@@ -24,7 +24,7 @@ Nada do que existe é sobrescrito: o `21` reaproveita as funções do `15` (e, p
 
 **Language/Version**: Python 3.12.2, no `.venv` existente
 
-**Primary Dependencies**: as já instaladas e fixadas em `requirements-lock.txt` (pandas 3.0.6, numpy 2.5.3, matplotlib 3.11.2, scikit-learn 1.9.1, requests 2.34.2, openpyxl, joblib 1.6.0, altair 6.3.0, streamlit 1.67.0, scipy 1.18.1; pytest 9.2.0 só em `requirements-dev.txt`). **Nenhuma dependência nova**. O `pdfplumber` só entraria com aprovação do autor (constituição v1.3.0 e FR-026); o plano segue sem ele (decisão D3 do `research.md`)
+**Primary Dependencies**: as já instaladas e fixadas em `requirements-lock.txt` (pandas 3.0.6, numpy 2.5.3, matplotlib 3.11.2, scikit-learn 1.9.1, requests 2.34.2, openpyxl, joblib 1.6.0, altair 6.3.0, streamlit 1.67.0, scipy 1.18.1; pytest 9.2.0 só em `requirements-dev.txt`). **Uma dependência nova, aprovada pelo autor em 2026-12-11: `pdfplumber` 0.11.10** (mais `pdfminer.six`, `pypdfium2`, `cryptography`, `cffi` e `pycparser`), instalada com o lock como restrição, sem mudar nenhum pacote existente (`pillow` continua 12.3.0), e registrada em `requirements.txt` e `requirements-lock.txt` (commit `3c761de`). Nenhuma outra dependência nova
 
 **Storage**: CSVs, JSON e `joblib` em `dados/` (fora do Git); PDFs da Conab em `dados/brutos/conab/pdf/`; CSVs do INMET em `dados/brutos/inmet/`; cache dos ZIPs do INMET fora do repositório (pasta configurada em `config.py`); tabelas em `relatorio/tabelas/`; figuras em `relatorio/figuras/`
 
@@ -54,26 +54,26 @@ Nada do que existe é sobrescrito: o `21` reaproveita as funções do `15` (e, p
 | IV. Simplicidade e configuração central | Funções simples, sem classes; valores novos só em `config.py` (acréscimos); módulos auxiliares pequenos e sem prefixo numérico apenas onde o teste precisa importar a função | Passa |
 | V. SDD e mudanças controladas | Constituição emendada e pré-registro antes; commits Conventional Commits (seção 7 do prompt); cada correção em `docs/registro-de-correcoes.md` | Passa |
 | Additional Constraints: dados | Fontes novas só por acréscimo; snapshot de 2026-11-28 continua a referência; snapshot novo ao fim, guardado pelo autor | Passa |
-| Additional Constraints: dependências | Nenhuma nova; `pdfplumber` só com aprovação do autor, registrado no `requirements-lock.txt` | Passa (condicionado) |
+| Additional Constraints: dependências | `pdfplumber` aprovado pelo autor em 2026-12-11 e registrado no `requirements-lock.txt`; nenhuma outra dependência nova | Passa |
 | Additional Constraints: implantação e atualização | Alertas da seção 3.4 como regra única em `src/alertas.py`; atualização (opcional) só por acréscimo | Passa |
 
-Sem violações; Complexity Tracking não se aplica. Observações que não são violação:
+Sem violações; Complexity Tracking não se aplica. Observações que não são violação, ambas resolvidas pelo autor em 2026-12-11:
 
-1. O prompt diz "mesma função que gera `chuva_anom_l3`", mas no código atual a anomalia é calculada **dentro do `main()` do `06`**, sem função reutilizável, e o `06` não pode mudar. Resolução proposta (D2): função nova em `src/clima_bahia.py`, com teste que a aplica ao `clima_regioes.csv` e exige igualdade com `chuva_anom` e `tempmin_anom` do `dataset_mensal.csv`. Pendente de confirmação do autor.
-2. O pré-registro não define três detalhes numéricos; o `research.md` (D6) os fixa **antes de qualquer cálculo com o alvo** e pede confirmação do autor.
+1. O prompt diz "mesma função que gera `chuva_anom_l3`", mas no código atual a anomalia é calculada **dentro do `main()` do `06`**, sem função reutilizável, e o `06` não pode mudar. Resolução aprovada (D2): função nova em `src/clima_bahia.py`, com teste que a aplica aos 4 pontos originais e exige igualdade (máx. 1e-12) com `chuva_anom`, `tempmin_anom` e as defasagens `_l3` e `_l6` do `dataset_mensal.csv`, na mesma ordem de operações do `06`.
+2. O pré-registro não definia alguns detalhes operacionais; foram gravados na seção 3.6 (commit `f32e310`) e, com as confirmações do autor, na seção 3.7 (commit `884d5e1`), antes de qualquer cálculo com o alvo (D6).
 
 ## Decisões deste plano (detalhes em `research.md`)
 
-| # | Decisão | Condição |
+| # | Decisão | Situação |
 |---|---|---|
 | D1 | Módulos auxiliares `alertas.py`, `conab_asof.py`, `clima_bahia.py` e `blocos.py` (funções puras e testáveis); os scripts `17` a `23` ficam finos | — |
-| D2 | Anomalia climática da Bahia como função nova com teste de equivalência contra o dataset atual | confirmar com o autor |
-| D3 | Sem `pdfplumber` por padrão: o `17` baixa PDFs, registra hashes e valida a tabela transcrita; o script nunca preenche valor | decisão do autor sobre o `pdfplumber` antes da coleta |
+| D2 | Anomalia climática da Bahia como função nova com teste de equivalência contra o dataset atual | aprovada |
+| D3 | `pdfplumber` extrai para um rascunho; só vale linha de `conab_levantamentos.csv` com `conferido = sim`; o script nunca preenche valor nem grava `sim`; `boletins.csv` e `conab_levantamentos.csv` versionados com `git add -f`, PDFs fora do Git | aprovada |
 | D4 | NASA POWER da Bahia com função própria no `clima_bahia.py` (mesmos parâmetros e tratamento de −999 do `03`, mais `T2M_MAX`), testada com JSON de amostra | — |
-| D5 | INMET: cache dos ZIPs fora do repositório; leitor tolerante a variações de formato, testado com trechos reais de anos diferentes | URL e formato confirmados no primeiro download |
-| D6 | Definições que o pré-registro não fixa: `conab_meses_desde_divulgacao`, desvio padrão e janela do z do A5 | confirmar com o autor |
-| D7 | `21` reaproveita `15_sensibilidade_robusta` (`rodar_protocolo`, `metricas_teste`) por `importlib`; restaura `config` num `finally` | — |
-| D8 | `modelo_producao.json` tem `data_geracao`; é o único campo que pode diferir entre rodadas; SC-D09 compara tabelas e figuras | — |
+| D5 | INMET: cache dos ZIPs fora do repositório (o autor coloca os ZIPs lá se o download falhar); leitor tolerante a variações de formato, testado com trechos reais de anos diferentes | URL e formato confirmados no primeiro download |
+| D6 | Definições operacionais do pré-registro (A4 da Conab e do clima, `ddof=0`, janela do A5, A3, fonte NASA POWER, média com `skipna=False`, `--offline`) | aprovadas; gravadas em 3.6 e 3.7 |
+| D7 | `21` reaproveita `15_sensibilidade_robusta` (`rodar_protocolo`, `metricas_teste`) por `importlib`; restaura `config` num `finally`; em duas etapas (`--somente-r` na US1, completo na US5); `politica_alertas_teste.csv` da US2 não é regravado (se o modelo final não for R, a T075 grava `politica_alertas_teste_final.csv`) | aprovada |
+| D8 | `modelo_producao.json` tem `data_geracao`; é o único campo do JSON que pode diferir entre rodadas; SC-D09 compara tabelas, figuras e `modelo_producao.joblib` (se o `joblib` não for estável byte a byte, o motivo é explicado) | — |
 | D9 | Tabelas extras do `22` para o painel (`contexto_conab_*`, `contexto_chuva_bahia_*`); o painel nunca lê `dados/brutos/` | — |
 | D10 | Testes só leem os dados reais (como na Fase C) e nunca gravam neles; amostras do INMET vêm de trechos reais copiados para `tests/amostras/` | — |
 
@@ -119,6 +119,9 @@ tests/
 ├── test_clima_bahia.py            # novo
 ├── test_producao.py               # novo
 ├── test_alertas.py                # novo
+├── test_blocos.py                 # novo (regra 3.3)
+├── test_painel.py                 # novo (AppTest)
+├── test_robustez_scripts.py       # novo (US8: sem rede, sem caminho da máquina, UTF-8)
 └── amostras/                      # novo: trechos reais do INMET de anos diferentes (poucas linhas)
 
 docs/
