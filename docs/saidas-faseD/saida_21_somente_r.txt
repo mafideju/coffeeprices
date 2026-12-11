@@ -1,0 +1,42 @@
+SHA-256 dos arquivos da Fase B ANTES:
+  validacao_cruzada.csv              eb77e6b6e01dcbc1433f09dca07742a67f3cc061799d5e930d44f5074d356582
+  hiperparametros_escolhidos.csv     4aae78b04a06b8842f38d330f71e32d5400d9474ff80098beab5d6de2ae4cf88
+  modelos_treinados.joblib           36cb1183033ac7228a5052fe30ac22441b816ee9ceda32ecca861af01f319c44
+
+Treino 72 linhas e teste 33 linhas, as mesmas da Fase B; variante R com 15 variáveis.
+Validação cruzada temporal: TimeSeriesSplit(n_splits=3, test_size=12, gap=12)
+  Divisão 1: treino 24 linhas (2016-01 a 2017-12), alta 14 e queda 10 | validação 12 linhas (2019-01 a 2019-12), alta 6 e queda 6
+  AVISO: o treino da divisão 1 tem só 24 linhas (menos de 30); resultado instável.
+  Divisão 2: treino 36 linhas (2016-01 a 2018-12), alta 14 e queda 22 | validação 12 linhas (2020-01 a 2020-12), alta 12 e queda 0
+  Divisão 3: treino 48 linhas (2016-01 a 2019-12), alta 20 e queda 28 | validação 12 linhas (2021-01 a 2021-12), alta 12 e queda 0
+Verificação prévia OK: com as 13 variáveis, as 21 notas e as escolhas reproduzem validacao_cruzada.csv (diferença máxima permitida 1e-12).
+
+R contra os números de partida da Fase C (tolerância 0.0001):
+  rf_classificacao nota de CV                  obtido 0.6453  esperado 0.6453  OK
+  logistica nota de CV                         obtido 0.7498  esperado 0.7498  OK
+  ridge nota de CV                             obtido 31.2784  esperado 31.2784  OK
+  rf_regressao nota de CV                      obtido 34.6379  esperado 34.6379  OK
+  rf_classificacao macro_f1 no teste           obtido 0.6330  esperado 0.6330  OK
+  rf_classificacao acuracia_balanceada no teste obtido 0.6478  esperado 0.6478  OK
+  rf_classificacao acuracia no teste           obtido 0.6667  esperado 0.6667  OK
+  rf_classificacao f1_alta no teste            obtido 0.7442  esperado 0.7442  OK
+  rf_classificacao auc_roc no teste            obtido 0.7391  esperado 0.7391  OK
+  ridge rmse no teste                          obtido 32.2740  esperado 32.2740  OK
+  rf_regressao rmse no teste                   obtido 27.3014  esperado 27.3014  OK
+
+R contra sensibilidade_robusta.csv (tolerância 1e-06):
+  18 valores iguais.
+
+Previsões nos 33 meses do teste idênticas às de modelos_treinados_robusta.joblib (RF e logística, classes e probabilidades).
+
+Gravados: modelo_producao.joblib e modelo_producao.json (variante R, 15 variáveis)
+Hiperparâmetros: {'rf_classificacao': {'max_depth': 2, 'min_samples_leaf': 5}, 'logistica': {'C': 0.1}}
+AVISO: resultados indicativos: teste com 33 linhas (cerca de 3 janelas independentes)
+RF no teste (macro-F1 0.6330, AUC-ROC 0.7391): leitura não independente: o teste de 2023 em diante já foi visto e a escolha da robusta é posterior a ele.
+
+SHA-256 dos arquivos da Fase B DEPOIS:
+  validacao_cruzada.csv              eb77e6b6e01dcbc1433f09dca07742a67f3cc061799d5e930d44f5074d356582  IGUAL
+  hiperparametros_escolhidos.csv     4aae78b04a06b8842f38d330f71e32d5400d9474ff80098beab5d6de2ae4cf88  IGUAL
+  modelos_treinados.joblib           36cb1183033ac7228a5052fe30ac22441b816ee9ceda32ecca861af01f319c44  IGUAL
+Confirmado: os três arquivos da Fase B são idênticos antes e depois.
+config.FEATURES_MODELO restaurada: 13 variáveis

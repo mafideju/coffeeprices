@@ -73,7 +73,7 @@ Sem violações; Complexity Tracking não se aplica. Observações que não são
 | D5 | INMET: cache dos ZIPs fora do repositório (o autor coloca os ZIPs lá se o download falhar); leitor tolerante a variações de formato, testado com trechos reais de anos diferentes | URL e formato confirmados no primeiro download |
 | D6 | Definições operacionais do pré-registro (A4 da Conab e do clima, `ddof=0`, janela do A5, A3, fonte NASA POWER, média com `skipna=False`, `--offline`) | aprovadas; gravadas em 3.6 e 3.7 |
 | D7 | `21` reaproveita `15_sensibilidade_robusta` (`rodar_protocolo`, `metricas_teste`) por `importlib`; restaura `config` num `finally`; em duas etapas (`--somente-r` na US1, completo na US5); `politica_alertas_teste.csv` da US2 não é regravado (se o modelo final não for R, a T075 grava `politica_alertas_teste_final.csv`) | aprovada |
-| D8 | `modelo_producao.json` tem `data_geracao`; é o único campo do JSON que pode diferir entre rodadas; SC-D09 compara tabelas, figuras e `modelo_producao.joblib` (se o `joblib` não for estável byte a byte, o motivo é explicado) | — |
+| D8 | `modelo_producao.json` tem `data_geracao`; é o único campo do JSON que pode diferir entre rodadas; SC-D09 compara tabelas, figuras e `modelo_producao.joblib` (se o `joblib` não for estável byte a byte, o motivo é explicado); o modelo fica fora do Git e o resumo versionado `modelo_producao_resumo_faseD.csv` (sem `data_geracao`) é o que o painel lê, também comparado no SC-D09 | aprovada |
 | D9 | Tabelas extras do `22` para o painel (`contexto_conab_*`, `contexto_chuva_bahia_*`); o painel nunca lê `dados/brutos/` | — |
 | D10 | Testes só leem os dados reais (como na Fase C) e nunca gravam neles; amostras do INMET vêm de trechos reais copiados para `tests/amostras/` | — |
 
@@ -112,7 +112,7 @@ src/
 └── 23_atualizar_dados.py          # novo, opcional (US7)
 
 app/
-└── painel.py                      # lê modelo_producao.json; abas Previsão, Métricas e variáveis, Drift, Contexto da família produtora, Limitações
+└── painel.py                      # lê modelo_producao_resumo_faseD.csv; abas Previsão, Métricas e variáveis, Drift, Contexto da família produtora, Limitações
 
 tests/
 ├── test_conab_asof.py             # novo
@@ -127,6 +127,7 @@ tests/
 docs/
 ├── mapa-fontes-conab.md           # novo
 ├── hashes-faseC.txt               # já gravado (verificação de partida)
+├── saidas-faseD/                  # saída completa de cada script, versionada com a história (o pacote copia daqui)
 ├── preregistro-faseD.md           # já commitado
 └── pacote-de-retorno-faseD.md     # no fim
 

@@ -73,12 +73,13 @@ Aprovadas em 2026-12-11 e gravadas em `docs/preregistro-faseD.md`, seção 3.6 (
 
 - `modelo_producao.joblib` = `{"pipelines": {"rf_classificacao", "logistica"}, "variaveis": [...], "hiperparametros": {...}}`, na mesma pasta de `modelos_treinados_robusta.joblib`. `modelo_producao.json` com variáveis, hiperparâmetros, origem (variante escolhida e regra), `data_geracao` e SHA-256 dos dados de treino (do CSV do treino, só as colunas usadas, serialização fixa).
 - **Reprodução**: `data_geracao` é o único campo do JSON que muda entre rodadas. O SC-D09 compara as tabelas e figuras novas e também `modelo_producao.joblib` (byte a byte); se o `joblib` não for estável, o motivo é explicado no pacote de retorno e o teste de produção continua comparando as previsões nos 33 meses do teste.
+- **Fora do Git, com resumo versionado (decisão do autor, 2026-12-11)**: `modelo_producao.joblib` e `.json` ficam em `dados/`, fora do Git, como os modelos das Fases B e C; o snapshot e os scripts os reproduzem. O `21` completo grava também `relatorio/tabelas/modelo_producao_resumo_faseD.csv` (colunas `item`, `modelo`, `nome`, `valor`; variáveis, hiperparâmetros e metadados, sem `data_geracao`), versionado, e o painel lê só dele. A exceção ao padrão são as duas tabelas curadas da Conab, que não se regeneram.
 - Se a produção ficar em R, as previsões do teste são idênticas às de `modelos_treinados_robusta.joblib` (conferência feita no `21` e no teste).
 - **`politica_alertas_teste.csv` (desvio aprovado)**: gerado na US2 com o modelo de produção em R, registra o que o autor viu antes da decisão dos blocos e **não é regravado**. Se o modelo final não for R, o `21` grava `politica_alertas_teste_final.csv`; se for R, só confere que os dois arquivos são idênticos.
 
 ## D9. Painel só leitura
 
-- O painel lê `modelo_producao.json` (lista de variáveis), as tabelas de `relatorio/tabelas/` e o `joblib` só para hiperparâmetros. Nunca lê `dados/brutos/`.
+- O painel lê o resumo `modelo_producao_resumo_faseD.csv` (variáveis, hiperparâmetros e origem) e as demais tabelas de `relatorio/tabelas/`; nunca lê `modelo_producao.json`, o `joblib` nem `dados/brutos/`.
 - O `22` grava, além das tabelas pedidas, `contexto_conab_AAAA-MM.csv` e `contexto_chuva_bahia_AAAA-MM.csv` para a aba de contexto (último levantamento com data e bienalidade; chuva dos últimos 12 meses contra o normal 2015 a 2022, com o z de 3 meses do A5).
 - Verificação: `streamlit.testing.v1.AppTest` sem exceção e `curl http://localhost:8501/_stcore/health` devolvendo `ok`. Capturas 25 e 26 pelo autor.
 - Textos fixos e proibição de linguagem de compra, venda ou estocagem: constantes em `config.py`, testadas (nenhuma tela contém as palavras de recomendação).

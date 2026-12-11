@@ -62,6 +62,8 @@ Esperado: `conab_validacao.csv` sem falha (soma ≤ 1,0 mil sacas, datas em orde
 
 ## 3. Dataset, análise exploratória e avaliação dos blocos
 
+Toda execução de script grava a saída completa em `docs/saidas-faseD/` (UTF-8, versionada com a história): `cmd /c "set PYTHONUTF8=1&& .venv\Scripts\python.exe src\21_avaliar_blocos.py > docs\saidas-faseD\saida_21.txt 2>&1"`. O modelo de produção fica em `dados/` (fora do Git); o painel lê o resumo `relatorio/tabelas/modelo_producao_resumo_faseD.csv`.
+
 ```powershell
 python src/19_dataset_faseD.py
 python src/20_eda_faseD.py
@@ -92,7 +94,7 @@ streamlit run app/painel.py
 curl.exe http://localhost:8501/_stcore/health
 ```
 
-Esperado: nenhuma exceção; `ok` no teste de saúde; as 5 abas; os 4 textos fixos; sem palavras de recomendação. Capturas `25_painel_previsao_producao.png` e `26_painel_contexto_familia.png` pelo autor.
+Esperado: nenhuma exceção (o painel lista as variáveis e os hiperparâmetros a partir do resumo, sem abrir `modelo_producao.*`); `ok` no teste de saúde; as 5 abas; os 4 textos fixos; sem palavras de recomendação. Capturas `25_painel_previsao_producao.png` e `26_painel_contexto_familia.png` pelo autor.
 
 ## 6. Testes completos
 
@@ -115,7 +117,7 @@ python src/21_avaliar_blocos.py
 python src/22_prever_producao.py
 ```
 
-Guardar o SHA-256 das tabelas e figuras novas, de `dataset_mensal_faseD.csv`, de `politica_alertas_teste.csv` (e `politica_alertas_teste_final.csv`, se existir) e de `modelo_producao.joblib`; rodar tudo de novo e comparar. Esperado: byte a byte iguais (no `modelo_producao.json`, só `data_geracao` pode diferir e fica fora da comparação; se o `joblib` não for estável, explicar o motivo).
+Guardar o SHA-256 das tabelas e figuras novas (inclusive `modelo_producao_resumo_faseD.csv`), de `dataset_mensal_faseD.csv`, de `politica_alertas_teste.csv` (e `politica_alertas_teste_final.csv`, se existir) e de `modelo_producao.joblib`; rodar tudo de novo e comparar. Esperado: byte a byte iguais (no `modelo_producao.json`, só `data_geracao` pode diferir e fica fora da comparação; se o `joblib` não for estável, explicar o motivo).
 
 ## 8. Fechamento
 

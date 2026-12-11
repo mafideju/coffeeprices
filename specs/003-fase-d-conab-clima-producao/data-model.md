@@ -89,6 +89,19 @@ Colunas auxiliares nunca entram em modelo (teste em `test_blocos.py` e na T061).
 | `treino_linhas` | 72 |
 | `data_geracao` | Único campo do JSON que pode diferir entre rodadas |
 
+### `relatorio/tabelas/modelo_producao_resumo_faseD.csv` (versionado)
+
+Gravado pelo `21` completo (US5), junto com o modelo final. É o que o painel lê; `modelo_producao.*` ficam em `dados/`, fora do Git, como os modelos das Fases B e C.
+
+| Coluna | Descrição |
+|---|---|
+| `item` | `variavel`, `hiperparametro` ou `metadado` |
+| `modelo` | `todos` (variáveis), `rf_classificacao` ou `logistica` (hiperparâmetros), `producao` (metadados) |
+| `nome` | Nome da variável (na ordem do JSON), do hiperparâmetro (`max_depth`, `min_samples_leaf`, `C`) ou do metadado (`variante`, `origem`, `modelo_final`, `modelo_comparacao`, `treino_sha256`, `treino_linhas`) |
+| `valor` | Valor em texto |
+
+Não tem `data_geracao`: o arquivo fica byte a byte igual entre rodadas (SC-D09) e bate com o JSON, campo a campo (testado na T077).
+
 ## 5. Tabelas novas (`relatorio/tabelas/`)
 
 | Arquivo | Script | Conteúdo |
@@ -99,6 +112,7 @@ Colunas auxiliares nunca entram em modelo (teste em `test_blocos.py` e na T061).
 | `conab_alternancia_arabica.csv` | 20 | Sinal da variação anual do arábica e contagem de trocas de sinal |
 | `correlacao_blocos_alvo_treino.csv` | 20 | Pearson das 4 variáveis novas com `alvo_alta` e `alvo_acum_12m` no treino |
 | `validacao_power_inmet.csv` | 20 | Por estação: meses válidos em comum, correlação da chuva mensal, correlação das anomalias, viés médio (mm/dia) |
+| `modelo_producao_resumo_faseD.csv` | 21 | Resumo do modelo de produção (variáveis, hiperparâmetros e metadados), lido pelo painel |
 | `comparacao_blocos_faseD.csv` | 21 | Notas de CV (todas as configurações) e métricas de teste (marcadas "leitura não independente") das 4 variantes |
 | `coeficientes_importancias_faseD.csv` | 21 | Coeficientes padronizados da logística e importâncias do RF, todas as variantes; sinal esperado contra obtido para as variáveis novas |
 | `erros_producao_faseD.csv` | 21 | Erros por ano e tipo, modelo de produção contra o de 13 variáveis |
