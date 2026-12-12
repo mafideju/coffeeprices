@@ -1,0 +1,4 @@
+mes,janela_prevista,modelo,papel,variaveis,classe_prevista,proba_alta,estado,rotulo,aviso
+2026-09,2026-10 a 2027-09,rf_classificacao,final (produção),15,queda,0.15637027814551874,tendência de queda,indicativa,"previsão indicativa: modelo com desempenho modesto (teste com 33 linhas, cerca de 3 janelas independentes); não é recomendação de compra, venda ou estocagem"
+2026-09,2026-10 a 2027-09,logistica,comparação (produção),15,queda,0.10956441090328746,,indicativa,"previsão indicativa: modelo com desempenho modesto (teste com 33 linhas, cerca de 3 janelas independentes); não é recomendação de compra, venda ou estocagem"
+2026-09,2026-10 a 2027-09,rf_classificacao,"referência (13 variáveis, Fase B)",13,queda,0.16375613344067347,,indicativa,"previsão indicativa: modelo com desempenho modesto (teste com 33 linhas, cerca de 3 janelas independentes); não é recomendação de compra, venda ou estocagem"

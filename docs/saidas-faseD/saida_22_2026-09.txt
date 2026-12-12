@@ -1,0 +1,37 @@
+PREVISÃO DE PRODUÇÃO para 2026-09 (janela prevista: 2026-10 a 2027-09); previsão indicativa: modelo com desempenho modesto (teste com 33 linhas, cerca de 3 janelas independentes); não é recomendação de compra, venda ou estocagem.
+Modelo de produção: variante R, 15 variáveis.
+
+          modelo                             papel  variaveis classe_prevista  proba_alta
+rf_classificacao                  final (produção)         15           queda      0.1564
+       logistica             comparação (produção)         15           queda      0.1096
+rf_classificacao referência (13 variáveis, Fase B)         13           queda      0.1638
+
+ESTADO DO MÊS: tendência de queda (limiares 0.40 e 0.65).
+Alertas: nenhum.
+
+A5 por ponto (janela de 3 meses que termina no último mês com dado, só NASA POWER):
+  DOM_BASILIO: meses 2026-07, 2026-08, 2026-09; z = -0.36
+  PIATA: meses 2026-07, 2026-08, 2026-09; z = -0.26
+Atraso do clima da Bahia: 0 meses; idade do levantamento da Conab: 0 meses.
+
+Monitoramento de drift (|z| > 3 gera alerta), variáveis de produção:
+             variavel    valor       z alerta
+   cambio_medio_var6m  -1.6611 -0.4953     ok
+  cambio_medio_var12m  -4.1491 -0.8360     ok
+ arabica_usd_kg_var6m  -1.4925 -0.4432     ok
+arabica_usd_kg_var12m -17.7803 -1.1557     ok
+        chuva_anom_l3   0.5756  0.5491     ok
+        chuva_anom_l6   0.4744  0.4538     ok
+      tempmin_anom_l3   0.1934  0.1077     ok
+      tempmin_anom_l6  -0.5831 -0.5336     ok
+               oni_l6   0.1100 -0.1987     ok
+              oni_l12  -0.4300 -0.9780     ok
+              mes_sen  -1.0000 -1.4142     ok
+              mes_cos  -0.0000 -0.0000     ok
+       acum12_passado -17.8015 -1.8376     ok
+ robusta_usd_kg_var6m  -5.3846 -0.5552     ok
+robusta_usd_kg_var12m -20.8155 -1.0689     ok
+
+Lado a lado em 2026-09: Fase C (RF de 13 variáveis) probabilidade de alta 0.1638 (esperado 0.1638); produção (RF de 15 variáveis) 0.1564.
+
+Gravados em tabelas: previsao_producao_2026-09.csv, alertas_2026-09.csv, monitoramento_drift_producao_2026-09.csv, contexto_conab_2026-09.csv, contexto_chuva_bahia_2026-09.csv
