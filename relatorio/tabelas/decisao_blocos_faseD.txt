@@ -1,0 +1,15 @@
+Decisão dos blocos C (Conab) e B (clima da Bahia), regra da seção 3.3 do pré-registro (docs/preregistro-faseD.md).
+Métrica de decisão: nota agrupada de CV (macro-F1) do RF de classificação, na configuração escolhida depois do desempate.
+A logística, a regressão e o teste são relatados e não decidem.
+
+Notas (macro-F1 agrupado da CV, RF de classificação):
+  R      0.6453
+  R+C    0.6486  (diferença para R: +0.0033; supera R em mais de 0.03: não)
+  R+B    0.6453  (diferença para R: +0.0000; supera R em mais de 0.03: não)
+  R+C+B  0.6975  (diferença para R: +0.0522; supera R em mais de 0.03: sim)
+
+Tolerância: 0.03; diferença exatamente igual à tolerância não conta como superar.
+Decisão: R (blocos que entram: nenhum).
+Motivo: nenhum bloco superou R em mais de 0.03 (R+C +0.0033, R+B +0.0000); dentro da tolerância fica a versão mais simples.
+
+Leitura: a escolha da variante com robusta (R) é posterior ao teste, e a validação cruzada quase não confirmou o ganho. Ver a seção 3.5: todo resultado é relatado, inclusive "nenhum bloco entrou".

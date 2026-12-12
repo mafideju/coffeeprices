@@ -1,0 +1,5 @@
+variavel,bloco,n_treino,corr_alvo_alta,corr_alvo_acum_12m
+conab_var_prod_total,C,72,-0.100436,-0.291421
+conab_bienal_arabica,C,72,0.113961,-0.1179
+chuva_anom_ba_l3,B,72,0.052539,0.001528
+chuva_anom_ba_l6,B,72,0.02145,0.108491

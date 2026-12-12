@@ -117,3 +117,33 @@ def test_lista_de_13_variaveis_da_fase_b_continua_intacta():
     assert config.FEATURES_MODELO_ROBUSTA == config.FEATURES_MODELO + ["robusta_usd_kg_var6m",
                                                                        "robusta_usd_kg_var12m"]
     assert config.FEATURES_PRODUCAO_BASE == config.FEATURES_MODELO_ROBUSTA and len(config.FEATURES_PRODUCAO_BASE) == 15
+
+
+def test_resumo_do_modelo_de_producao_bate_com_o_json(descricao):
+    import pandas as pd
+    caminho = config.TABELAS / "modelo_producao_resumo_faseD.csv"
+    if not caminho.exists():
+        pytest.fail(f"{caminho.name} não encontrado: rode python src/21_avaliar_blocos.py.", pytrace=False)
+    resumo = pd.read_csv(caminho, dtype=str)
+    assert list(resumo.columns) == ["item", "modelo", "nome", "valor"]
+    assert "data_geracao" not in set(resumo["nome"])
+    variaveis = resumo[resumo["item"] == "variavel"]["nome"].tolist()
+    assert variaveis == descricao["variaveis"]
+    for modelo, params in descricao["hiperparametros"].items():
+        linhas = resumo[(resumo["item"] == "hiperparametro") & (resumo["modelo"] == modelo)].set_index("nome")["valor"]
+        assert {k: str(v) for k, v in params.items()} == linhas.to_dict()
+    meta = resumo[resumo["item"] == "metadado"].set_index("nome")["valor"]
+    for campo in ("variante", "origem", "modelo_final", "modelo_comparacao", "treino_sha256", "treino_linhas"):
+        assert meta[campo] == str(descricao[campo])
+
+
+def test_decisao_gravada_bate_com_as_variaveis_do_json(descricao):
+    texto = (config.TABELAS / "decisao_blocos_faseD.txt").read_text(encoding="utf-8")
+    assert f"Decisão: {descricao['variante']} " in texto
+    assert descricao["variaveis"] == config.VARIANTES_BLOCOS[descricao["variante"]]
+
+
+def test_politica_da_us2_continua_intacta_e_final_so_existe_se_a_producao_nao_for_r(descricao):
+    final = config.TABELAS / "politica_alertas_teste_final.csv"
+    assert (config.TABELAS / "politica_alertas_teste.csv").exists()
+    assert final.exists() == (descricao["variante"] != "R")

@@ -1,0 +1,25 @@
+item,modelo,nome,valor
+variavel,producao,cambio_medio_var6m,1
+variavel,producao,cambio_medio_var12m,2
+variavel,producao,arabica_usd_kg_var6m,3
+variavel,producao,arabica_usd_kg_var12m,4
+variavel,producao,chuva_anom_l3,5
+variavel,producao,chuva_anom_l6,6
+variavel,producao,tempmin_anom_l3,7
+variavel,producao,tempmin_anom_l6,8
+variavel,producao,oni_l6,9
+variavel,producao,oni_l12,10
+variavel,producao,mes_sen,11
+variavel,producao,mes_cos,12
+variavel,producao,acum12_passado,13
+variavel,producao,robusta_usd_kg_var6m,14
+variavel,producao,robusta_usd_kg_var12m,15
+hiperparametro,rf_classificacao,max_depth,2
+hiperparametro,rf_classificacao,min_samples_leaf,5
+hiperparametro,logistica,C,0.1
+metadado,producao,variante,R
+metadado,producao,origem,"decisão dos blocos pela regra 3.3 do pré-registro, notas de CV do RF (macro-F1 agrupado): R 0.6453; R+C 0.6486; R+B 0.6453; R+C+B 0.6975; variante decidida: R. A base R (13 variáveis da Fase B mais robusta_usd_kg_var6m e robusta_usd_kg_var12m) foi escolhida depois da avaliação no teste (escolha posterior ao teste, não independente)"
+metadado,producao,modelo_final,rf_classificacao
+metadado,producao,modelo_comparacao,logistica
+metadado,producao,treino_sha256,a35ca321c7df2d62c0a91caf75c11dbe7aa27367ba7f9f7dbaa759af5640fa20
+metadado,producao,treino_linhas,72

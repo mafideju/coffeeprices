@@ -244,3 +244,48 @@ def test_variacao_zero_nao_conta_como_troca():
 
 def test_trocas_de_sinal_ignora_ausentes():
     assert conab_asof.trocas_de_sinal(pd.Series([1.0, np.nan, -1.0])) == 1
+
+
+# ---- dado real da US5 (T061, só leitura): dataset_mensal_faseD.csv ----
+
+def _dataset_fase_d():
+    import config as _config
+    caminho = _config.ARQ_DATASET_FASE_D
+    if not caminho.exists():
+        pytest.fail(f"{caminho.name} não encontrado: rode python src/19_dataset_faseD.py.", pytrace=False)
+    original = pd.read_csv(_config.DADOS_PROCESSADOS / "dataset_mensal.csv", dtype=str)
+    novo = pd.read_csv(caminho, dtype=str)
+    return original, novo
+
+
+def test_dataset_faseD_tem_as_129_linhas_e_as_colunas_antigas_identicas():
+    original, novo = _dataset_fase_d()
+    assert len(novo) == 129 and novo["mes"].iloc[0] == "2016-01-01" and novo["mes"].iloc[-1] == "2026-09-01"
+    assert list(novo.columns[:len(original.columns)]) == list(original.columns)
+    antigas = novo[list(original.columns)]
+    assert (antigas.fillna("<a>").to_numpy(dtype=object) == original.fillna("<a>").to_numpy(dtype=object)).all()
+
+
+def test_sc_d04_nenhum_mes_usa_levantamento_divulgado_depois_dele():
+    _, novo = _dataset_fase_d()
+    mes = pd.to_datetime(novo["mes"])
+    divulgacao = pd.to_datetime(novo["conab_data_divulgacao_ref"])
+    assert (divulgacao <= mes + pd.offsets.MonthEnd(0)).all()
+
+
+def test_colunas_auxiliares_da_conab_nunca_entram_em_modelo():
+    import config as _config
+    auxiliares = set(_config.COLUNAS_AUXILIARES_CONAB)
+    listas = [_config.FEATURES_MODELO, _config.FEATURES_PRODUCAO_BASE, *_config.VARIANTES_BLOCOS.values()]
+    assert all(not (auxiliares & set(lista)) for lista in listas)
+
+
+def test_bienal_arabica_usa_o_levantamento_anterior_da_mesma_safra_quando_falta_o_anterior():
+    import conab_asof as ca
+    base = {"data_aproximada": "não", "conferido": "sim", "prod_total": 100.0, "prod_total_anterior": 100.0}
+    t = pd.DataFrame([
+        {**base, "safra": 2021, "levantamento": 1, "data_divulgacao": "2021-01-10", "prod_arabica": 30.0, "prod_arabica_anterior": 48.0},
+        {**base, "safra": 2021, "levantamento": 2, "data_divulgacao": "2021-05-10", "prod_arabica": 33.0, "prod_arabica_anterior": np.nan},
+    ])
+    v = ca.variaveis_conab(["2021-06-01"], t)
+    assert v["conab_bienal_arabica"].iloc[0] == -1.0

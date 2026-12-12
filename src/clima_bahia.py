@@ -282,6 +282,8 @@ def validar_power_inmet(power, inmet):
         i = inmet[(inmet["estacao"] == estacao) & inmet["mes_valido"]].set_index("mes")["chuva_mm_dia"].dropna()
         comum = a.index.intersection(i.index).sort_values()
         linha = {"estacao": estacao, "ponto": ponto, "meses_em_comum": len(comum),
+                 "primeiro_mes_comum": f"{comum.min():%Y-%m}" if len(comum) else "",
+                 "ultimo_mes_comum": f"{comum.max():%Y-%m}" if len(comum) else "",
                  "corr_chuva": np.nan, "corr_anomalia": np.nan, "vies_mm_dia": np.nan}
         if len(comum) >= 3:
             a, i = a.loc[comum], i.loc[comum]
@@ -290,6 +292,6 @@ def validar_power_inmet(power, inmet):
                 anomalia_mensal(i, config.ANO_CLIMATOLOGIA_FIM)))
             linha["vies_mm_dia"] = float((a - i).mean())
         linhas.append(linha)
-    return pd.DataFrame(linhas, columns=["estacao", "ponto", "meses_em_comum", "corr_chuva", "corr_anomalia",
-                                         "vies_mm_dia"])
+    return pd.DataFrame(linhas, columns=["estacao", "ponto", "meses_em_comum", "primeiro_mes_comum", "ultimo_mes_comum",
+                                         "corr_chuva", "corr_anomalia", "vies_mm_dia"])
 

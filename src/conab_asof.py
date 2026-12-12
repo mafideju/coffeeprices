@@ -99,7 +99,12 @@ def variaveis_conab(meses, levantamentos):
             continue
         r = vigentes.iloc[-1]
         divulgacao = r["data_divulgacao"]
-        sinal = np.sign(r["prod_arabica"] - r["prod_arabica_anterior"])
+        anterior_arabica = r["prod_arabica_anterior"]
+        if pd.isna(anterior_arabica):
+            # 2021/2 e 2022/2: o anterior do arábica não está no texto; vale o do levantamento anterior da mesma safra
+            mesma_safra = vigentes[(vigentes["safra"] == r["safra"]) & vigentes["prod_arabica_anterior"].notna()]
+            anterior_arabica = mesma_safra.iloc[-1]["prod_arabica_anterior"] if len(mesma_safra) else np.nan
+        sinal = np.sign(r["prod_arabica"] - anterior_arabica)
         linhas.append({
             "mes": mes,
             "conab_var_prod_total": 100.0 * (r["prod_total"] / r["prod_total_anterior"] - 1.0),

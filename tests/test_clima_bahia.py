@@ -528,3 +528,22 @@ def test_script_18_so_grava_nomes_novos(script18):
     for nome in ("dataset_mensal.csv", "clima_pontos.csv", "validacao_cruzada.csv"):
         with pytest.raises(SystemExit):
             script18.verificar_gravacao(config.DADOS_BRUTOS / nome)
+
+
+# ---- dado real da US5 (T061, só leitura): chuva da Bahia no dataset da Fase D ----
+
+def test_chuva_anom_ba_sem_dado_posterior_e_ausente_quando_falta_um_ponto():
+    import config as _config
+    pontos = pd.read_csv(_config.DADOS_BRUTOS / "clima_pontos_bahia.csv", parse_dates=["mes"])
+    dataset = pd.read_csv(_config.ARQ_DATASET_FASE_D, parse_dates=["mes"])
+    media = clima_bahia.media_pontos(pontos, _config.PONTOS_ALERTA_CHUVA)
+    anomalia = clima_bahia.anomalia_mensal(media, _config.ANO_CLIMATOLOGIA_FIM)
+    for lag in (3, 6):
+        esperado = dataset["mes"].map(anomalia.shift(lag))
+        coluna = dataset[f"chuva_anom_ba_l{lag}"]
+        assert (coluna.isna() == esperado.isna()).all()
+        assert np.allclose(coluna.dropna(), esperado.dropna(), atol=1e-12)
+        fonte = dataset["mes"] - pd.DateOffset(months=lag)
+        assert (fonte <= dataset["mes"]).all()
+    faltando = media[media.isna()].index
+    assert all(pd.isna(dataset.loc[dataset["mes"] == m + pd.DateOffset(months=3), "chuva_anom_ba_l3"]).all() for m in faltando)

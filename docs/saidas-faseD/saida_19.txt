@@ -1,0 +1,21 @@
+Linhas: 129 (2016-01 a 2026-09); as 53 colunas antigas são idênticas às de dataset_mensal.csv.
+SC-D04: para todo mês, conab_data_divulgacao_ref <= último dia do mês.
+As 4 colunas auxiliares da Conab não estão em nenhuma lista de variáveis.
+
+Ausentes nas colunas novas (nada é preenchido):
+  conab_var_prod_total             0
+  conab_bienal_arabica             0
+  chuva_anom_ba_l3                 0
+  chuva_anom_ba_l6                 0
+  conab_safra_ref                  0
+  conab_lev_ref                    0
+  conab_data_divulgacao_ref        0
+  conab_meses_desde_divulgacao     0
+
+Gravado: dataset_mensal_faseD.csv (129 linhas, 61 colunas).
+Coluna a coluna (resumo):
+                      count    mean      min      max
+conab_var_prod_total  129.0  4.6576 -25.9308  37.1087
+conab_bienal_arabica  129.0  0.2403  -1.0000   1.0000
+chuva_anom_ba_l3      129.0 -0.1790  -3.9962   8.5425
+chuva_anom_ba_l6      129.0 -0.1628  -3.9962   8.5425

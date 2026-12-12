@@ -1,0 +1,7 @@
+modelo,ano,meses,acertos,falsos_positivos,falsos_negativos,rotulo
+13_variaveis_faseB,2023,12,4,0,8,leitura não independente: o teste de 2023 em diante já foi visto e a escolha da robusta é posterior a ele
+13_variaveis_faseB,2024,12,12,0,0,leitura não independente: o teste de 2023 em diante já foi visto e a escolha da robusta é posterior a ele
+13_variaveis_faseB,2025,9,3,6,0,leitura não independente: o teste de 2023 em diante já foi visto e a escolha da robusta é posterior a ele
+producao_R,2023,12,5,0,7,leitura não independente: o teste de 2023 em diante já foi visto e a escolha da robusta é posterior a ele
+producao_R,2024,12,12,0,0,leitura não independente: o teste de 2023 em diante já foi visto e a escolha da robusta é posterior a ele
+producao_R,2025,9,5,4,0,leitura não independente: o teste de 2023 em diante já foi visto e a escolha da robusta é posterior a ele
