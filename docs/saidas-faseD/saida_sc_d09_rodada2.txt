@@ -1,0 +1,505 @@
+SC-D09: rodada 2; checkout isolado; rede bloqueada; sem cache INMET.
+
+$ python src/17_conab_levantamentos.py --offline
+boletins.csv: 46 levantamentos, de 2015/1 a 2026/3.
+
+PDFs (--offline: nada é baixado):
+  2015/1: ja_existia
+  2015/2: ja_existia
+  2015/3: faltante (ausente em dados/brutos/conab/pdf/)
+  2015/4: ja_existia
+  2016/1: ja_existia
+  2016/2: ja_existia
+  2016/3: ja_existia
+  2016/4: ja_existia
+  2017/1: ja_existia
+  2017/2: ja_existia
+  2017/3: ja_existia
+  2017/4: ja_existia
+  2018/1: ja_existia
+  2018/2: ja_existia
+  2018/3: ja_existia
+  2018/4: ja_existia
+  2019/1: ja_existia
+  2019/2: ja_existia
+  2019/3: ja_existia
+  2019/4: ja_existia
+  2020/1: ja_existia
+  2020/3: ja_existia
+  2020/4: ja_existia
+  2021/1: ja_existia
+  2021/2: ja_existia
+  2021/3: faltante (ausente em dados/brutos/conab/pdf/)
+  2021/4: faltante (ausente em dados/brutos/conab/pdf/)
+  2022/1: faltante (ausente em dados/brutos/conab/pdf/)
+  2022/2: ja_existia
+  2022/3: ja_existia
+  2022/4: ja_existia
+  2023/1: ja_existia
+  2023/2: ja_existia
+  2023/3: ja_existia
+  2023/4: ja_existia
+  2024/1: ja_existia
+  2024/2: ja_existia
+  2024/3: ja_existia
+  2024/4: ja_existia
+  2025/1: ja_existia
+  2025/2: ja_existia
+  2025/3: ja_existia
+  2025/4: ja_existia
+  2026/1: ja_existia
+  2026/2: ja_existia
+  2026/3: ja_existia
+
+Tabelas .xls (fonte alternativa) (--offline: nada é baixado):
+  2021/3: ja_existia
+  2021/4: ja_existia
+  2022/1: ja_existia
+
+PDFs: 42 de 46 disponíveis; 4 faltantes.
+  FALTANTE 2015/3 -> salvar como pdf/conab_safra2015_lev3.pdf: ausente em dados/brutos/conab/pdf/
+  FALTANTE 2021/3 -> salvar como pdf/conab_safra2021_lev3.pdf: ausente em dados/brutos/conab/pdf/  [fonte alternativa: .xls baixado e conferido]
+  FALTANTE 2021/4 -> salvar como pdf/conab_safra2021_lev4.pdf: ausente em dados/brutos/conab/pdf/  [fonte alternativa: .xls baixado e conferido]
+  FALTANTE 2022/1 -> salvar como pdf/conab_safra2022_lev1.pdf: ausente em dados/brutos/conab/pdf/  [fonte alternativa: .xls baixado e conferido]
+Sem nenhuma fonte (nem PDF nem .xls): 1.
+
+Validação gravada em relatorio/tabelas/conab_validacao.csv (265 linhas).
+regra                     resultado
+chave_unica               ok           45
+cobertura                 relato        1
+conferido                 ok           45
+datas_em_ordem            ok           45
+levantamento_faltante     relato        2
+revisao_anterior          relato       42
+revisao_anterior_arabica  relato       40
+soma_arabica_conilon      ok           45
+  relato: revisao_anterior 2016/1 valor=0.0
+  relato: revisao_anterior_arabica 2016/1 valor=0.0
+  relato: revisao_anterior 2016/2 valor=0.0
+  relato: revisao_anterior_arabica 2016/2 valor=0.0
+  relato: revisao_anterior 2016/3 valor=0.0
+  relato: revisao_anterior_arabica 2016/3 valor=0.0
+  relato: revisao_anterior 2016/4 valor=0.19999999999708962
+  relato: revisao_anterior_arabica 2016/4 valor=0.2000000000007276
+  relato: revisao_anterior 2017/1 valor=0.0
+  relato: revisao_anterior_arabica 2017/1 valor=0.0
+  relato: revisao_anterior 2017/2 valor=0.0
+  relato: revisao_anterior_arabica 2017/2 valor=0.0
+  relato: revisao_anterior 2017/3 valor=0.0
+  relato: revisao_anterior_arabica 2017/3 valor=0.0
+  relato: revisao_anterior 2017/4 valor=0.0
+  relato: revisao_anterior_arabica 2017/4 valor=0.0
+  relato: revisao_anterior 2018/1 valor=0.0
+  relato: revisao_anterior_arabica 2018/1 valor=0.0
+  relato: revisao_anterior 2018/2 valor=0.0
+  relato: revisao_anterior_arabica 2018/2 valor=0.0
+  relato: revisao_anterior 2018/3 valor=0.0
+  relato: revisao_anterior_arabica 2018/3 valor=0.0
+  relato: revisao_anterior 2018/4 valor=0.0
+  relato: revisao_anterior_arabica 2018/4 valor=0.0
+  relato: revisao_anterior 2019/1 valor=-0.3000000000029104
+  relato: revisao_anterior_arabica 2019/1 valor=0.0
+  relato: revisao_anterior 2019/2 valor=-0.3000000000029104
+  relato: revisao_anterior_arabica 2019/2 valor=0.0
+  relato: revisao_anterior 2019/3 valor=-0.3000000000029104
+  relato: revisao_anterior_arabica 2019/3 valor=0.0
+  relato: revisao_anterior 2019/4 valor=-0.3000000000029104
+  relato: revisao_anterior_arabica 2019/4 valor=0.0
+  relato: revisao_anterior 2020/1 valor=0.0
+  relato: revisao_anterior_arabica 2020/1 valor=0.0
+  relato: revisao_anterior 2020/3 valor=0.0
+  relato: revisao_anterior_arabica 2020/3 valor=0.0
+  relato: revisao_anterior 2020/4 valor=0.0
+  relato: revisao_anterior_arabica 2020/4 valor=0.0
+  relato: revisao_anterior 2021/1 valor=0.0
+  relato: revisao_anterior_arabica 2021/1 valor=0.0
+  relato: revisao_anterior 2021/2 valor=0.0
+  relato: revisao_anterior 2021/3 valor=0.012419057558872737
+  relato: revisao_anterior_arabica 2021/3 valor=-29.89558094242966
+  relato: revisao_anterior 2021/4 valor=0.012419057558872737
+  relato: revisao_anterior_arabica 2021/4 valor=-29.89558094242966
+  relato: revisao_anterior 2022/1 valor=-936.3099999999977
+  relato: revisao_anterior_arabica 2022/1 valor=-783.5099999999984
+  relato: revisao_anterior 2022/2 valor=-936.3099999999977
+  relato: revisao_anterior 2022/3 valor=-922.5099999999948
+  relato: revisao_anterior_arabica 2022/3 valor=-769.7099999999991
+  relato: revisao_anterior 2022/4 valor=-922.5099999999948
+  relato: revisao_anterior_arabica 2022/4 valor=-769.7099999999991
+  relato: revisao_anterior 2023/1 valor=0.0
+  relato: revisao_anterior_arabica 2023/1 valor=0.0
+  relato: revisao_anterior 2023/2 valor=0.0
+  relato: revisao_anterior_arabica 2023/2 valor=0.0
+  relato: revisao_anterior 2023/3 valor=0.0
+  relato: revisao_anterior_arabica 2023/3 valor=0.0
+  relato: revisao_anterior 2023/4 valor=0.0
+  relato: revisao_anterior_arabica 2023/4 valor=0.0
+  relato: revisao_anterior 2024/1 valor=0.0
+  relato: revisao_anterior_arabica 2024/1 valor=0.0
+  relato: revisao_anterior 2024/2 valor=0.0
+  relato: revisao_anterior_arabica 2024/2 valor=0.0
+  relato: revisao_anterior 2024/3 valor=0.0
+  relato: revisao_anterior_arabica 2024/3 valor=0.0
+  relato: revisao_anterior 2024/4 valor=0.0
+  relato: revisao_anterior_arabica 2024/4 valor=0.0
+  relato: revisao_anterior 2025/1 valor=0.0
+  relato: revisao_anterior_arabica 2025/1 valor=0.0
+  relato: revisao_anterior 2025/2 valor=0.0
+  relato: revisao_anterior_arabica 2025/2 valor=0.0
+  relato: revisao_anterior 2025/3 valor=0.0
+  relato: revisao_anterior_arabica 2025/3 valor=0.0
+  relato: revisao_anterior 2025/4 valor=0.0
+  relato: revisao_anterior_arabica 2025/4 valor=0.0
+  relato: revisao_anterior 2026/1 valor=0.0
+  relato: revisao_anterior_arabica 2026/1 valor=0.0
+  relato: revisao_anterior 2026/2 valor=0.0
+  relato: revisao_anterior_arabica 2026/2 valor=0.0
+  relato: revisao_anterior 2026/3 valor=0.0
+  relato: revisao_anterior_arabica 2026/3 valor=0.0
+  relato: levantamento_faltante 2015/3 valor=nan
+  relato: levantamento_faltante 2020/2 valor=nan
+
+$ python src/18_clima_bahia.py --offline
+NASA POWER (--offline): lido clima_pontos_bahia.csv, nada foi baixado.
+
+NASA POWER por ponto (chuva_mm_dia):
+  DOM_BASILIO  142 meses, de 2015-01 a 2026-10; último mês com chuva 2026-10; ausentes: chuva 0, temp_min 0, temp_max 0
+  PIATA        142 meses, de 2015-01 a 2026-10; último mês com chuva 2026-10; ausentes: chuva 0, temp_min 0, temp_max 0
+  BRUMADO      142 meses, de 2015-01 a 2026-10; último mês com chuva 2026-10; ausentes: chuva 0, temp_min 0, temp_max 0
+
+Pares de pontos na mesma célula da grade (séries idênticas)?
+  DOM_BASILIO e PIATA: diferentes (diferença máxima da chuva 4.750 mm/dia)
+  DOM_BASILIO e BRUMADO: IDÊNTICAS (mesma célula)
+  PIATA e BRUMADO: diferentes (diferença máxima da chuva 4.750 mm/dia)
+
+INMET: (--offline: sem rede)
+
+Gravados: inmet_mensal.csv (414 linhas) e inmet_completude.csv (39 linhas)
+
+COMPLETUDE do INMET (meses válidos: pelo menos 80% das horas com registro de chuva):
+  A425 2015-2022: 84 de 96 meses válidos (87.5%)
+  A430 2015-2022: 89 de 96 meses válidos (92.7%)
+  A433 2015-2022: 90 de 96 meses válidos (93.8%)
+  Por ano (meses válidos/totais):
+   A425: 2015 12/12, 2016 11/12, 2017 10/12, 2018 12/12, 2019 12/12, 2020 12/12, 2021 3/12, 2022 12/12, 2023 6/12, 2024 11/12, 2025 0/12, 2026 0/6
+   A430: 2015 12/12, 2016 10/12, 2017 9/12, 2018 12/12, 2019 12/12, 2020 12/12, 2021 10/12, 2022 12/12, 2023 12/12, 2024 10/12, 2025 0/12, 2026 0/6
+   A433: 2015 12/12, 2016 8/12, 2017 12/12, 2018 12/12, 2019 12/12, 2020 12/12, 2021 10/12, 2022 12/12, 2023 12/12, 2024 12/12, 2025 10/12, 2026 0/6
+
+VALIDAÇÃO do NASA POWER contra o INMET (só meses válidos nas duas fontes; viés = POWER − INMET):
+  A433 x BRUMADO: 124 meses em comum; correlação da chuva 0.877; correlação das anomalias 0.841; viés +0.256 mm/dia
+  A430 x PIATA: 111 meses em comum; correlação da chuva 0.720; correlação das anomalias 0.657; viés +0.201 mm/dia
+
+Meses depois de 2026-06 nunca alimentam o modelo. O INMET serve só para validação e contexto; o A4 e o A5 usam o NASA POWER.
+
+$ python src/19_dataset_faseD.py
+Linhas: 129 (2016-01 a 2026-09); as 53 colunas antigas são idênticas às de dataset_mensal.csv.
+SC-D04: para todo mês, conab_data_divulgacao_ref <= último dia do mês.
+As 4 colunas auxiliares da Conab não estão em nenhuma lista de variáveis.
+
+Ausentes nas colunas novas (nada é preenchido):
+  conab_var_prod_total             0
+  conab_bienal_arabica             0
+  chuva_anom_ba_l3                 0
+  chuva_anom_ba_l6                 0
+  conab_safra_ref                  0
+  conab_lev_ref                    0
+  conab_data_divulgacao_ref        0
+  conab_meses_desde_divulgacao     0
+
+Gravado: dataset_mensal_faseD.csv (129 linhas, 61 colunas).
+Coluna a coluna (resumo):
+                      count    mean      min      max
+conab_var_prod_total  129.0  4.6576 -25.9308  37.1087
+conab_bienal_arabica  129.0  0.2403  -1.0000   1.0000
+chuva_anom_ba_l3      129.0 -0.1790  -3.9962   8.5425
+chuva_anom_ba_l6      129.0 -0.1628  -3.9962   8.5425
+
+$ python src/20_eda_faseD.py
+
+Validação NASA POWER contra INMET:
+estacao   ponto  meses_em_comum primeiro_mes_comum ultimo_mes_comum  corr_chuva  corr_anomalia  vies_mm_dia
+   A433 BRUMADO             124            2015-01          2025-10      0.8775         0.8410       0.2558
+   A430   PIATA             111            2015-01          2024-10      0.7203         0.6574       0.2013
+  tabela validacao_power_inmet.csv (2 linhas)
+  figura 22_validacao_power_inmet.png
+  figura 23_chuva_bahia_anomalias.png
+  tabela conab_producao_por_safra.csv (12 linhas)
+  tabela conab_alternancia_arabica.csv (12 linhas)
+  trocas de sinal da variação anual do arábica: 8 em 11 variações
+  figura 20_conab_producao_bienalidade.png
+  figura 21_conab_vs_alvo.png
+
+Correlação de Pearson das variáveis novas com o alvo, só no treino (72 meses):
+            variavel bloco  n_treino  corr_alvo_alta  corr_alvo_acum_12m
+conab_var_prod_total     C        72         -0.1004             -0.2914
+conab_bienal_arabica     C        72          0.1140             -0.1179
+    chuva_anom_ba_l3     B        72          0.0525              0.0015
+    chuva_anom_ba_l6     B        72          0.0215              0.1085
+  tabela correlacao_blocos_alvo_treino.csv (4 linhas)
+
+$ python src/21_avaliar_blocos.py
+SHA-256 dos arquivos da Fase B ANTES:
+  validacao_cruzada.csv              eb77e6b6e01dcbc1433f09dca07742a67f3cc061799d5e930d44f5074d356582
+  hiperparametros_escolhidos.csv     4aae78b04a06b8842f38d330f71e32d5400d9474ff80098beab5d6de2ae4cf88
+  modelos_treinados.joblib           36cb1183033ac7228a5052fe30ac22441b816ee9ceda32ecca861af01f319c44
+  politica_alertas_teste.csv        882b57ade657fb9e79d1b031a26034707b6985cf4602f93f5c4a056a5ee3e9f3
+
+Treino 72 e teste 33 linhas, as mesmas da Fase B; variantes: R 15 variáveis, R+C 17 variáveis, R+B 17 variáveis, R+C+B 19 variáveis
+Validação cruzada temporal: TimeSeriesSplit(n_splits=3, test_size=12, gap=12)
+  Divisão 1: treino 24 linhas (2016-01 a 2017-12), alta 14 e queda 10 | validação 12 linhas (2019-01 a 2019-12), alta 6 e queda 6
+  AVISO: o treino da divisão 1 tem só 24 linhas (menos de 30); resultado instável.
+  Divisão 2: treino 36 linhas (2016-01 a 2018-12), alta 14 e queda 22 | validação 12 linhas (2020-01 a 2020-12), alta 12 e queda 0
+  Divisão 3: treino 48 linhas (2016-01 a 2019-12), alta 20 e queda 28 | validação 12 linhas (2021-01 a 2021-12), alta 12 e queda 0
+Verificação prévia OK: com as 13 variáveis, as 21 notas e as escolhas reproduzem validacao_cruzada.csv (diferença máxima permitida 1e-12).
+
+Variante R (15 variáveis): notas de CV
+  logistica          {'C': 0.01}                                0.6486 
+  logistica          {'C': 0.1}                                 0.7498 <- escolhida
+  logistica          {'C': 1}                                   0.7778 
+  logistica          {'C': 10}                                  0.7498 
+  ridge              {'alpha': 1000}                            32.4424 
+  ridge              {'alpha': 100}                             31.2784 <- escolhida
+  ridge              {'alpha': 10}                              32.5388 
+  ridge              {'alpha': 1}                               34.7574 
+  ridge              {'alpha': 0.1}                             35.6588 
+  rf_classificacao   {'max_depth': 2, 'min_samples_leaf': 10}   0.4000 
+  rf_classificacao   {'max_depth': 2, 'min_samples_leaf': 5}    0.6453 <- escolhida
+  rf_classificacao   {'max_depth': 3, 'min_samples_leaf': 10}   0.4000 
+  rf_classificacao   {'max_depth': 3, 'min_samples_leaf': 5}    0.6453 
+  rf_classificacao   {'max_depth': 4, 'min_samples_leaf': 10}   0.4000 
+  rf_classificacao   {'max_depth': 4, 'min_samples_leaf': 5}    0.6453 
+  rf_regressao       {'max_depth': 2, 'min_samples_leaf': 10}   34.6379 <- escolhida
+  rf_regressao       {'max_depth': 2, 'min_samples_leaf': 5}    33.8683 
+  rf_regressao       {'max_depth': 3, 'min_samples_leaf': 10}   34.6379 
+  rf_regressao       {'max_depth': 3, 'min_samples_leaf': 5}    33.8364 
+  rf_regressao       {'max_depth': 4, 'min_samples_leaf': 10}   34.6379 
+  rf_regressao       {'max_depth': 4, 'min_samples_leaf': 5}    33.8327 
+config.FEATURES_MODELO restaurada: 13 variáveis
+
+Variante R+C (17 variáveis): notas de CV
+  logistica          {'C': 0.01}                                0.6486 
+  logistica          {'C': 0.1}                                 0.7231 
+  logistica          {'C': 1}                                   0.7778 <- escolhida
+  logistica          {'C': 10}                                  0.7778 
+  ridge              {'alpha': 1000}                            32.4803 
+  ridge              {'alpha': 100}                             31.4397 <- escolhida
+  ridge              {'alpha': 10}                              32.4270 
+  ridge              {'alpha': 1}                               34.4244 
+  ridge              {'alpha': 0.1}                             35.9570 
+  rf_classificacao   {'max_depth': 2, 'min_samples_leaf': 10}   0.4000 
+  rf_classificacao   {'max_depth': 2, 'min_samples_leaf': 5}    0.6486 <- escolhida
+  rf_classificacao   {'max_depth': 3, 'min_samples_leaf': 10}   0.4000 
+  rf_classificacao   {'max_depth': 3, 'min_samples_leaf': 5}    0.6486 
+  rf_classificacao   {'max_depth': 4, 'min_samples_leaf': 10}   0.4000 
+  rf_classificacao   {'max_depth': 4, 'min_samples_leaf': 5}    0.6486 
+  rf_regressao       {'max_depth': 2, 'min_samples_leaf': 10}   34.5509 
+  rf_regressao       {'max_depth': 2, 'min_samples_leaf': 5}    33.2590 <- escolhida
+  rf_regressao       {'max_depth': 3, 'min_samples_leaf': 10}   34.5509 
+  rf_regressao       {'max_depth': 3, 'min_samples_leaf': 5}    33.1537 
+  rf_regressao       {'max_depth': 4, 'min_samples_leaf': 10}   34.5509 
+  rf_regressao       {'max_depth': 4, 'min_samples_leaf': 5}    33.1511 
+config.FEATURES_MODELO restaurada: 13 variáveis
+
+Variante R+B (17 variáveis): notas de CV
+  logistica          {'C': 0.01}                                0.6250 
+  logistica          {'C': 0.1}                                 0.7231 
+  logistica          {'C': 1}                                   0.7778 <- escolhida
+  logistica          {'C': 10}                                  0.7778 
+  ridge              {'alpha': 1000}                            32.4420 
+  ridge              {'alpha': 100}                             31.2309 <- escolhida
+  ridge              {'alpha': 10}                              32.0994 
+  ridge              {'alpha': 1}                               34.2726 
+  ridge              {'alpha': 0.1}                             35.4228 
+  rf_classificacao   {'max_depth': 2, 'min_samples_leaf': 10}   0.4000 
+  rf_classificacao   {'max_depth': 2, 'min_samples_leaf': 5}    0.6453 <- escolhida
+  rf_classificacao   {'max_depth': 3, 'min_samples_leaf': 10}   0.4000 
+  rf_classificacao   {'max_depth': 3, 'min_samples_leaf': 5}    0.6453 
+  rf_classificacao   {'max_depth': 4, 'min_samples_leaf': 10}   0.4000 
+  rf_classificacao   {'max_depth': 4, 'min_samples_leaf': 5}    0.6453 
+  rf_regressao       {'max_depth': 2, 'min_samples_leaf': 10}   34.6232 <- escolhida
+  rf_regressao       {'max_depth': 2, 'min_samples_leaf': 5}    33.8406 
+  rf_regressao       {'max_depth': 3, 'min_samples_leaf': 10}   34.6232 
+  rf_regressao       {'max_depth': 3, 'min_samples_leaf': 5}    33.8075 
+  rf_regressao       {'max_depth': 4, 'min_samples_leaf': 10}   34.6232 
+  rf_regressao       {'max_depth': 4, 'min_samples_leaf': 5}    33.8041 
+config.FEATURES_MODELO restaurada: 13 variáveis
+
+Variante R+C+B (19 variáveis): notas de CV
+  logistica          {'C': 0.01}                                0.6250 
+  logistica          {'C': 0.1}                                 0.7231 
+  logistica          {'C': 1}                                   0.7778 <- escolhida
+  logistica          {'C': 10}                                  0.7498 
+  ridge              {'alpha': 1000}                            32.4799 
+  ridge              {'alpha': 100}                             31.3930 <- escolhida
+  ridge              {'alpha': 10}                              32.0161 
+  ridge              {'alpha': 1}                               34.0239 
+  ridge              {'alpha': 0.1}                             36.1109 
+  rf_classificacao   {'max_depth': 2, 'min_samples_leaf': 10}   0.3793 
+  rf_classificacao   {'max_depth': 2, 'min_samples_leaf': 5}    0.6975 <- escolhida
+  rf_classificacao   {'max_depth': 3, 'min_samples_leaf': 10}   0.3793 
+  rf_classificacao   {'max_depth': 3, 'min_samples_leaf': 5}    0.6975 
+  rf_classificacao   {'max_depth': 4, 'min_samples_leaf': 10}   0.3793 
+  rf_classificacao   {'max_depth': 4, 'min_samples_leaf': 5}    0.6975 
+  rf_regressao       {'max_depth': 2, 'min_samples_leaf': 10}   34.5659 
+  rf_regressao       {'max_depth': 2, 'min_samples_leaf': 5}    33.2430 <- escolhida
+  rf_regressao       {'max_depth': 3, 'min_samples_leaf': 10}   34.5659 
+  rf_regressao       {'max_depth': 3, 'min_samples_leaf': 5}    33.1449 
+  rf_regressao       {'max_depth': 4, 'min_samples_leaf': 10}   34.5659 
+  rf_regressao       {'max_depth': 4, 'min_samples_leaf': 5}    33.1435 
+config.FEATURES_MODELO restaurada: 13 variáveis
+
+R contra os números de partida da Fase C (tolerância 0.0001):
+  rf_classificacao nota de CV                  obtido 0.6453  esperado 0.6453  OK
+  logistica nota de CV                         obtido 0.7498  esperado 0.7498  OK
+  ridge nota de CV                             obtido 31.2784  esperado 31.2784  OK
+  rf_regressao nota de CV                      obtido 34.6379  esperado 34.6379  OK
+  rf_classificacao macro_f1 no teste           obtido 0.6330  esperado 0.6330  OK
+  rf_classificacao acuracia_balanceada no teste obtido 0.6478  esperado 0.6478  OK
+  rf_classificacao acuracia no teste           obtido 0.6667  esperado 0.6667  OK
+  rf_classificacao f1_alta no teste            obtido 0.7442  esperado 0.7442  OK
+  rf_classificacao auc_roc no teste            obtido 0.7391  esperado 0.7391  OK
+  ridge rmse no teste                          obtido 32.2740  esperado 32.2740  OK
+  rf_regressao rmse no teste                   obtido 27.3014  esperado 27.3014  OK
+
+R contra sensibilidade_robusta.csv (tolerância 1e-06):
+  18 valores iguais.
+
+Previsões nos 33 meses do teste idênticas às de modelos_treinados_robusta.joblib (RF e logística, classes e probabilidades).
+
+Decisão dos blocos C (Conab) e B (clima da Bahia), regra da seção 3.3 do pré-registro (docs/preregistro-faseD.md).
+Métrica de decisão: nota agrupada de CV (macro-F1) do RF de classificação, na configuração escolhida depois do desempate.
+A logística, a regressão e o teste são relatados e não decidem.
+
+Notas (macro-F1 agrupado da CV, RF de classificação):
+  R      0.6453
+  R+C    0.6486  (diferença para R: +0.0033; supera R em mais de 0.03: não)
+  R+B    0.6453  (diferença para R: +0.0000; supera R em mais de 0.03: não)
+  R+C+B  0.6975  (diferença para R: +0.0522; supera R em mais de 0.03: sim)
+
+Tolerância: 0.03; diferença exatamente igual à tolerância não conta como superar.
+Decisão: R (blocos que entram: nenhum).
+Motivo: nenhum bloco superou R em mais de 0.03 (R+C +0.0033, R+B +0.0000); dentro da tolerância fica a versão mais simples.
+
+Leitura: a escolha da variante com robusta (R) é posterior ao teste, e a validação cruzada quase não confirmou o ganho. Ver a seção 3.5: todo resultado é relatado, inclusive "nenhum bloco entrou".
+
+Gravados: comparacao_blocos_faseD.csv, coeficientes_importancias_faseD.csv, erros_producao_faseD.csv, decisao_blocos_faseD.txt e 24_comparacao_blocos_cv.png
+AVISO: resultados indicativos: teste com 33 linhas (cerca de 3 janelas independentes); todas as métricas de teste são leitura não independente: o teste de 2023 em diante já foi visto e a escolha da robusta é posterior a ele.
+
+Coeficientes e sinais esperados (H1, H5 e H8, todos negativos):
+  R+C    conab_var_prod_total   coef -0.6172 (negativo) importância RF 0.0598  confere: sim
+  R+C    conab_bienal_arabica   coef +0.2615 (positivo) importância RF 0.0008  confere: não
+  R+B    chuva_anom_ba_l3       coef +0.1868 (positivo) importância RF 0.0091  confere: não
+  R+B    chuva_anom_ba_l6       coef +0.1075 (positivo) importância RF 0.0045  confere: não
+  R+C+B  conab_var_prod_total   coef -0.6157 (negativo) importância RF 0.0513  confere: sim
+  R+C+B  conab_bienal_arabica   coef +0.2451 (positivo) importância RF 0.0059  confere: não
+  R+C+B  chuva_anom_ba_l3       coef +0.2044 (positivo) importância RF 0.0048  confere: não
+  R+C+B  chuva_anom_ba_l6       coef +0.0526 (positivo) importância RF 0.0050  confere: não
+
+Gravados: modelo_producao.joblib, modelo_producao.json e modelo_producao_resumo_faseD.csv (variante R, 15 variáveis)
+Hiperparâmetros: {'rf_classificacao': {'max_depth': 2, 'min_samples_leaf': 5}, 'logistica': {'C': 0.1}}
+
+Produção em R: a política regerada é idêntica ao politica_alertas_teste.csv da US2 (nada gravado).
+
+SHA-256 dos arquivos da Fase B DEPOIS:
+  validacao_cruzada.csv              eb77e6b6e01dcbc1433f09dca07742a67f3cc061799d5e930d44f5074d356582  IGUAL
+  hiperparametros_escolhidos.csv     4aae78b04a06b8842f38d330f71e32d5400d9474ff80098beab5d6de2ae4cf88  IGUAL
+  modelos_treinados.joblib           36cb1183033ac7228a5052fe30ac22441b816ee9ceda32ecca861af01f319c44  IGUAL
+  politica_alertas_teste.csv        882b57ade657fb9e79d1b031a26034707b6985cf4602f93f5c4a056a5ee3e9f3  IGUAL
+Confirmado: os três arquivos da Fase B e a política da US2 são idênticos antes e depois.
+config.FEATURES_MODELO restaurada: 13 variáveis
+
+$ python src/22_prever_producao.py
+PREVISÃO DE PRODUÇÃO para 2026-09 (janela prevista: 2026-10 a 2027-09); previsão indicativa: modelo com desempenho modesto (teste com 33 linhas, cerca de 3 janelas independentes); não é recomendação de compra, venda ou estocagem.
+Modelo de produção: variante R, 15 variáveis.
+
+          modelo                             papel  variaveis classe_prevista  proba_alta
+rf_classificacao                  final (produção)         15           queda      0.1564
+       logistica             comparação (produção)         15           queda      0.1096
+rf_classificacao referência (13 variáveis, Fase B)         13           queda      0.1638
+
+ESTADO DO MÊS: tendência de queda (limiares 0.40 e 0.65).
+Alertas: nenhum.
+
+A5 por ponto (janela de 3 meses que termina no último mês com dado, só NASA POWER):
+  DOM_BASILIO: meses 2026-07, 2026-08, 2026-09; z = -0.36
+  PIATA: meses 2026-07, 2026-08, 2026-09; z = -0.26
+Atraso do clima da Bahia: 0 meses; idade do levantamento da Conab: 0 meses.
+
+Monitoramento de drift (|z| > 3 gera alerta), variáveis de produção:
+             variavel    valor       z alerta
+   cambio_medio_var6m  -1.6611 -0.4953     ok
+  cambio_medio_var12m  -4.1491 -0.8360     ok
+ arabica_usd_kg_var6m  -1.4925 -0.4432     ok
+arabica_usd_kg_var12m -17.7803 -1.1557     ok
+        chuva_anom_l3   0.5756  0.5491     ok
+        chuva_anom_l6   0.4744  0.4538     ok
+      tempmin_anom_l3   0.1934  0.1077     ok
+      tempmin_anom_l6  -0.5831 -0.5336     ok
+               oni_l6   0.1100 -0.1987     ok
+              oni_l12  -0.4300 -0.9780     ok
+              mes_sen  -1.0000 -1.4142     ok
+              mes_cos  -0.0000 -0.0000     ok
+       acum12_passado -17.8015 -1.8376     ok
+ robusta_usd_kg_var6m  -5.3846 -0.5552     ok
+robusta_usd_kg_var12m -20.8155 -1.0689     ok
+
+Lado a lado em 2026-09: Fase C (RF de 13 variáveis) probabilidade de alta 0.1638 (esperado 0.1638); produção (RF de 15 variáveis) 0.1564.
+
+Gravados em tabelas: previsao_producao_2026-09.csv, alertas_2026-09.csv, monitoramento_drift_producao_2026-09.csv, contexto_conab_2026-09.csv, contexto_chuva_bahia_2026-09.csv
+
+SHA-256 antes da rodada:
+291e58ea054705c1dd0e4c338eb45c4344bd9291050e5a657fbff419b618d6b4  dados/brutos/inmet_mensal.csv
+9416409c90b9bdfcce6c763ffb6ec375b70283c6caa217704e550ad35cf1f7a5  dados/processados/dataset_mensal_faseD.csv
+fa860ebfb4a0d288d8699afd3e0ffa7db722c8518d58dc31d83564c6cffe3721  dados/processados/modelo_producao.joblib
+a5b997fad46dd6ef6cc8a78217a6659bbaa4acd924d647c6f92405caabdf2f17  dados/processados/modelo_producao.json (sem data_geracao, normalizado)
+90ef568552ef61a1bb4b9a1c3bd57f3132f688fa0343ece6bbfd2cc31eba7f0a  relatorio/figuras/20_conab_producao_bienalidade.png
+a88d58e971c43a6762beadc5cba0cd5c33e949b2b0fc2eaf705e6b2b45cbd08b  relatorio/figuras/21_conab_vs_alvo.png
+6f68d7b73f4713f32f71759134a33a0c9879fb2b0a20489802149a41fd2d30d2  relatorio/figuras/22_validacao_power_inmet.png
+1cadd43feb137b90d9b41e572009ff06dfe9da9cc05b344a7b6a1ad1327409cc  relatorio/figuras/23_chuva_bahia_anomalias.png
+e25c25eac784168d6c4aaab0dc41d3095aa7bb79b3de6cf69eb776dcb49d5550  relatorio/figuras/24_comparacao_blocos_cv.png
+d4afd5c84fa05dd332aa31e6b1deab054705bace2f03f4cb8dd3c7703ebb68bf  relatorio/tabelas/alertas_2026-09.csv
+4d13b163d902a9ed4e011dc28ef0fc7e02bb2ebd6e8ea2177de622136f41f286  relatorio/tabelas/coeficientes_importancias_faseD.csv
+8796761e5bab22cffce3201cfdd573f0a9800343a9d585623c42c6f779d2cc4a  relatorio/tabelas/comparacao_blocos_faseD.csv
+e0e749218f2da30971fb5d8bfc48f7b0b9ba203cfe93cbd97117a648ba56b107  relatorio/tabelas/conab_alternancia_arabica.csv
+eec08b853da850862573004bb03129542cae876601d11e5f36185c5c16c1511c  relatorio/tabelas/conab_conferencia_automatica.csv
+fb833b84c8cbe85cc1801815aa0f88954da06db02c6c8153284237ccf37f5241  relatorio/tabelas/conab_producao_por_safra.csv
+ecbfa985cd5dea831e62bb710ce7b1735317662a38578ec33533802fc00647e7  relatorio/tabelas/conab_validacao.csv
+3eb27ffcfc21f5b127777c4b66c7023cdd4b1d312f72935575c6b3e00188cc5f  relatorio/tabelas/contexto_chuva_bahia_2026-09.csv
+a1b0e71757ceab92bd98fd846adf2c57a8becd7a34086b8000c50d62144f553b  relatorio/tabelas/contexto_conab_2026-09.csv
+71167fa738425e52da74dd704fd2f085201d959a164c5c371c1bc3d0cfb7d434  relatorio/tabelas/correlacao_blocos_alvo_treino.csv
+d3ba849a67665a2f7eb9713bcc7d87de1f8c46825bcc33b9faa17b843665a792  relatorio/tabelas/decisao_blocos_faseD.txt
+b903ea60a7dd8322664e66918d45cfc6bb2a729bbe58698ee2798a26b2342c8e  relatorio/tabelas/erros_producao_faseD.csv
+c460d11b07b89b5a0fcc97c674e8a97ffada6533a86ba3bc241748d4ca26e382  relatorio/tabelas/inmet_completude.csv
+95ad7a2d557732c0f973beffa207ed1415addfa0922425fe4a2b8e5fb98e8b1f  relatorio/tabelas/modelo_producao_resumo_faseD.csv
+2d990aa382022e70f870421e40cbcd1b17d7cb2ee0ff4d4f24d3106c0856dd00  relatorio/tabelas/monitoramento_drift_producao_2026-09.csv
+882b57ade657fb9e79d1b031a26034707b6985cf4602f93f5c4a056a5ee3e9f3  relatorio/tabelas/politica_alertas_teste.csv
+b8cbc2a3cab209f6c3bfcea05fb9f17cb973e1c13974560bd69d77325aa31513  relatorio/tabelas/previsao_producao_2026-09.csv
+1ca3122e12e17846ef19e6787aff6007dc44547ee0b7de228accda8060c1b276  relatorio/tabelas/validacao_power_inmet.csv
+
+SHA-256 depois da rodada:
+291e58ea054705c1dd0e4c338eb45c4344bd9291050e5a657fbff419b618d6b4  dados/brutos/inmet_mensal.csv
+9416409c90b9bdfcce6c763ffb6ec375b70283c6caa217704e550ad35cf1f7a5  dados/processados/dataset_mensal_faseD.csv
+fa860ebfb4a0d288d8699afd3e0ffa7db722c8518d58dc31d83564c6cffe3721  dados/processados/modelo_producao.joblib
+a5b997fad46dd6ef6cc8a78217a6659bbaa4acd924d647c6f92405caabdf2f17  dados/processados/modelo_producao.json (sem data_geracao, normalizado)
+90ef568552ef61a1bb4b9a1c3bd57f3132f688fa0343ece6bbfd2cc31eba7f0a  relatorio/figuras/20_conab_producao_bienalidade.png
+a88d58e971c43a6762beadc5cba0cd5c33e949b2b0fc2eaf705e6b2b45cbd08b  relatorio/figuras/21_conab_vs_alvo.png
+6f68d7b73f4713f32f71759134a33a0c9879fb2b0a20489802149a41fd2d30d2  relatorio/figuras/22_validacao_power_inmet.png
+1cadd43feb137b90d9b41e572009ff06dfe9da9cc05b344a7b6a1ad1327409cc  relatorio/figuras/23_chuva_bahia_anomalias.png
+e25c25eac784168d6c4aaab0dc41d3095aa7bb79b3de6cf69eb776dcb49d5550  relatorio/figuras/24_comparacao_blocos_cv.png
+d4afd5c84fa05dd332aa31e6b1deab054705bace2f03f4cb8dd3c7703ebb68bf  relatorio/tabelas/alertas_2026-09.csv
+4d13b163d902a9ed4e011dc28ef0fc7e02bb2ebd6e8ea2177de622136f41f286  relatorio/tabelas/coeficientes_importancias_faseD.csv
+8796761e5bab22cffce3201cfdd573f0a9800343a9d585623c42c6f779d2cc4a  relatorio/tabelas/comparacao_blocos_faseD.csv
+e0e749218f2da30971fb5d8bfc48f7b0b9ba203cfe93cbd97117a648ba56b107  relatorio/tabelas/conab_alternancia_arabica.csv
+eec08b853da850862573004bb03129542cae876601d11e5f36185c5c16c1511c  relatorio/tabelas/conab_conferencia_automatica.csv
+fb833b84c8cbe85cc1801815aa0f88954da06db02c6c8153284237ccf37f5241  relatorio/tabelas/conab_producao_por_safra.csv
+ecbfa985cd5dea831e62bb710ce7b1735317662a38578ec33533802fc00647e7  relatorio/tabelas/conab_validacao.csv
+3eb27ffcfc21f5b127777c4b66c7023cdd4b1d312f72935575c6b3e00188cc5f  relatorio/tabelas/contexto_chuva_bahia_2026-09.csv
+a1b0e71757ceab92bd98fd846adf2c57a8becd7a34086b8000c50d62144f553b  relatorio/tabelas/contexto_conab_2026-09.csv
+71167fa738425e52da74dd704fd2f085201d959a164c5c371c1bc3d0cfb7d434  relatorio/tabelas/correlacao_blocos_alvo_treino.csv
+d3ba849a67665a2f7eb9713bcc7d87de1f8c46825bcc33b9faa17b843665a792  relatorio/tabelas/decisao_blocos_faseD.txt
+b903ea60a7dd8322664e66918d45cfc6bb2a729bbe58698ee2798a26b2342c8e  relatorio/tabelas/erros_producao_faseD.csv
+c460d11b07b89b5a0fcc97c674e8a97ffada6533a86ba3bc241748d4ca26e382  relatorio/tabelas/inmet_completude.csv
+95ad7a2d557732c0f973beffa207ed1415addfa0922425fe4a2b8e5fb98e8b1f  relatorio/tabelas/modelo_producao_resumo_faseD.csv
+2d990aa382022e70f870421e40cbcd1b17d7cb2ee0ff4d4f24d3106c0856dd00  relatorio/tabelas/monitoramento_drift_producao_2026-09.csv
+882b57ade657fb9e79d1b031a26034707b6985cf4602f93f5c4a056a5ee3e9f3  relatorio/tabelas/politica_alertas_teste.csv
+b8cbc2a3cab209f6c3bfcea05fb9f17cb973e1c13974560bd69d77325aa31513  relatorio/tabelas/previsao_producao_2026-09.csv
+1ca3122e12e17846ef19e6787aff6007dc44547ee0b7de228accda8060c1b276  relatorio/tabelas/validacao_power_inmet.csv

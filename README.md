@@ -91,4 +91,25 @@ Há duas situações:
 
 Se faltar um arquivo coletado pelos scripts 01 a 04, restaure o snapshot em vez de recoletar: recoletar traria meses novos e mudaria os números do relatório.
 
+## Fase D
+
+A Fase D acrescenta levantamentos da Conab, clima público da Bahia, alertas conservadores e uma aba de contexto regional. A produção usa a variante **R**, com 15 variáveis: as 13 da Fase B e as variações de 6 e 12 meses do preço do robusta. Os blocos da Conab e do clima da Bahia foram avaliados, mas não entraram no modelo segundo a regra pré-registrada.
+
+Com o snapshot da Fase D em `dados/brutos/` e os artefatos das fases anteriores disponíveis, execute na raiz:
+
+```powershell
+python src/17_conab_levantamentos.py --offline
+python src/18_clima_bahia.py --offline
+python src/19_dataset_faseD.py
+python src/20_eda_faseD.py
+python src/21_avaliar_blocos.py
+python src/22_prever_producao.py
+```
+
+O `17` valida os levantamentos e as cópias locais dos boletins; o `18` processa NASA POWER e INMET; o `19` monta o dataset da Fase D; o `20` produz a análise exploratória; o `21` compara os blocos e grava o modelo; e o `22` gera a previsão, os alertas e o contexto. Os dois primeiros usam `--offline` para não baixar dados. O `22` aceita um mês opcional `AAAA-MM` e, sem argumento, usa o último mês com todas as variáveis de produção. A atualização opcional da US7 não foi implementada.
+
+O painel é aberto com `streamlit run app/painel.py` e tem cinco abas: Previsão, Métricas e variáveis, Drift, Contexto da família produtora e Limitações. O contexto usa apenas dados públicos regionais de Dom Basílio e Piatã e da Conab, sem dados da propriedade. Os alertas cobrem drift (A1), sinal fraco (A2), divergência entre modelos (A3), dados defasados (A4) e chuva baixa (A5); uma janela de chuva incompleta não é preenchida.
+
+O teste tem 33 linhas, cerca de três janelas independentes; a escolha do modelo com robusta ocorreu depois de conhecido o teste, portanto suas métricas são leituras não independentes. As previsões são indicativas, não recomendações. O painel lê as informações do modelo de produção em `relatorio/tabelas/modelo_producao_resumo_faseD.csv`; os modelos serializados permanecem fora do Git. O pré-registro, as fontes, os resultados e as limitações estão em `docs/preregistro-faseD.md`, `docs/mapa-fontes-conab.md` e `docs/pacote-de-retorno-faseD.md`.
+
 Author: db.mars@proton.me
