@@ -1,0 +1,226 @@
+safra,levantamento,regra,resultado,detalhe
+2015,1,obrigatorias,ok,as 4 colunas preenchidas
+2015,1,soma_atual,ok,arábica 33448.6 + conilon 11911.8 - total 45360.4 = -0.00
+2015,1,soma_anterior,ok,arábica 32305.5 + conilon 13036.2 - total 45341.6 = 0.10
+2015,1,anterior_prod_total,sem_referencia,sem prod_total do último levantamento da safra 2014
+2015,1,anterior_prod_arabica,sem_referencia,sem prod_arabica do último levantamento da safra 2014
+2015,2,obrigatorias,ok,as 4 colunas preenchidas
+2015,2,soma_atual,ok,arábica 32906.2 + conilon 11345.4 - total 44251.6 = 0.00
+2015,2,soma_anterior,ok,arábica 32305.7 + conilon 13036.2 - total 45341.8 = 0.10
+2015,2,anterior_prod_total,sem_referencia,sem prod_total do último levantamento da safra 2014
+2015,2,anterior_prod_arabica,sem_referencia,sem prod_arabica do último levantamento da safra 2014
+2015,4,obrigatorias,ok,as 4 colunas preenchidas
+2015,4,soma_atual,ok,arábica 32048.3 + conilon 11186.7 - total 43235 = 0.00
+2015,4,soma_anterior,ok,arábica 32603.1 + conilon 13036.2 - total 45639.2 = 0.10
+2015,4,anterior_prod_total,sem_referencia,sem prod_total do último levantamento da safra 2014
+2015,4,anterior_prod_arabica,sem_referencia,sem prod_arabica do último levantamento da safra 2014
+2016,1,obrigatorias,ok,as 4 colunas preenchidas
+2016,1,soma_atual,ok,arábica 38802.3 + conilon 11732.7 - total 50535 = 0.00
+2016,1,soma_anterior,ok,arábica 32048.3 + conilon 11186.7 - total 43235 = 0.00
+2016,1,anterior_prod_total,ok,anterior 43235 - último levantamento da safra 2015 (4) 43235 = 0.00
+2016,1,anterior_prod_arabica,ok,anterior 32048.3 - último levantamento da safra 2015 (4) 32048.3 = 0.00
+2016,2,obrigatorias,ok,as 4 colunas preenchidas
+2016,2,soma_atual,ok,arábica 40268.6 + conilon 9399.9 - total 49668.5 = 0.00
+2016,2,soma_anterior,ok,arábica 32048.3 + conilon 11186.7 - total 43235 = 0.00
+2016,2,anterior_prod_total,ok,anterior 43235 - último levantamento da safra 2015 (4) 43235 = 0.00
+2016,2,anterior_prod_arabica,ok,anterior 32048.3 - último levantamento da safra 2015 (4) 32048.3 = 0.00
+2016,3,obrigatorias,ok,as 4 colunas preenchidas
+2016,3,soma_atual,ok,arábica 41285.8 + conilon 8354.2 - total 49640 = 0.00
+2016,3,soma_anterior,ok,arábica 32048.3 + conilon 11186.7 - total 43235 = 0.00
+2016,3,anterior_prod_total,ok,anterior 43235 - último levantamento da safra 2015 (4) 43235 = 0.00
+2016,3,anterior_prod_arabica,ok,anterior 32048.3 - último levantamento da safra 2015 (4) 32048.3 = 0.00
+2016,4,obrigatorias,ok,as 4 colunas preenchidas
+2016,4,soma_atual,ok,arábica 43382.2 + conilon 7987 - total 51369.2 = 0.00
+2016,4,soma_anterior,ok,arábica 32048.5 + conilon 11186.7 - total 43235.2 = 0.00
+2016,4,anterior_prod_total,ok,anterior 43235.2 - último levantamento da safra 2015 (4) 43235 = 0.20
+2016,4,anterior_prod_arabica,ok,anterior 32048.5 - último levantamento da safra 2015 (4) 32048.3 = 0.20
+2017,1,obrigatorias,ok,as 4 colunas preenchidas
+2017,1,soma_atual,ok,arábica 36447.4 + conilon 9132.55 - total 45579.9 = 0.00
+2017,1,soma_anterior,ok,arábica 43382.2 + conilon 7987 - total 51369.2 = 0.00
+2017,1,anterior_prod_total,ok,anterior 51369.2 - último levantamento da safra 2016 (4) 51369.2 = 0.00
+2017,1,anterior_prod_arabica,ok,anterior 43382.2 - último levantamento da safra 2016 (4) 43382.2 = 0.00
+2017,2,obrigatorias,ok,as 4 colunas preenchidas
+2017,2,soma_atual,ok,arábica 35426.6 + conilon 10136.6 - total 45563.2 = 0.00
+2017,2,soma_anterior,ok,arábica 43382.2 + conilon 7987 - total 51369.2 = 0.00
+2017,2,anterior_prod_total,ok,anterior 51369.2 - último levantamento da safra 2016 (4) 51369.2 = 0.00
+2017,2,anterior_prod_arabica,ok,anterior 43382.2 - último levantamento da safra 2016 (4) 43382.2 = 0.00
+2017,3,obrigatorias,ok,as 4 colunas preenchidas
+2017,3,soma_atual,ok,arábica 34069.3 + conilon 10705 - total 44774.3 = 0.00
+2017,3,soma_anterior,ok,arábica 43382.2 + conilon 7987 - total 51369.2 = 0.00
+2017,3,anterior_prod_total,ok,anterior 51369.2 - último levantamento da safra 2016 (4) 51369.2 = 0.00
+2017,3,anterior_prod_arabica,ok,anterior 43382.2 - último levantamento da safra 2016 (4) 43382.2 = 0.00
+2017,4,obrigatorias,ok,as 4 colunas preenchidas
+2017,4,soma_atual,ok,arábica 34249.1 + conilon 10720.9 - total 44970 = 0.00
+2017,4,soma_anterior,ok,arábica 43382.2 + conilon 7987 - total 51369.2 = 0.00
+2017,4,anterior_prod_total,ok,anterior 51369.2 - último levantamento da safra 2016 (4) 51369.2 = 0.00
+2017,4,anterior_prod_arabica,ok,anterior 43382.2 - último levantamento da safra 2016 (4) 43382.2 = 0.00
+2018,1,obrigatorias,ok,as 4 colunas preenchidas
+2018,1,soma_atual,ok,arábica 43149.7 + conilon 13326.8 - total 56476.4 = 0.00
+2018,1,soma_anterior,ok,arábica 34249.1 + conilon 10720.9 - total 44970 = 0.00
+2018,1,anterior_prod_total,ok,anterior 44970 - último levantamento da safra 2017 (4) 44970 = 0.00
+2018,1,anterior_prod_arabica,ok,anterior 34249.1 - último levantamento da safra 2017 (4) 34249.1 = 0.00
+2018,2,obrigatorias,ok,as 4 colunas preenchidas
+2018,2,soma_atual,ok,arábica 44333.4 + conilon 13710.2 - total 58043.6 = 0.00
+2018,2,soma_anterior,ok,arábica 34249.1 + conilon 10720.9 - total 44970 = 0.00
+2018,2,anterior_prod_total,ok,anterior 44970 - último levantamento da safra 2017 (4) 44970 = 0.00
+2018,2,anterior_prod_arabica,ok,anterior 34249.1 - último levantamento da safra 2017 (4) 34249.1 = 0.00
+2018,3,obrigatorias,ok,as 4 colunas preenchidas
+2018,3,soma_atual,ok,arábica 45937.8 + conilon 13968 - total 59905.8 = 0.00
+2018,3,soma_anterior,ok,arábica 34249.1 + conilon 10720.9 - total 44970 = 0.00
+2018,3,anterior_prod_total,ok,anterior 44970 - último levantamento da safra 2017 (4) 44970 = 0.00
+2018,3,anterior_prod_arabica,ok,anterior 34249.1 - último levantamento da safra 2017 (4) 34249.1 = 0.00
+2018,4,obrigatorias,ok,as 4 colunas preenchidas
+2018,4,soma_atual,ok,arábica 47483.9 + conilon 14173.9 - total 61657.8 = 0.00
+2018,4,soma_anterior,ok,arábica 34249.1 + conilon 10720.9 - total 44970 = 0.00
+2018,4,anterior_prod_total,ok,anterior 44970 - último levantamento da safra 2017 (4) 44970 = 0.00
+2018,4,anterior_prod_arabica,ok,anterior 34249.1 - último levantamento da safra 2017 (4) 34249.1 = 0.00
+2019,1,obrigatorias,ok,as 4 colunas preenchidas
+2019,1,soma_atual,ok,arábica 37138.2 + conilon 15344.2 - total 52482.4 = 0.00
+2019,1,soma_anterior,ok,arábica 47483.9 + conilon 14173.6 - total 61657.5 = 0.00
+2019,1,anterior_prod_total,ok,anterior 61657.5 - último levantamento da safra 2018 (4) 61657.8 = -0.30
+2019,1,anterior_prod_arabica,ok,anterior 47483.9 - último levantamento da safra 2018 (4) 47483.9 = 0.00
+2019,2,obrigatorias,ok,as 4 colunas preenchidas
+2019,2,soma_atual,ok,arábica 36981.5 + conilon 13935.1 - total 50916.6 = 0.00
+2019,2,soma_anterior,ok,arábica 47483.9 + conilon 14173.6 - total 61657.5 = 0.00
+2019,2,anterior_prod_total,ok,anterior 61657.5 - último levantamento da safra 2018 (4) 61657.8 = -0.30
+2019,2,anterior_prod_arabica,ok,anterior 47483.9 - último levantamento da safra 2018 (4) 47483.9 = 0.00
+2019,3,obrigatorias,ok,as 4 colunas preenchidas
+2019,3,soma_atual,ok,arábica 34467.3 + conilon 14524.5 - total 48991.8 = 0.00
+2019,3,soma_anterior,ok,arábica 47483.9 + conilon 14173.6 - total 61657.5 = 0.00
+2019,3,anterior_prod_total,ok,anterior 61657.5 - último levantamento da safra 2018 (4) 61657.8 = -0.30
+2019,3,anterior_prod_arabica,ok,anterior 47483.9 - último levantamento da safra 2018 (4) 47483.9 = 0.00
+2019,4,obrigatorias,ok,as 4 colunas preenchidas
+2019,4,soma_atual,ok,arábica 34296.3 + conilon 15013 - total 49309.3 = 0.00
+2019,4,soma_anterior,ok,arábica 47483.9 + conilon 14173.6 - total 61657.5 = 0.00
+2019,4,anterior_prod_total,ok,anterior 61657.5 - último levantamento da safra 2018 (4) 61657.8 = -0.30
+2019,4,anterior_prod_arabica,ok,anterior 47483.9 - último levantamento da safra 2018 (4) 47483.9 = 0.00
+2020,1,obrigatorias,ok,as 4 colunas preenchidas
+2020,1,soma_atual,ok,arábica 44589.9 + conilon 14994 - total 59583.9 = 0.00
+2020,1,soma_anterior,ok,arábica 34296.3 + conilon 15013 - total 49309.3 = 0.00
+2020,1,anterior_prod_total,ok,anterior 49309.3 - último levantamento da safra 2019 (4) 49309.3 = 0.00
+2020,1,anterior_prod_arabica,ok,anterior 34296.3 - último levantamento da safra 2019 (4) 34296.3 = 0.00
+2020,3,obrigatorias,ok,as 4 colunas preenchidas
+2020,3,soma_atual,ok,arábica 47375.7 + conilon 14252.7 - total 61628.4 = -0.00
+2020,3,soma_anterior,ok,arábica 34296.3 + conilon 15013 - total 49309.3 = 0.00
+2020,3,anterior_prod_total,ok,anterior 49309.3 - último levantamento da safra 2019 (4) 49309.3 = 0.00
+2020,3,anterior_prod_arabica,ok,anterior 34296.3 - último levantamento da safra 2019 (4) 34296.3 = 0.00
+2020,4,obrigatorias,ok,as 4 colunas preenchidas
+2020,4,soma_atual,ok,arábica 48767.1 + conilon 14310.8 - total 63077.9 = -0.00
+2020,4,soma_anterior,ok,arábica 34296.3 + conilon 15013 - total 49309.3 = 0.00
+2020,4,anterior_prod_total,ok,anterior 49309.3 - último levantamento da safra 2019 (4) 49309.3 = 0.00
+2020,4,anterior_prod_arabica,ok,anterior 34296.3 - último levantamento da safra 2019 (4) 34296.3 = 0.00
+2021,1,obrigatorias,ok,as 4 colunas preenchidas
+2021,1,soma_atual,ok,arábica 31354.9 + conilon 15366.4 - total 46721.3 = 0.00
+2021,1,soma_anterior,ok,arábica 48767.1 + conilon 14310.8 - total 63077.9 = -0.00
+2021,1,anterior_prod_total,ok,anterior 63077.9 - último levantamento da safra 2020 (4) 63077.9 = 0.00
+2021,1,anterior_prod_arabica,ok,anterior 48767.1 - último levantamento da safra 2020 (4) 48767.1 = 0.00
+2021,2,obrigatorias,ok,as 4 colunas preenchidas
+2021,2,soma_atual,ok,arábica 33364.8 + conilon 15442.2 - total 48807 = 0.00
+2021,2,soma_anterior,sem_referencia,sem conilon ou sem arábica/total para somar
+2021,2,anterior_prod_total,ok,anterior 63077.9 - último levantamento da safra 2020 (4) 63077.9 = 0.00
+2021,2,anterior_prod_arabica,sem_referencia,anterior vazio
+2021,3,obrigatorias,ok,as 4 colunas preenchidas
+2021,3,soma_atual,ok,arábica 31860.2 + conilon 16373.5 - total 48233.7 = 0.00
+2021,3,soma_anterior,aceita,arábica 48737.2 + conilon 14310.8 - total 63077.9 = -29.90
+2021,3,anterior_prod_total,ok,anterior 63077.9 - último levantamento da safra 2020 (4) 63077.9 = 0.01
+2021,3,anterior_prod_arabica,revisao,anterior 48737.2 - último levantamento da safra 2020 (4) 48767.1 = -29.90
+2021,4,obrigatorias,ok,as 4 colunas preenchidas
+2021,4,soma_atual,ok,arábica 32207 + conilon 16445.3 - total 48652.3 = 0.00
+2021,4,soma_anterior,aceita,arábica 48737.2 + conilon 14310.8 - total 63077.9 = -29.90
+2021,4,anterior_prod_total,ok,anterior 63077.9 - último levantamento da safra 2020 (4) 63077.9 = 0.01
+2021,4,anterior_prod_arabica,revisao,anterior 48737.2 - último levantamento da safra 2020 (4) 48767.1 = -29.90
+2022,1,obrigatorias,ok,as 4 colunas preenchidas
+2022,1,soma_atual,ok,arábica 38783.9 + conilon 16959.2 - total 55743.1 = 0.00
+2022,1,soma_anterior,ok,arábica 31423.5 + conilon 16292.5 - total 47716 = 0.00
+2022,1,anterior_prod_total,revisao,anterior 47716 - último levantamento da safra 2021 (4) 48652.3 = -936.31
+2022,1,anterior_prod_arabica,revisao,anterior 31423.5 - último levantamento da safra 2021 (4) 32207 = -783.51
+2022,2,obrigatorias,ok,as 4 colunas preenchidas
+2022,2,soma_atual,ok,arábica 35711.9 + conilon 17716.4 - total 53428.3 = 0.00
+2022,2,soma_anterior,sem_referencia,sem conilon ou sem arábica/total para somar
+2022,2,anterior_prod_total,revisao,anterior 47716 - último levantamento da safra 2021 (4) 48652.3 = -936.31
+2022,2,anterior_prod_arabica,sem_referencia,anterior vazio
+2022,3,obrigatorias,ok,as 4 colunas preenchidas
+2022,3,soma_atual,ok,arábica 32410.2 + conilon 17970.3 - total 50380.5 = 0.00
+2022,3,soma_anterior,ok,arábica 31437.3 + conilon 16292.5 - total 47729.8 = 0.00
+2022,3,anterior_prod_total,revisao,anterior 47729.8 - último levantamento da safra 2021 (4) 48652.3 = -922.51
+2022,3,anterior_prod_arabica,revisao,anterior 31437.3 - último levantamento da safra 2021 (4) 32207 = -769.71
+2022,4,obrigatorias,ok,as 4 colunas preenchidas
+2022,4,soma_atual,ok,arábica 32720.8 + conilon 18199.3 - total 50920.1 = 0.00
+2022,4,soma_anterior,ok,arábica 31437.3 + conilon 16292.5 - total 47729.8 = 0.00
+2022,4,anterior_prod_total,revisao,anterior 47729.8 - último levantamento da safra 2021 (4) 48652.3 = -922.51
+2022,4,anterior_prod_arabica,revisao,anterior 31437.3 - último levantamento da safra 2021 (4) 32207 = -769.71
+2023,1,obrigatorias,ok,as 4 colunas preenchidas
+2023,1,soma_atual,ok,arábica 37435.1 + conilon 17508.9 - total 54944 = 0.00
+2023,1,soma_anterior,ok,arábica 32720.8 + conilon 18199.3 - total 50920.1 = 0.00
+2023,1,anterior_prod_total,ok,anterior 50920.1 - último levantamento da safra 2022 (4) 50920.1 = 0.00
+2023,1,anterior_prod_arabica,ok,anterior 32720.8 - último levantamento da safra 2022 (4) 32720.8 = 0.00
+2023,2,obrigatorias,ok,as 4 colunas preenchidas
+2023,2,soma_atual,ok,arábica 37929.2 + conilon 16813.7 - total 54742.9 = -0.00
+2023,2,soma_anterior,ok,arábica 32720.8 + conilon 18199.3 - total 50920.1 = 0.00
+2023,2,anterior_prod_total,ok,anterior 50920.1 - último levantamento da safra 2022 (4) 50920.1 = 0.00
+2023,2,anterior_prod_arabica,ok,anterior 32720.8 - último levantamento da safra 2022 (4) 32720.8 = 0.00
+2023,3,obrigatorias,ok,as 4 colunas preenchidas
+2023,3,soma_atual,ok,arábica 38161.8 + conilon 16198.8 - total 54360.6 = 0.00
+2023,3,soma_anterior,ok,arábica 32720.8 + conilon 18199.3 - total 50920.1 = 0.00
+2023,3,anterior_prod_total,ok,anterior 50920.1 - último levantamento da safra 2022 (4) 50920.1 = 0.00
+2023,3,anterior_prod_arabica,ok,anterior 32720.8 - último levantamento da safra 2022 (4) 32720.8 = 0.00
+2023,4,obrigatorias,ok,as 4 colunas preenchidas
+2023,4,soma_atual,ok,arábica 38904.9 + conilon 16167.4 - total 55072.3 = 0.00
+2023,4,soma_anterior,ok,arábica 32720.8 + conilon 18199.3 - total 50920.1 = 0.00
+2023,4,anterior_prod_total,ok,anterior 50920.1 - último levantamento da safra 2022 (4) 50920.1 = 0.00
+2023,4,anterior_prod_arabica,ok,anterior 32720.8 - último levantamento da safra 2022 (4) 32720.8 = 0.00
+2024,1,obrigatorias,ok,as 4 colunas preenchidas
+2024,1,soma_atual,ok,arábica 40749.2 + conilon 17333 - total 58082.2 = 0.00
+2024,1,soma_anterior,ok,arábica 38904.9 + conilon 16167.4 - total 55072.3 = 0.00
+2024,1,anterior_prod_total,ok,anterior 55072.3 - último levantamento da safra 2023 (4) 55072.3 = 0.00
+2024,1,anterior_prod_arabica,ok,anterior 38904.9 - último levantamento da safra 2023 (4) 38904.9 = 0.00
+2024,2,obrigatorias,ok,as 4 colunas preenchidas
+2024,2,soma_atual,ok,arábica 42106.7 + conilon 16707.1 - total 58813.8 = -0.00
+2024,2,soma_anterior,ok,arábica 38904.9 + conilon 16167.4 - total 55072.3 = 0.00
+2024,2,anterior_prod_total,ok,anterior 55072.3 - último levantamento da safra 2023 (4) 55072.3 = 0.00
+2024,2,anterior_prod_arabica,ok,anterior 38904.9 - último levantamento da safra 2023 (4) 38904.9 = 0.00
+2024,3,obrigatorias,ok,as 4 colunas preenchidas
+2024,3,soma_atual,ok,arábica 39585.2 + conilon 15204.2 - total 54789.4 = -0.00
+2024,3,soma_anterior,ok,arábica 38904.9 + conilon 16167.4 - total 55072.3 = 0.00
+2024,3,anterior_prod_total,ok,anterior 55072.3 - último levantamento da safra 2023 (4) 55072.3 = 0.00
+2024,3,anterior_prod_arabica,ok,anterior 38904.9 - último levantamento da safra 2023 (4) 38904.9 = 0.00
+2024,4,obrigatorias,ok,as 4 colunas preenchidas
+2024,4,soma_atual,ok,arábica 39598.4 + conilon 14616.7 - total 54215.1 = 0.00
+2024,4,soma_anterior,ok,arábica 38904.9 + conilon 16167.4 - total 55072.3 = 0.00
+2024,4,anterior_prod_total,ok,anterior 55072.3 - último levantamento da safra 2023 (4) 55072.3 = 0.00
+2024,4,anterior_prod_arabica,ok,anterior 38904.9 - último levantamento da safra 2023 (4) 38904.9 = 0.00
+2025,1,obrigatorias,ok,as 4 colunas preenchidas
+2025,1,soma_atual,ok,arábica 34684.4 + conilon 17130 - total 51814.4 = 0.00
+2025,1,soma_anterior,ok,arábica 39598.4 + conilon 14616.7 - total 54215.1 = 0.00
+2025,1,anterior_prod_total,ok,anterior 54215.1 - último levantamento da safra 2024 (4) 54215.1 = 0.00
+2025,1,anterior_prod_arabica,ok,anterior 39598.4 - último levantamento da safra 2024 (4) 39598.4 = 0.00
+2025,2,obrigatorias,ok,as 4 colunas preenchidas
+2025,2,soma_atual,ok,arábica 36976.9 + conilon 18698 - total 55674.9 = 0.00
+2025,2,soma_anterior,ok,arábica 39598.4 + conilon 14616.7 - total 54215.1 = 0.00
+2025,2,anterior_prod_total,ok,anterior 54215.1 - último levantamento da safra 2024 (4) 54215.1 = 0.00
+2025,2,anterior_prod_arabica,ok,anterior 39598.4 - último levantamento da safra 2024 (4) 39598.4 = 0.00
+2025,3,obrigatorias,ok,as 4 colunas preenchidas
+2025,3,soma_atual,ok,arábica 35150.2 + conilon 20053.7 - total 55203.9 = -0.00
+2025,3,soma_anterior,ok,arábica 39598.4 + conilon 14616.7 - total 54215.1 = 0.00
+2025,3,anterior_prod_total,ok,anterior 54215.1 - último levantamento da safra 2024 (4) 54215.1 = 0.00
+2025,3,anterior_prod_arabica,ok,anterior 39598.4 - último levantamento da safra 2024 (4) 39598.4 = 0.00
+2025,4,obrigatorias,ok,as 4 colunas preenchidas
+2025,4,soma_atual,ok,arábica 35763.1 + conilon 20772.2 - total 56535.3 = 0.00
+2025,4,soma_anterior,ok,arábica 39598.4 + conilon 14616.7 - total 54215.1 = 0.00
+2025,4,anterior_prod_total,ok,anterior 54215.1 - último levantamento da safra 2024 (4) 54215.1 = 0.00
+2025,4,anterior_prod_arabica,ok,anterior 39598.4 - último levantamento da safra 2024 (4) 39598.4 = 0.00
+2026,1,obrigatorias,ok,as 4 colunas preenchidas
+2026,1,soma_atual,ok,arábica 44091 + conilon 22095.3 - total 66186.3 = 0.00
+2026,1,soma_anterior,ok,arábica 35763.1 + conilon 20772.2 - total 56535.3 = 0.00
+2026,1,anterior_prod_total,ok,anterior 56535.3 - último levantamento da safra 2025 (4) 56535.3 = 0.00
+2026,1,anterior_prod_arabica,ok,anterior 35763.1 - último levantamento da safra 2025 (4) 35763.1 = 0.00
+2026,2,obrigatorias,ok,as 4 colunas preenchidas
+2026,2,soma_atual,ok,arábica 45772.8 + conilon 20928.3 - total 66701.1 = 0.00
+2026,2,soma_anterior,ok,arábica 35763.1 + conilon 20772.2 - total 56535.3 = 0.00
+2026,2,anterior_prod_total,ok,anterior 56535.3 - último levantamento da safra 2025 (4) 56535.3 = 0.00
+2026,2,anterior_prod_arabica,ok,anterior 35763.1 - último levantamento da safra 2025 (4) 35763.1 = 0.00
+2026,3,obrigatorias,ok,as 4 colunas preenchidas
+2026,3,soma_atual,ok,arábica 48213 + conilon 19393 - total 67606 = 0.00
+2026,3,soma_anterior,ok,arábica 35763.1 + conilon 20772.2 - total 56535.3 = 0.00
+2026,3,anterior_prod_total,ok,anterior 56535.3 - último levantamento da safra 2025 (4) 56535.3 = 0.00
+2026,3,anterior_prod_arabica,ok,anterior 35763.1 - último levantamento da safra 2025 (4) 35763.1 = 0.00

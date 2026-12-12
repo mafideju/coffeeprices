@@ -185,6 +185,44 @@ URL_INMET_ZIP = "https://portal.inmet.gov.br/uploads/dadoshistoricos/{ano}.zip"
 PASTA_CACHE_INMET = RAIZ.parent / "cache_inmet"      # fora do repositório, ao lado da raiz
 PASTA_INMET = DADOS_BRUTOS / "inmet"                  # só os CSV das estações; entra no snapshot
 
+# --- Fase D: levantamentos da Conab (só acréscimos) ---
+PASTA_CONAB = DADOS_BRUTOS / "conab"
+ARQ_BOLETINS = PASTA_CONAB / "boletins.csv"                  # montado pelo autor (curadoria manual)
+ARQ_CONAB_EXTRAIDO = PASTA_CONAB / "conab_extraido.csv"      # rascunho do pdfplumber, sempre conferido = não
+ARQ_CONAB_LEVANTAMENTOS = PASTA_CONAB / "conab_levantamentos.csv"   # conferido pelo autor; só essa tabela vale
+PASTA_PDF_CONAB = PASTA_CONAB / "pdf"                        # PDFs baixados; fora do Git
+ARQ_PDF_CONAB_MANIFESTO = PASTA_CONAB / "pdf_manifesto.csv"  # situação e SHA-256 de cada boletim
+ARQ_TABELAS_XLS = PASTA_CONAB / "tabelas_xls.csv"             # fonte alternativa (autor): .xls oficiais da Conab
+PASTA_XLS_CONAB = PASTA_CONAB / "xls"                         # .xls baixados; fora do Git
+ARQ_XLS_CONAB_MANIFESTO = PASTA_CONAB / "xls_manifesto.csv"   # situação e SHA-256 de cada .xls
+TOLERANCIA_SOMA_CONAB = 1.0          # |arábica + conilon - total| em mil sacas
+PRIMEIRO_MES_DATASET = "2016-01"
+COLUNAS_BOLETINS = ["safra", "levantamento", "url", "data_divulgacao", "data_aproximada", "fonte_da_data"]
+COLUNAS_PRODUCAO_CONAB = [
+    "prod_total", "prod_total_anterior", "prod_arabica", "prod_arabica_anterior",
+    "prod_conilon", "prod_conilon_anterior", "prod_ba_total", "prod_ba_total_anterior",
+    "prod_ba_arabica", "prod_ba_arabica_anterior",
+]
+COLUNAS_CONAB_LEVANTAMENTOS = (
+    ["safra", "levantamento", "data_divulgacao", "data_aproximada"] + COLUNAS_PRODUCAO_CONAB
+    + ["url", "pagina", "sha256_pdf", "conferido"]
+)
+TIMEOUT_PDF_CONAB = 60               # segundos por tentativa de download
+
+# --- Fase D: blocos de variáveis (pré-registro 3.2 e 3.3) ---
+FEATURES_BLOCO_C = ["conab_var_prod_total", "conab_bienal_arabica"]
+FEATURES_BLOCO_B = ["chuva_anom_ba_l3", "chuva_anom_ba_l6"]
+VARIANTES_BLOCOS = {
+    "R": list(FEATURES_PRODUCAO_BASE),
+    "R+C": list(FEATURES_PRODUCAO_BASE) + FEATURES_BLOCO_C,
+    "R+B": list(FEATURES_PRODUCAO_BASE) + FEATURES_BLOCO_B,
+    "R+C+B": list(FEATURES_PRODUCAO_BASE) + FEATURES_BLOCO_C + FEATURES_BLOCO_B,
+}
+TOLERANCIA_BLOCOS = 0.03             # a mesma tolerância de desempate da constituição (macro-F1, absoluta)
+COLUNAS_AUXILIARES_CONAB = ["conab_safra_ref", "conab_lev_ref", "conab_data_divulgacao_ref",
+                            "conab_meses_desde_divulgacao"]   # nunca entram em modelo
+ARQ_DATASET_FASE_D = DADOS_PROCESSADOS / "dataset_mensal_faseD.csv"
+
 # --- Clima: pontos de referência em regiões cafeeiras (latitude, longitude) ---
 # Coordenadas aproximadas dos municípios; documente e justifique no relatório.
 PONTOS_CLIMA = {

@@ -1,0 +1,156 @@
+boletins.csv: 46 levantamentos, de 2015/1 a 2026/3.
+
+PDFs (--offline: nada é baixado):
+  2015/1: ja_existia
+  2015/2: ja_existia
+  2015/3: faltante (ausente em dados/brutos/conab/pdf/)
+  2015/4: ja_existia
+  2016/1: ja_existia
+  2016/2: ja_existia
+  2016/3: ja_existia
+  2016/4: ja_existia
+  2017/1: ja_existia
+  2017/2: ja_existia
+  2017/3: ja_existia
+  2017/4: ja_existia
+  2018/1: ja_existia
+  2018/2: ja_existia
+  2018/3: ja_existia
+  2018/4: ja_existia
+  2019/1: ja_existia
+  2019/2: ja_existia
+  2019/3: ja_existia
+  2019/4: ja_existia
+  2020/1: ja_existia
+  2020/3: ja_existia
+  2020/4: ja_existia
+  2021/1: ja_existia
+  2021/2: ja_existia
+  2021/3: faltante (ausente em dados/brutos/conab/pdf/)
+  2021/4: faltante (ausente em dados/brutos/conab/pdf/)
+  2022/1: faltante (ausente em dados/brutos/conab/pdf/)
+  2022/2: ja_existia
+  2022/3: ja_existia
+  2022/4: ja_existia
+  2023/1: ja_existia
+  2023/2: ja_existia
+  2023/3: ja_existia
+  2023/4: ja_existia
+  2024/1: ja_existia
+  2024/2: ja_existia
+  2024/3: ja_existia
+  2024/4: ja_existia
+  2025/1: ja_existia
+  2025/2: ja_existia
+  2025/3: ja_existia
+  2025/4: ja_existia
+  2026/1: ja_existia
+  2026/2: ja_existia
+  2026/3: ja_existia
+
+Tabelas .xls (fonte alternativa) (--offline: nada é baixado):
+  2021/3: ja_existia
+  2021/4: ja_existia
+  2022/1: ja_existia
+
+PDFs: 42 de 46 disponíveis; 4 faltantes.
+  FALTANTE 2015/3 -> salvar como pdf/conab_safra2015_lev3.pdf: ausente em dados/brutos/conab/pdf/
+  FALTANTE 2021/3 -> salvar como pdf/conab_safra2021_lev3.pdf: ausente em dados/brutos/conab/pdf/  [fonte alternativa: .xls baixado e conferido]
+  FALTANTE 2021/4 -> salvar como pdf/conab_safra2021_lev4.pdf: ausente em dados/brutos/conab/pdf/  [fonte alternativa: .xls baixado e conferido]
+  FALTANTE 2022/1 -> salvar como pdf/conab_safra2022_lev1.pdf: ausente em dados/brutos/conab/pdf/  [fonte alternativa: .xls baixado e conferido]
+Sem nenhuma fonte (nem PDF nem .xls): 1.
+
+Validação gravada em relatorio/tabelas/conab_validacao.csv (265 linhas).
+regra                     resultado
+chave_unica               ok           45
+cobertura                 relato        1
+conferido                 ok           45
+datas_em_ordem            ok           45
+levantamento_faltante     relato        2
+revisao_anterior          relato       42
+revisao_anterior_arabica  relato       40
+soma_arabica_conilon      ok           45
+  relato: revisao_anterior 2016/1 valor=0.0
+  relato: revisao_anterior_arabica 2016/1 valor=0.0
+  relato: revisao_anterior 2016/2 valor=0.0
+  relato: revisao_anterior_arabica 2016/2 valor=0.0
+  relato: revisao_anterior 2016/3 valor=0.0
+  relato: revisao_anterior_arabica 2016/3 valor=0.0
+  relato: revisao_anterior 2016/4 valor=0.19999999999708962
+  relato: revisao_anterior_arabica 2016/4 valor=0.2000000000007276
+  relato: revisao_anterior 2017/1 valor=0.0
+  relato: revisao_anterior_arabica 2017/1 valor=0.0
+  relato: revisao_anterior 2017/2 valor=0.0
+  relato: revisao_anterior_arabica 2017/2 valor=0.0
+  relato: revisao_anterior 2017/3 valor=0.0
+  relato: revisao_anterior_arabica 2017/3 valor=0.0
+  relato: revisao_anterior 2017/4 valor=0.0
+  relato: revisao_anterior_arabica 2017/4 valor=0.0
+  relato: revisao_anterior 2018/1 valor=0.0
+  relato: revisao_anterior_arabica 2018/1 valor=0.0
+  relato: revisao_anterior 2018/2 valor=0.0
+  relato: revisao_anterior_arabica 2018/2 valor=0.0
+  relato: revisao_anterior 2018/3 valor=0.0
+  relato: revisao_anterior_arabica 2018/3 valor=0.0
+  relato: revisao_anterior 2018/4 valor=0.0
+  relato: revisao_anterior_arabica 2018/4 valor=0.0
+  relato: revisao_anterior 2019/1 valor=-0.3000000000029104
+  relato: revisao_anterior_arabica 2019/1 valor=0.0
+  relato: revisao_anterior 2019/2 valor=-0.3000000000029104
+  relato: revisao_anterior_arabica 2019/2 valor=0.0
+  relato: revisao_anterior 2019/3 valor=-0.3000000000029104
+  relato: revisao_anterior_arabica 2019/3 valor=0.0
+  relato: revisao_anterior 2019/4 valor=-0.3000000000029104
+  relato: revisao_anterior_arabica 2019/4 valor=0.0
+  relato: revisao_anterior 2020/1 valor=0.0
+  relato: revisao_anterior_arabica 2020/1 valor=0.0
+  relato: revisao_anterior 2020/3 valor=0.0
+  relato: revisao_anterior_arabica 2020/3 valor=0.0
+  relato: revisao_anterior 2020/4 valor=0.0
+  relato: revisao_anterior_arabica 2020/4 valor=0.0
+  relato: revisao_anterior 2021/1 valor=0.0
+  relato: revisao_anterior_arabica 2021/1 valor=0.0
+  relato: revisao_anterior 2021/2 valor=0.0
+  relato: revisao_anterior 2021/3 valor=0.012419057558872737
+  relato: revisao_anterior_arabica 2021/3 valor=-29.89558094242966
+  relato: revisao_anterior 2021/4 valor=0.012419057558872737
+  relato: revisao_anterior_arabica 2021/4 valor=-29.89558094242966
+  relato: revisao_anterior 2022/1 valor=-936.3099999999977
+  relato: revisao_anterior_arabica 2022/1 valor=-783.5099999999984
+  relato: revisao_anterior 2022/2 valor=-936.3099999999977
+  relato: revisao_anterior 2022/3 valor=-922.5099999999948
+  relato: revisao_anterior_arabica 2022/3 valor=-769.7099999999991
+  relato: revisao_anterior 2022/4 valor=-922.5099999999948
+  relato: revisao_anterior_arabica 2022/4 valor=-769.7099999999991
+  relato: revisao_anterior 2023/1 valor=0.0
+  relato: revisao_anterior_arabica 2023/1 valor=0.0
+  relato: revisao_anterior 2023/2 valor=0.0
+  relato: revisao_anterior_arabica 2023/2 valor=0.0
+  relato: revisao_anterior 2023/3 valor=0.0
+  relato: revisao_anterior_arabica 2023/3 valor=0.0
+  relato: revisao_anterior 2023/4 valor=0.0
+  relato: revisao_anterior_arabica 2023/4 valor=0.0
+  relato: revisao_anterior 2024/1 valor=0.0
+  relato: revisao_anterior_arabica 2024/1 valor=0.0
+  relato: revisao_anterior 2024/2 valor=0.0
+  relato: revisao_anterior_arabica 2024/2 valor=0.0
+  relato: revisao_anterior 2024/3 valor=0.0
+  relato: revisao_anterior_arabica 2024/3 valor=0.0
+  relato: revisao_anterior 2024/4 valor=0.0
+  relato: revisao_anterior_arabica 2024/4 valor=0.0
+  relato: revisao_anterior 2025/1 valor=0.0
+  relato: revisao_anterior_arabica 2025/1 valor=0.0
+  relato: revisao_anterior 2025/2 valor=0.0
+  relato: revisao_anterior_arabica 2025/2 valor=0.0
+  relato: revisao_anterior 2025/3 valor=0.0
+  relato: revisao_anterior_arabica 2025/3 valor=0.0
+  relato: revisao_anterior 2025/4 valor=0.0
+  relato: revisao_anterior_arabica 2025/4 valor=0.0
+  relato: revisao_anterior 2026/1 valor=0.0
+  relato: revisao_anterior_arabica 2026/1 valor=0.0
+  relato: revisao_anterior 2026/2 valor=0.0
+  relato: revisao_anterior_arabica 2026/2 valor=0.0
+  relato: revisao_anterior 2026/3 valor=0.0
+  relato: revisao_anterior_arabica 2026/3 valor=0.0
+  relato: levantamento_faltante 2015/3 valor=nan
+  relato: levantamento_faltante 2020/2 valor=nan

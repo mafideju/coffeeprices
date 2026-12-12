@@ -6,3 +6,4 @@ openpyxl
 scikit-learn
 streamlit
 pdfplumber
+xlrd

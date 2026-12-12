@@ -1,0 +1,65 @@
+boletins.csv: 46 levantamentos, de 2015/1 a 2026/3.
+
+PDFs:
+  2015/1: ja_existia
+  2015/2: baixado
+  2015/3: faltante (sem url e sem PDF em dados/brutos/conab/pdf/)
+  2015/4: baixado
+  2016/1: ja_existia
+  2016/2: ja_existia
+  2016/3: ja_existia
+  2016/4: ja_existia
+  2017/1: ja_existia
+  2017/2: ja_existia
+  2017/3: ja_existia
+  2017/4: ja_existia
+  2018/1: ja_existia
+  2018/2: ja_existia
+  2018/3: ja_existia
+  2018/4: ja_existia
+  2019/1: ja_existia
+  2019/2: ja_existia
+  2019/3: ja_existia
+  2019/4: ja_existia
+  2020/1: ja_existia
+  2020/3: ja_existia
+  2020/4: ja_existia
+  2021/1: ja_existia
+  2021/2: ja_existia
+  2021/3: faltante (certificado inválido ou erro de TLS no servidor (verificação mantida))
+  2021/4: faltante (certificado inválido ou erro de TLS no servidor (verificação mantida))
+  2022/1: faltante (certificado inválido ou erro de TLS no servidor (verificação mantida))
+  2022/2: baixado
+  2022/3: baixado
+  2022/4: baixado
+  2023/1: ja_existia
+  2023/2: ja_existia
+  2023/3: ja_existia
+  2023/4: ja_existia
+  2024/1: ja_existia
+  2024/2: ja_existia
+  2024/3: ja_existia
+  2024/4: ja_existia
+  2025/1: ja_existia
+  2025/2: ja_existia
+  2025/3: ja_existia
+  2025/4: ja_existia
+  2026/1: ja_existia
+  2026/2: ja_existia
+  2026/3: ja_existia
+
+Tabelas .xls (fonte alternativa):
+  2021/3: baixado
+  2021/4: baixado
+  2022/1: baixado
+
+PDFs: 42 de 46 disponíveis; 4 faltantes.
+  FALTANTE 2015/3 -> salvar como pdf/conab_safra2015_lev3.pdf: sem url e sem PDF em dados/brutos/conab/pdf/
+  FALTANTE 2021/3 -> salvar como pdf/conab_safra2021_lev3.pdf: certificado inválido ou erro de TLS no servidor (verificação mantida)  [fonte alternativa: .xls baixado e conferido]
+  FALTANTE 2021/4 -> salvar como pdf/conab_safra2021_lev4.pdf: certificado inválido ou erro de TLS no servidor (verificação mantida)  [fonte alternativa: .xls baixado e conferido]
+  FALTANTE 2022/1 -> salvar como pdf/conab_safra2022_lev1.pdf: certificado inválido ou erro de TLS no servidor (verificação mantida)  [fonte alternativa: .xls baixado e conferido]
+Sem nenhuma fonte (nem PDF nem .xls): 1.
+Manifesto gravado: pdf_manifesto.csv
+Manifesto gravado: xls_manifesto.csv
+
+conab_levantamentos.csv ainda não existe: depende da conferência do autor (T038). A validação não foi feita.
